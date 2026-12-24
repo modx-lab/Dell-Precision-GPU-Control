@@ -18,8 +18,8 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: System.Reflection.AssemblyTitle("Dell Precision GPU Control")]
 [assembly: System.Reflection.AssemblyProduct("Dell Precision GPU Control")]
-[assembly: System.Reflection.AssemblyVersion("1.0.4.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.4")]
+[assembly: System.Reflection.AssemblyVersion("1.0.5.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.5")]
 // Без этой метки WPF округляет размеры по старым правилам и срезает рамки и буквы при масштабе 115–175 %.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
@@ -29,6 +29,7 @@ static class Sys
     const string Old = "GPU-A2000";
     public static string Gpu = "", Laptop = "";
     public static int MaxClock = 2100;
+    public static bool HasMaxClock;
     static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), Name);
     static readonly string Exe = Path.Combine(Dir, Name + ".exe");
 
@@ -119,7 +120,8 @@ static class Sys
         int m, mem;
         if (f.Length < 2 || !int.TryParse(f[1].Trim(), out m) || m < 600)
             m = SelectClock(Smi(ClockQuery), int.MaxValue, out mem);
-        MaxClock = m >= 600 ? m : 2100;
+        HasMaxClock = m >= 600;
+        MaxClock = HasMaxClock ? m : 2100;
         return true;
     }
 

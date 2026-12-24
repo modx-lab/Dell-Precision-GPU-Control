@@ -1,4 +1,4 @@
-# Dell Precision GPU Control [v1.0.4](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.4)
+# Dell Precision GPU Control [v1.0.5](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.5)
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
@@ -88,11 +88,25 @@ You need 64-bit Windows, .NET Framework 4.7.2 or later, an NVIDIA driver and adm
 1. Download the `.exe` from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and run it as administrator. No installer is required.
 2. Choose a mode and check temperature and power draw under your usual workload. The window also shows clock speeds, GPU utilization, standby status and processes using the GPU.
 
+## GPU information
+
+Open **ⓘ** for the app version, laptop BIOS, NVIDIA driver, VBIOS, VRAM type, current power limit and Dynamic Boost status. **Copy information** copies the displayed details to the clipboard. Review them before sharing.
+
+**GPU / Hot Spot** shows the core temperature and the hottest point reported by the driver. A dash means the reading is unavailable. The maximum below is the highest core temperature sampled this session.
+
+Hover over the cards for more readings. The status under the laptop name distinguishes standby, idle and active use, and shows thermal or power limits reported by the driver.
+
+<img src="screenshots/info-en.png" width="600" alt="GPU information">
+
 ## Settings
 
 Click the gear in the upper-right corner to choose English, Russian or Ukrainian, switch between dark, light and system themes, or change compact mode and startup preferences.
 
-Version 1.0.1 starts in English on first launch after installation or upgrade. Your next language choice is saved automatically.
+**On battery** temporarily switches profiles. Reconnecting AC restores your previous settings. **Tray icon** can show temperature, power draw or utilization.
+
+**Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off leaves startup and battery profiles unchanged.
+
+Under **GitHub updates**, click **Check** to compare your version with the latest release. The app only contacts GitHub on request. You choose whether to open the release page and install an update.
 
 <img src="screenshots/settings-en.png" width="600" alt="Settings">
 

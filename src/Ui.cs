@@ -32,7 +32,7 @@ class Stat
     }
 }
 
-class Ui
+partial class Ui
 {
     readonly List<Action> texts = new List<Action>();
     bool found, compact;
@@ -49,6 +49,7 @@ class Ui
         object v = t == 2 ? Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", 1) : null;
         bool light = t == 1 || t == 2 && !(v is int && (int)v == 0);
         string[] set = light ? LightSet : DarkSet;
+        win.Resources["Accent"] = new SolidColorBrush(light ? Color.FromRgb(29,78,216) : Color.FromRgb(147,197,253));
         for (int i = 0; i < Keys.Length; i++) win.Resources[Keys[i]] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(set[i]));
         IntPtr h = new WindowInteropHelper(win).Handle;
         int on = light ? 0 : 1;
@@ -62,14 +63,15 @@ class Ui
         }
     }
 
-    // Открывает страницу настроек (Page) или процессов (ProcPage), null возвращает на главную.
+    // null возвращает на главную.
     void ShowPage(string name)
     {
-        string from = F<Border>("ProcPage").Visibility == Visibility.Visible ? "ProcCard" : "Gear";
-        foreach (string p in new[] { "Page", "ProcPage" }) F<Border>(p).Visibility = p == name ? Visibility.Visible : Visibility.Collapsed;
+        string from = F<Border>("ProcPage").Visibility == Visibility.Visible ? "ProcCard" : F<Border>("InfoPage").IsVisible ? "Info" : "Gear";
+        foreach (string p in new[] { "Page", "ProcPage", "InfoPage" }) F<Border>(p).Visibility = p == name ? Visibility.Visible : Visibility.Collapsed;
         F<StackPanel>("Main").Visibility = name == null ? Visibility.Visible : Visibility.Collapsed;
         if (name == null) Fit(true);
-        F<Button>(name == null ? from : name == "Page" ? "Back" : "Back2").Focus();
+        F<ScrollViewer>("Scroll").ScrollToTop();
+        F<Button>(name == null ? from : name == "Page" ? "Back" : name == "InfoPage" ? "BackInfo" : "Back2").Focus();
     }
 
     // Раскладки: 0 обычная, 1 широкая (нижние карточки рядом), 2 узкая (показатели в два ряда).
@@ -80,6 +82,7 @@ class Ui
     void Form(int n)
     {
         bool wide = n == 1;
+        laptop.FontSize = n == 2 ? 18 : 20;
         F<UniformGrid>("Stats").Columns = n == 2 ? 2 : 4;
         F<Grid>("Cards").ColumnDefinitions[1].Width = new GridLength(wide ? 1 : 0, GridUnitType.Star);
         Grid side = F<Grid>("Side");
@@ -154,7 +157,7 @@ class Ui
     List<KeyValuePair<string, string>> programs = new List<KeyValuePair<string, string>>();
     int limit, requested, above, awake, fQuiet = 1000, fMid = 1200;
     double clock, watts, pause;
-    string metrics = "";
+    double currentMemory = double.NaN;
 
     T F<T>(string n) where T : class { return (T)win.FindName(n); }
 
@@ -196,6 +199,9 @@ class Ui
         small.IsChecked = compact = Sys.Read("Compact", 0) == 1;
         Resize();
         small.Click += delegate { compact = small.IsChecked == true; Resize(); try { Sys.Write("Compact", compact ? 1 : 0); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
+        Options();
+        F<Button>("Info").Click += delegate { ShowInfo(); ShowPage("InfoPage"); };
+        F<Button>("BackInfo").Click += delegate { ShowPage(null); };
         F<Button>("Gear").Click += delegate { ShowPage("Page"); };
         F<Button>("ProcCard").Click += delegate { ShowPage("ProcPage"); };
         F<Button>("Back").Click += delegate { ShowPage(null); };
@@ -264,6 +270,13 @@ class Ui
     void Relabel()
     {
         foreach (Action a in texts) a();
+        if (F<Button>("Updates").IsEnabled)
+        {
+            F<TextBlock>("UpdateStatus").Text = "v" + CurrentVersion;
+            F<Button>("Release").Visibility = Visibility.Collapsed;
+        }
+        F<Button>("Info").ToolTip = L.T("О программе");
+        F<Button>("Gear").ToolTip = L.T("Настройки");
         F<TextBlock>("QuietText").Text = L.T("до ") + fQuiet + L.T(" МГц"); F<TextBlock>("MidText").Text = L.T("до ") + fMid + L.T(" МГц");
         mQuiet.Text = L.T("Тихий, до ") + fQuiet + L.T(" МГц"); mMid.Text = L.T("Средний, до ") + fMid + L.T(" МГц");
         ShowCustom();
@@ -279,7 +292,7 @@ class Ui
             mQuiet.Text += suffix;
             mMid.Text += suffix;
         }
-        F<TextBlock>("StateSize").Text = L.T("Предел ") + "0000" + L.T(" МГц"); F<TextBlock>("AutoSize").Text = L.T("В области уведомлений, с пределом частоты ") + "0000" + L.T(" МГц");
+        F<TextBlock>("AutoSize").Text = L.T("В области уведомлений, с пределом частоты ") + "0000" + L.T(" МГц");
         if (Sys.Laptop.Length > 0) { laptop.Text = Sys.Laptop; gpu.Text = found ? Sys.Gpu : L.T("Видеокарта NVIDIA не обнаружена"); }
         UpdateBoost(); UpdateStatus(); ShowPrograms(programs); Fit(true);
         if (ready) { var t = Poll(); }
@@ -289,7 +302,14 @@ class Ui
     static Stream Res(string n) { return Assembly.GetExecutingAssembly().GetManifestResourceStream(n); }
     static System.Drawing.Icon Tray(string n) { using (Stream s = Res(n)) return new System.Drawing.Icon(s, WF.SystemInformation.SmallIconSize); }
     void Slow(bool on) { timer.Interval = TimeSpan.FromSeconds(on ? 5 : 1); }
-    void Quit() { tray.Visible = false; Application.Current.Shutdown(); }
+    void Quit()
+    {
+        timer.Stop();
+        Microsoft.Win32.SystemEvents.PowerModeChanged -= OnPowerMode;
+        tray.Visible = false;
+        if (numeric != null) numeric.Dispose();
+        Application.Current.Shutdown();
+    }
 
     public void Open()
     {
@@ -330,7 +350,10 @@ class Ui
         int saved = Sys.Read("LimitMHz", 0); bool limited = saved >= 300 && saved <= Sys.MaxClock;
         int savedMemory = Sys.Read("MemoryMHz", 0);
         if (Array.IndexOf(steps, savedMemory) < 0) savedMemory = 0;
-        if (limited) { custom.Value = saved; memory.Value = Array.IndexOf(steps, savedMemory); await Apply(saved, savedMemory); }
+        acClock = limited ? saved : 0;
+        acMemory = limited ? savedMemory : 0;
+        if (Profile() != 0) { await CheckPower(); limited = false; }
+        else if (limited) { custom.Value = saved; memory.Value = Array.IndexOf(steps, savedMemory); await Apply(saved, savedMemory); }
         controls.IsEnabled = true; UpdateStatus();
         // Драйвер или Windows могли включить устройство обратно.
         if (Sys.Read("NoBoost", 0) == 1 && Sys.BoostState() == 1) await SetBoost(true);
@@ -352,9 +375,10 @@ class Ui
     // Команда сама ненадолго будит карту, это не повод менять режим ожидания на активный и обратно.
     void Hold(bool on) { if (asleep) next = on ? DateTime.MaxValue : DateTime.Now.AddSeconds(5); }
 
-    async Task Apply(int mhz, int mem)
+    async Task Apply(int mhz, int mem, bool automatic = false)
     {
         if (working) { queued = mhz; queuedMemory = mem; return; }
+        if (!automatic) { restorePending = false; resumeAttempts = 0; }
         working = true; Hold(true); tray.ContextMenuStrip.Enabled = false;
         int applied = 0;
         bool success = false;
@@ -385,8 +409,11 @@ class Ui
         }
         try
         {
-            if (coreOk) Sys.Write("LimitMHz", mhz);
-            if (memoryOk || (coreOk && mem == 0)) Sys.Write("MemoryMHz", memoryLimit);
+            if (!automatic && activeProfile == 0)
+            {
+                if (coreOk) { acClock = mhz; Sys.Write("LimitMHz", mhz); }
+                if (memoryOk || (coreOk && mem == 0)) { acMemory = memoryLimit; Sys.Write("MemoryMHz", memoryLimit); }
+            }
         }
         catch (Exception e) { msg = L.T("Не удалось сохранить параметр: ") + e.Message; }
         Say(msg);
@@ -403,22 +430,35 @@ class Ui
             limit > 0 ? L.T("Установлен предел ") + limit + L.T(" МГц, фактическая частота ядра ") + clock.ToString("0") + L.T(" МГц") : L.T("Ограничение частоты не установлено");
         if (memoryLimit > 0) state.ToolTip += "\nVRAM: " + memoryLimit + L.T(" МГц");
         bool broken = !ok && (limit > 0 || refused);
-        Border badge = F<Border>("Badge");
-        badge.SetResourceReference(Border.BackgroundProperty, ok ? "Pri" : "Bg");
-        badge.SetResourceReference(Border.BorderBrushProperty, ok ? "Pri" : broken ? "Bad" : "Line");
-        state.SetResourceReference(TextBlock.ForegroundProperty, ok ? "PriFg" : broken ? "Bad" : "Fg");
+        F<Border>("Presets").ToolTip = state.ToolTip;
+        state.SetResourceReference(TextBlock.ForegroundProperty, broken ? "Bad" : "Accent");
         F<StackPanel>("Power").Visibility = found ? Visibility.Visible : Visibility.Collapsed;
         F<TextBlock>("PowerIco").Text = asleep ? "\uE708" : "\uEA3B"; F<TextBlock>("PowerIco").FontSize = asleep ? 11 : 7;
-        F<TextBlock>("PowerText").Text = L.T(asleep ? "Режим ожидания" : "Активный режим");
+        string status = asleep ? "Режим ожидания" : activity;
+        F<TextBlock>("PowerText").Text = L.T(status);
+        string color = status == "Перегрев" ? "Bad" : asleep || status == "Простой" ? "Dim" : "Fg";
+        F<TextBlock>("PowerText").SetResourceReference(TextBlock.ForegroundProperty,color);
+        F<TextBlock>("PowerIco").SetResourceReference(TextBlock.ForegroundProperty,color);
+        if (!asleep && status != "Простой" && status != "Перегрев")
+            F<TextBlock>("PowerIco").Foreground = status == "Активна" ? Brushes.MediumSeaGreen : Brushes.DarkOrange;
+        if (F<Border>("InfoPage").Visibility == Visibility.Visible) ShowInfo();
         F<UniformGrid>("Stats").Visibility = asleep ? Visibility.Hidden : Visibility.Visible;
         F<Border>("Sleep").Visibility = asleep ? Visibility.Visible : Visibility.Collapsed;
-        tray.Icon = asleep ? ok ? iconOnSleep : iconOffSleep : ok ? iconOn : iconOff;
-        string t = "GPU: " + (ok ? L.T("предел ") + limit + L.T(" МГц") : limit > 0 || refused ? L.T("ограничение не действует") : L.T("без ограничений")) + (asleep ? "\n" + L.T("режим ожидания") : metrics);
-        tray.Text = t.Length > 63 ? t.Substring(0, 63) : t;
+        SetTray(asleep ? ok ? iconOnSleep : iconOffSleep : ok ? iconOn : iconOff);
         bool isQuiet = requested == fQuiet && memoryLimit == presetMemory;
         bool isMid = requested == fMid && memoryLimit == presetMemory;
+        string mode = broken ? L.T("Не действует") : !ok ? L.T("Стандартный") :
+            isQuiet ? L.T("Тихий") : isMid ? L.T("Средний") : limit + L.T(" МГц");
+        string tip = asleep || !found ? "GPU · " + mode + "\n" + (asleep ? L.T(status) : gpu.Text) :
+            mode + " · " + Fmt(Math.Round(currentTemp),"°C") + " · " + Fmt(Math.Round(currentPower),L.T("Вт")) +
+            "\n" + Fmt(clock,L.T("МГц")) + " / " + Fmt(currentMemory,L.T("МГц")) +
+            "\n" + Fmt(load,"%") + " · " + vram;
+        tray.Text = tip.Length > 63 ? tip.Substring(0,63) : tip;
+        bool manual = ok && !isQuiet && !isMid;
+        state.Visibility = broken || manual || (ok && requested != limit) ? Visibility.Visible : Visibility.Collapsed;
+        if (manual) state.Text = L.T("Вручную") + " · " + limit + L.T(" МГц");
         if (!working && controls.IsEnabled) { quiet.IsChecked = ok && isQuiet; mid.IsChecked = ok && isMid; full.IsChecked = limit == 0 && memoryLimit == 0 && !refused; }
-        customCard.SetResourceReference(Border.BorderBrushProperty, ok && !isQuiet && !isMid ? "Pri" : "Line");
+        customCard.SetResourceReference(Border.BorderBrushProperty, manual ? "Accent" : "Line");
         autoText.Text = auto.IsChecked != true ? L.T("Отключено. После перезагрузки ограничение не сохраняется") :
             limit > 0 && !refused ? L.T("В области уведомлений, с пределом частоты ") + limit + L.T(" МГц") : L.T("В области уведомлений");
     }
@@ -467,7 +507,11 @@ class Ui
         // Два одинаковых ответа подряд, иначе надпись мигает, когда карту будят на долю секунды.
         awake = Sys.Asleep() ? Math.Min(awake, 0) - 1 : Math.Max(awake, 0) + 1;
         if (awake < -1) { pause = 0; Rest(); }
-        else if (awake > 1 && DateTime.Now >= next) await Poll();
+        else if (awake > 1 && !busy && !working)
+        {
+            await CheckPower();
+            if (DateTime.Now >= next) await Poll();
+        }
     }
 
     void Rest()
@@ -493,25 +537,53 @@ class Ui
         if (Sys.Asleep()) { Rest(); return; }
         busy = true;
         bool shown = win.IsVisible;
-        Task<string> q = Task.Run(() => Sys.Smi("--query-gpu=power.draw,temperature.gpu,utilization.gpu,clocks.gr,clocks.mem --format=csv,noheader,nounits"));
-        string pow = shown ? await Task.Run(() => Sys.Smi("-q -d POWER,PIDS")) : "";
+        Task<string> q = Task.Run(() => ReadMetrics());
+        bool needInfo = adapter.Length == 0;
+        string pow = shown || needInfo ? await Task.Run(() => Sys.Smi(needInfo ? "-q" : "-q -d POWER,PIDS")) : "";
+        if (needInfo && Field(pow,"Bus Id") != "—")
+        {
+            adapter = pow;
+            pci = Field(pow,"Bus Id");
+            slowdown = Num(Field(pow,"GPU Slowdown Temp").Replace(" C",""));
+        }
         string csv = await q;
+        // On Blackwell the same NVAPI channel reports core temperature.
+        string architecture = Field(adapter, "Product Architecture");
+        bool canReadHot = architecture == "Pascal" || architecture == "Turing" ||
+            architecture == "Ampere" || architecture == "Ada Lovelace" || architecture == "Ada";
+        if (shown && (canReadHot || memoryType == "—") && !Sys.Asleep())
+        {
+            string type = "—";
+            hotSpot = await Task.Run(() => Thermal.Read(pci, canReadHot, out type));
+            if (type != "—") memoryType = type;
+        }
+        else hotSpot = double.NaN;
         busy = false;
         string[] f = csv.Split(',');
-        if (f.Length < 5) { Say(L.T("Не удалось получить данные видеокарты: ") + csv); return; }
+        if (f.Length < 5 || f.Length != query.Split(',').Length)
+        {
+            refreshAfterFailure = true;
+            next = DateTime.Now.AddSeconds(5);
+            Say(L.T("Не удалось получить данные видеокарты: ") + csv);
+            return;
+        }
+        if (refreshAfterFailure)
+        {
+            refreshAfterFailure = false;
+            if (autoRestore && !refused && requested > 0) restorePending = true;
+            if (noteText.Text.StartsWith(L.T("Не удалось получить данные видеокарты: "))) Say(null);
+        }
+        if (shown) watts = 0;
         foreach (string l in pow.Split('\n'))
             if ((l.Contains("Current Power Limit") || l.TrimStart().StartsWith("Power Limit")) && !l.Contains("N/A")) { watts = Num(l.Substring(l.IndexOf(':') + 1).Replace("W", "")); break; }
         double p = Num(f[0]), t = Num(f[1]), c = Num(f[3]);
         double u = Num(f[2]);
-        power.Set(p, "0.0", L.T("Вт"), watts > 0 ? L.T("предел ") + Fmt(watts, L.T("Вт")) : " ", watts, false);
-        temp.Set(t, "0", "°C", double.IsNaN(t) ? " " : L.T(t >= 90 ? "критическая" : t >= 80 ? "повышенная" : "норма"), 100, t >= 90);
-        core.Set(c, "0", L.T("МГц"), L.T("память ") + Fmt(Num(f[4]), L.T("МГц")), Sys.MaxClock, false);
-        use.Set(u, "0", "%", double.IsNaN(u) ? " " : L.T(u < 5 ? "без нагрузки" : "под нагрузкой"), 100, false);
-        metrics = "\n" + Fmt(p, L.T("Вт")) + ", " + Fmt(t, "°C");
+        DisplayMetrics(f,p,t,c,u);
+        currentMemory = Num(f[4]);
         asleep = false;
         if (shown) ShowPrograms(Sys.Programs(pow));
         pause = u > 0 ? 1.5 : Math.Min(30, Math.Max(4, pause * 2));
-        next = DateTime.Now.AddSeconds(shown ? pause : 60);
+        next = DateTime.Now.AddSeconds(shown ? pause : trayMode == 0 ? 60 : Math.Max(5,pause));
         if (!double.IsNaN(c)) { clock = c; above = limit > 0 && c > limit + 20 ? above + 1 : 0; }
         UpdateStatus();
     }

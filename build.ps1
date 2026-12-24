@@ -18,7 +18,7 @@ $opt = @('-nologo', '-nowarn:618', '-codepage:65001', '-target:winexe', '-platfo
     "-resource:$src\ui.xaml,ui.xaml", "-resource:$out\fonts.resources,PrecisionGpuControl.g.resources",
     "-win32icon:$src\icons\app.ico", "-win32manifest:$src\app.manifest", "-out:$out\PrecisionGpuControl.exe")
 foreach ($i in 'app', 'on', 'off', 'on-sleep', 'off-sleep') { $opt += "-resource:$src\icons\$i.ico,$i.ico" }
-& "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs"
+& "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs" "$src\Monitor.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 
 Move-Item -Force "$out\PrecisionGpuControl.exe" "$out\Dell Precision GPU Control.exe"

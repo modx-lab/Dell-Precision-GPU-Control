@@ -22,6 +22,14 @@
     <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource Fg}"/></Trigger>
      <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource TabOn}"/><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource TabLine}"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/></Trigger>
      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Profile" TargetType="RadioButton" BasedOn="{StaticResource Tab}">
+   <Style.Triggers>
+    <Trigger Property="IsChecked" Value="True">
+     <Setter Property="FontWeight" Value="SemiBold"/>
+     <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
   <Style x:Key="TabList" TargetType="Border"><Setter Property="Background" Value="{DynamicResource Muted}"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="3"/></Style>
   <Style x:Key="IcoBtn" TargetType="Button"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/><Setter Property="Width" Value="30"/><Setter Property="Height" Value="30"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="7"><TextBlock Text="{TemplateBinding Content}" Style="{StaticResource Ico}"/></Border>
@@ -55,15 +63,23 @@
  <Grid x:Name="Root"><StackPanel x:Name="Main" Margin="18" VerticalAlignment="Top">
   <DockPanel>
    <Button x:Name="Gear" DockPanel.Dock="Right" Style="{StaticResource IcoBtn}" Content="&#xE713;" Margin="8,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Настройки"/>
-   <Border x:Name="Badge" DockPanel.Dock="Right" BorderThickness="1" CornerRadius="7" Padding="8,3" VerticalAlignment="Center" Margin="10,0,0,0"><Grid UseLayoutRounding="False" TextElement.FontWeight="Medium" TextElement.FontSize="11"><Grid.Resources><Style TargetType="TextBlock"><Setter Property="Padding" Value="0,0,1,0"/></Style></Grid.Resources><TextBlock Text="Без ограничений" Visibility="Hidden"/><TextBlock Text="Не действует" Visibility="Hidden"/><TextBlock x:Name="StateSize" Visibility="Hidden"/><TextBlock x:Name="State" HorizontalAlignment="Center"/></Grid></Border>
-   <StackPanel><TextBlock x:Name="Laptop" Text="Определение модели…" Style="{StaticResource H1}" TextTrimming="CharacterEllipsis"/>
-    <WrapPanel><TextBlock x:Name="Gpu" Style="{StaticResource Sub}" Margin="0,2,10,0"/><StackPanel x:Name="Power" Orientation="Horizontal" Margin="0,2,0,0" Visibility="Collapsed"><Grid Width="11" Margin="0,0,5,0"><TextBlock x:Name="PowerIco" Style="{StaticResource Ico}"/></Grid><Grid TextElement.FontWeight="Medium" TextElement.FontSize="12"><TextBlock Text="Режим ожидания" Visibility="Hidden"/><TextBlock Text="Активный режим" Visibility="Hidden"/><TextBlock x:Name="PowerText"/></Grid></StackPanel></WrapPanel></StackPanel>
+   <Button x:Name="Info" DockPanel.Dock="Right" Style="{StaticResource IcoBtn}" Content="&#xE946;" Margin="8,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="О программе"/>
+   <StackPanel>
+    <TextBlock x:Name="Laptop" Text="Определение модели…" Style="{StaticResource H1}" TextTrimming="CharacterEllipsis"/>
+    <WrapPanel Margin="0,3,0,0">
+     <TextBlock x:Name="Gpu" Style="{StaticResource Sub}" Margin="0,0,10,0"/>
+     <StackPanel x:Name="Power" Orientation="Horizontal" Visibility="Collapsed">
+      <TextBlock x:Name="PowerIco" Style="{StaticResource Ico}" Margin="0,0,5,0"/>
+      <TextBlock x:Name="PowerText" FontWeight="Medium" FontSize="12"/>
+     </StackPanel>
+    </WrapPanel>
+   </StackPanel>
   </DockPanel>
   <Grid><UniformGrid x:Name="Stats" Columns="4" Margin="-5,9,-5,-5">
    <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE945;" Style="{StaticResource StatIco}"/><TextBlock Text="Мощность" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
     <TextBlock Style="{StaticResource Val}"><Run x:Name="V0" Text="—"/><Run x:Name="U0" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S0" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P0"/></StackPanel></Border>
-   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE9CA;" Style="{StaticResource StatIco}"/><TextBlock Text="Температура" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
-    <TextBlock Style="{StaticResource Val}"><Run x:Name="V1" Text="—"/><Run x:Name="U1" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S1" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P1"/></StackPanel></Border>
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE9CA;" Style="{StaticResource StatIco}"/><TextBlock Text="GPU / Hot Spot" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
+    <TextBlock Style="{StaticResource Val}"><Run x:Name="V1" Text="—"/><Run x:Name="U1" Style="{StaticResource Unit}"/><Run x:Name="Hot" FontSize="14" FontWeight="Medium"/></TextBlock><TextBlock x:Name="S1" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P1"/></StackPanel></Border>
    <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE950;" Style="{StaticResource StatIco}"/><TextBlock Text="Частота ядра" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
     <TextBlock Style="{StaticResource Val}"><Run x:Name="V2" Text="—"/><Run x:Name="U2" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S2" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P2"/></StackPanel></Border>
    <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE9D9;" Style="{StaticResource StatIco}"/><TextBlock Text="Загрузка" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
@@ -74,12 +90,12 @@
     <StackPanel VerticalAlignment="Center"><TextBlock Text="Видеокарта в режиме ожидания" Style="{StaticResource Title}"/><TextBlock Text="Энергопотребление минимальное. Показатели отобразятся после перехода видеокарты в активный режим." Style="{StaticResource Sub}"/></StackPanel></DockPanel></Border></Grid>
   <Grid x:Name="Cards" Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="0"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <Border Style="{StaticResource CardBox}" Padding="16,13"><StackPanel x:Name="Controls">
-   <TextBlock x:Name="ClockTitle" Text="Максимальная частота ядра" Style="{StaticResource Title}"/>
+   <DockPanel><TextBlock x:Name="State" DockPanel.Dock="Right" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBlock x:Name="ClockTitle" Text="Максимальная частота ядра" Style="{StaticResource Title}"/></DockPanel>
    <TextBlock x:Name="ClockHint" Text="Снижение частоты уменьшает нагрев и энергопотребление" Style="{StaticResource Sub}"/>
-   <Border Style="{StaticResource TabList}" Margin="0,10,0,0"><UniformGrid Columns="3">
-    <RadioButton x:Name="Quiet" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Тихий"><StackPanel><TextBlock Text="Тихий" HorizontalAlignment="Center"/><TextBlock x:Name="QuietText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
-    <RadioButton x:Name="Mid" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Средний"><StackPanel><TextBlock Text="Средний" HorizontalAlignment="Center"/><TextBlock x:Name="MidText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
-    <RadioButton x:Name="Full" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Без ограничений"><StackPanel><TextBlock Text="Стандартный" HorizontalAlignment="Center"/><TextBlock Text="без ограничений" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton></UniformGrid></Border>
+   <Border x:Name="Presets" Style="{StaticResource TabList}" Margin="0,10,0,0"><UniformGrid Columns="3">
+    <RadioButton x:Name="Quiet" Style="{StaticResource Profile}" Padding="4" AutomationProperties.Name="Тихий"><StackPanel><TextBlock Text="Тихий" HorizontalAlignment="Center"/><TextBlock x:Name="QuietText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
+    <RadioButton x:Name="Mid" Style="{StaticResource Profile}" Padding="4" AutomationProperties.Name="Средний"><StackPanel><TextBlock Text="Средний" HorizontalAlignment="Center"/><TextBlock x:Name="MidText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
+    <RadioButton x:Name="Full" Style="{StaticResource Profile}" Padding="4" AutomationProperties.Name="Без ограничений"><StackPanel><TextBlock Text="Стандартный" HorizontalAlignment="Center"/><TextBlock Text="без ограничений" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton></UniformGrid></Border>
    <Border x:Name="CustomCard" BorderThickness="1" CornerRadius="8" Padding="12,7" Margin="0,10,0,2"><DockPanel>
     <Button x:Name="Apply" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Применить" Margin="14,0,0,0" VerticalAlignment="Center"/>
     <StackPanel><DockPanel><TextBlock DockPanel.Dock="Right" UseLayoutRounding="False" Padding="0,0,1,0"><Run x:Name="CustomNum" FontWeight="SemiBold"/><Run x:Name="CustomUnit" Foreground="{DynamicResource Dim}"/></TextBlock><TextBlock x:Name="CoreLabel" Text="Другое значение" Style="{StaticResource Label}"/></DockPanel>
@@ -106,6 +122,22 @@
    <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="En" Style="{StaticResource Tab}" Content="English"/><RadioButton x:Name="Ru" Style="{StaticResource Tab}" Content="Русский"/><RadioButton x:Name="Uk" Style="{StaticResource Tab}" Content="Українська"/></StackPanel></Border>
     <TextBlock Text="Язык" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
    <Border Height="1" Background="{DynamicResource Line}"/>
+   <StackPanel Margin="16,9"><TextBlock Text="При работе от батареи" Style="{StaticResource Label}" Margin="0,0,0,6"/>
+    <Border Style="{StaticResource TabList}"><UniformGrid Columns="4">
+     <RadioButton x:Name="Battery0" Content="Как есть" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
+     <RadioButton x:Name="Battery1" Content="Тихий" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
+     <RadioButton x:Name="Battery2" Content="Средний" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
+     <RadioButton x:Name="Battery3" Content="Стандартный" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
+    </UniformGrid></Border></StackPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
+   <StackPanel Margin="16,9"><TextBlock Text="Значок в трее" Style="{StaticResource Label}" Margin="0,0,0,6"/>
+    <Border Style="{StaticResource TabList}"><UniformGrid Columns="4">
+     <RadioButton x:Name="Tray0" Content="Значок" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
+     <RadioButton x:Name="Tray1" Content="°C" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
+     <RadioButton x:Name="Tray2" Content="Вт" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
+     <RadioButton x:Name="Tray3" Content="%" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
+    </UniformGrid></Border></StackPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
    <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="Dark" Style="{StaticResource Tab}" Content="Тёмная"/><RadioButton x:Name="Light" Style="{StaticResource Tab}" Content="Светлая"/><RadioButton x:Name="Auto2" Style="{StaticResource Tab}" Content="Системная"/></StackPanel></Border>
     <TextBlock Text="Тема" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
    <Border Height="1" Background="{DynamicResource Line}"/>
@@ -115,7 +147,36 @@
    <DockPanel Margin="16,11"><CheckBox x:Name="Auto" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Запуск при входе в Windows"/>
     <StackPanel><TextBlock Text="Запуск при входе в Windows" Style="{StaticResource Label}"/><Grid><TextBlock Text="Отключено. После перезагрузки ограничение не сохраняется" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="AutoSize" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="AutoText" Style="{StaticResource Sub}"/></Grid></StackPanel></DockPanel>
   </StackPanel></Border>
+  <Border Style="{StaticResource CardBox}" Margin="0,10,0,0" Padding="16,10"><StackPanel>
+   <DockPanel>
+    <CheckBox x:Name="Restore" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="12,0,0,0" AutomationProperties.Name="Восстанавливать ограничения"/>
+    <StackPanel><TextBlock Text="Восстанавливать ограничения" Style="{StaticResource Label}" TextWrapping="Wrap"/>
+     <TextBlock Text="После сна Windows или сбоя связи с драйвером" Style="{StaticResource Sub}"/></StackPanel>
+   </DockPanel>
+   <Border Height="1" Background="{DynamicResource Line}" Margin="0,10"/>
+   <DockPanel>
+    <Button x:Name="Updates" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Проверить" Margin="8,0,0,0"/>
+    <StackPanel><TextBlock Text="Обновления GitHub" Style="{StaticResource Label}"/>
+     <TextBlock x:Name="UpdateStatus" Style="{StaticResource Sub}"/></StackPanel>
+   </DockPanel>
+   <Button x:Name="Release" Content="Открыть GitHub" Style="{StaticResource Btn}" HorizontalAlignment="Left" Visibility="Collapsed" Margin="0,8,0,0"/>
+  </StackPanel></Border>
   <Border x:Name="Note2" Visibility="Collapsed" BorderBrush="{DynamicResource Bad}" BorderThickness="1" CornerRadius="10" Padding="16,9" Margin="0,10,0,0"><TextBlock x:Name="NoteText2" Foreground="{DynamicResource Bad}" TextWrapping="Wrap" FontSize="12" LineHeight="17"/></Border>
+ </StackPanel></Border>
+ <Border x:Name="InfoPage" Background="{DynamicResource Bg}" Visibility="Collapsed"><StackPanel Margin="18">
+  <DockPanel><Button x:Name="BackInfo" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
+   <StackPanel><TextBlock Text="О программе" Style="{StaticResource H1}"/><TextBlock x:Name="Version" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
+  <Border Style="{StaticResource CardBox}" Margin="0,14,0,0" Padding="16,12"><StackPanel>
+   <TextBlock x:Name="InfoGpu" Style="{StaticResource Title}" TextWrapping="Wrap"/>
+   <TextBlock x:Name="InfoLaptop" Style="{StaticResource Sub}" Margin="0,2,0,10"/>
+   <ItemsControl x:Name="Details"><ItemsControl.ItemTemplate><DataTemplate>
+    <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,5"><DockPanel>
+     <TextBlock Text="{Binding Value}" Style="{StaticResource Label}" MaxWidth="190" TextWrapping="Wrap" TextAlignment="Right" DockPanel.Dock="Right"/>
+     <TextBlock Text="{Binding Key}" Style="{StaticResource Sub}" Margin="0,0,8,0"/>
+    </DockPanel></Border>
+   </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+  </StackPanel></Border>
+  <Button x:Name="CopyInfo" Content="Скопировать информацию" Style="{StaticResource Btn}" HorizontalAlignment="Right" Margin="0,10,0,0"/>
  </StackPanel></Border>
  <Border x:Name="ProcPage" Background="{DynamicResource Bg}" Visibility="Collapsed"><StackPanel Margin="18">
   <DockPanel><Button x:Name="Back2" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
