@@ -1,4 +1,4 @@
-# Dell Precision GPU Control [v1.0.5](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.5)
+# Dell Precision GPU Control [v1.0.6](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.6)
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
@@ -8,12 +8,11 @@ Set NVIDIA core and video memory clock limits on a Dell Precision laptop. Monito
 
 *The main window shows Balanced. The compact view shows Quiet. Readings and running processes are examples.*
 
-## What's new in 1.0.5
+## What's new in 1.0.6
 
-- **Monitoring.** View GPU and Hot Spot temperatures, the session peak and VRAM usage. The status indicator distinguishes standby, idle, load and throttling. Hover over a card for more detail.
-- **Profiles.** The selected profile is highlighted. Choose a temporary battery profile, restore limits after sleep and display temperature, power draw or utilization in the tray.
-- **Diagnostics.** Open **ⓘ** to copy GPU, driver, BIOS and power information. The model numbers in the compatibility table link to Dell manuals.
-- **Updates.** Check GitHub manually or automatically. Confirm installation to verify the file, keep a backup and restart the app.
+- GPU, memory controller, encoder or decoder usage now takes priority over the driver’s idle flag. The percentage on the card still shows GPU utilization alone.
+- At 0% GPU usage, the app shows **Active** if power draw reaches 15 W and the core runs at 800 MHz or higher, provided no other engine reports load.
+- While the window is open and the GPU is awake, readings refresh about every 1.5 seconds during activity and every 4 seconds at idle.
 
 ## Why limit the GPU?
 

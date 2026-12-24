@@ -18,8 +18,8 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: System.Reflection.AssemblyTitle("Dell Precision GPU Control")]
 [assembly: System.Reflection.AssemblyProduct("Dell Precision GPU Control")]
-[assembly: System.Reflection.AssemblyVersion("1.0.5.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.5")]
+[assembly: System.Reflection.AssemblyVersion("1.0.6.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.6")]
 // Без этой метки WPF округляет размеры по старым правилам и срезает рамки и буквы при масштабе 115–175 %.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 

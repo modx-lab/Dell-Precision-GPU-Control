@@ -168,21 +168,27 @@ partial class Ui
             .Concat(rows.Select(row => row.Key + ": " + row.Value)));
     }
 
-    internal static string Activity(string[] f, double u)
+    internal static string Activity(string[] f, double u, double powerDraw, double coreClock)
     {
         Func<int,bool> on = i => i < f.Length && f[i].Trim() == "Active";
         if (on(11) || on(12)) return "Перегрев";
         if (on(13)) return "Ограничение питания";
         if (on(15)) return "Аппаратное ограничение";
-        if (on(14) && u == 0) return "Простой";
+        Func<int,bool> busyEngine = i => i < f.Length && Num(f[i]) > 0;
+        bool working = u > 0 || busyEngine(7) || busyEngine(8) || busyEngine(9);
+        // Elevated power and clocks suggest activity even between utilization samples.
+        bool elevated = powerDraw >= 15 && coreClock >= 800;
+        if (!working && !elevated && on(14) && u == 0) return "Простой";
         if (on(10)) return "Предел мощности";
+        if (working) return "Под нагрузкой";
+        if (elevated) return "Активна";
         return on(14) || u == 0 ? "Простой" : "Активна";
     }
 
     void DisplayMetrics(string[] f, double p, double t, double c, double u)
     {
         currentTemp = t; currentPower = p; load = u;
-        activity = Activity(f,u);
+        activity = Activity(f,u,p,c);
         powerStats.Add(p);
         tempStats.Add(t);
         Func<int,double> value = i => i < f.Length ? Num(f[i]) : double.NaN;

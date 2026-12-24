@@ -437,7 +437,7 @@ partial class Ui
         F<TextBlock>("PowerText").SetResourceReference(TextBlock.ForegroundProperty,color);
         F<TextBlock>("PowerIco").SetResourceReference(TextBlock.ForegroundProperty,color);
         if (!asleep && status != "Простой" && status != "Перегрев")
-            F<TextBlock>("PowerIco").Foreground = status == "Активна" ? Brushes.MediumSeaGreen : Brushes.DarkOrange;
+            F<TextBlock>("PowerIco").Foreground = status == "Активна" || status == "Под нагрузкой" ? Brushes.MediumSeaGreen : Brushes.DarkOrange;
         if (F<Border>("InfoPage").Visibility == Visibility.Visible) ShowInfo();
         F<UniformGrid>("Stats").Visibility = asleep ? Visibility.Hidden : Visibility.Visible;
         F<Border>("Sleep").Visibility = asleep ? Visibility.Visible : Visibility.Collapsed;
@@ -579,8 +579,8 @@ partial class Ui
         currentMemory = Num(f[4]);
         asleep = false;
         if (shown) ShowPrograms(Sys.Programs(pow));
-        pause = u > 0 ? 1.5 : Math.Min(30, Math.Max(4, pause * 2));
-        next = DateTime.Now.AddSeconds(shown ? pause : trayMode == 0 ? 60 : Math.Max(5,pause));
+        pause = activity == "Простой" ? Math.Min(30, Math.Max(4, pause * 2)) : 1.5;
+        next = DateTime.Now.AddSeconds(shown ? Math.Min(4, pause) : trayMode == 0 ? 60 : Math.Max(5,pause));
         if (!double.IsNaN(c)) { clock = c; above = limit > 0 && c > limit + 20 ? above + 1 : 0; }
         UpdateStatus();
     }
