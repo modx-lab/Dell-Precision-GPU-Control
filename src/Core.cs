@@ -225,6 +225,20 @@ static class Sys
         return steps;
     }
 
+    // Для обоих профилей выбираем ступень около 90% пика. Если между
+    // низкими частотами и максимумом нет подходящей ступени, оставляем авто.
+    public static int PresetMemory(int[] steps)
+    {
+        int max = steps[steps.Length - 1], best = 0;
+        for (int i = 1; i < steps.Length - 1; i++)
+        {
+            int value = steps[i];
+            if (value >= max * 0.8 && Math.Abs(value - max * 0.9) < Math.Abs(best - max * 0.9))
+                best = value;
+        }
+        return best;
+    }
+
     public static bool SetMemory(int min, int max, out string response)
     {
         string args = max == 0 ? "-rmc" : "-lmc " + min + "," + max;

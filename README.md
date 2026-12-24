@@ -18,12 +18,21 @@ On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/work
 
 ## Choose a mode
 
-| Goal | What to do |
-| --- | --- |
-| Reduce heat | Choose one of two presets or set a custom core clock limit. |
-| Limit VRAM speed | If the second slider is available, select a limit and click **Apply**. **Auto** returns memory control to the driver. Quiet and Medium show core and memory limits in MHz. |
-| Lower the power limit | Enable **Reduced power limit** to disable Dynamic Boost. On the tested RTX A2000, the limit dropped from 45 W to 40 W. |
-| Restore default settings | Select **Standard** and turn off **Reduced power limit**. |
+The table shows **upper limits**, not live readings, for a Precision 5560 with an RTX A2000. Start with **Balanced** and switch to **Quiet** if you want to reduce heat further.
+
+| Mode | Core | VRAM | When to use it |
+| --- | ---: | ---: | --- |
+| **Quiet** | 1000 MHz | 5001 MHz | To reduce heat when you can trade some performance for a lower core clock. |
+| **Balanced** | 1200 MHz | 5001 MHz | For everyday work that benefits from a higher core clock. |
+| **Standard** | Auto | Auto | To remove both clock limits and let the driver manage them. |
+
+> These values apply to the current source code. In the **v1.0.3** release, Quiet uses 810 MHz for VRAM on this GPU. To match the new preset, set 1000 MHz for the core and 5001 MHz for VRAM, then click **Apply**.
+
+On other GPUs, the limits depend on the clocks reported by the driver. Both presets choose a supported VRAM clock near 90% of the maximum. Only clocks at or above 80% and below 100% qualify. If none qualify, the driver manages VRAM automatically.
+
+**Manual settings.** Adjust the core slider and, if available, the VRAM slider. Select **Auto** to leave VRAM under driver control. Click **Apply** to save your selection.
+
+**Power limit.** The **Reduced power limit** switch disables Dynamic Boost independently of the selected mode. On the test GPU, the limit dropped from 45 W to 40 W. To restore all defaults, select **Standard** and turn the switch off.
 
 Limiting the clock speed can reduce performance in games and demanding applications.
 
