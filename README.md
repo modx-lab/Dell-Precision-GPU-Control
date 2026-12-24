@@ -8,6 +8,13 @@ Set NVIDIA core and video memory clock limits on a Dell Precision laptop. Monito
 
 *The main window shows Balanced. The compact view shows Quiet. Readings and running processes are examples.*
 
+## What's new in 1.0.5
+
+- **Monitoring.** View GPU and Hot Spot temperatures, the session peak and VRAM usage. The status indicator distinguishes standby, idle, load and throttling. Hover over a card for more detail.
+- **Profiles.** The selected profile is highlighted. Choose a temporary battery profile, restore limits after sleep and display temperature, power draw or utilization in the tray.
+- **Diagnostics.** Open **ⓘ** to copy GPU, driver, BIOS and power information. The model numbers in the compatibility table link to Dell manuals.
+- **Updates.** Check GitHub manually or automatically. Confirm installation to verify the file, keep a backup and restart the app.
+
 ## Why limit the GPU?
 
 Dell packed a powerful CPU and a dedicated GPU into the slim chassis of the [Precision 5560](https://www.notebookcheck.net/Dell-Precision-5560-workstation-review-The-Quadro-RTX-A2000-boost.568606.0.html). When both chips run under sustained load, the cooling system can struggle to dissipate the heat. The laptop may reduce clock speeds to prevent overheating.
@@ -115,8 +122,6 @@ Click the gear in the upper-right corner to choose English, Russian or Ukrainian
 Windows SmartScreen may display a warning because the app is unsigned.
 
 ### Updates
-
-> If your **v1.0.5** has no automatic update switch, download the revised EXE from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.5) and replace your copy manually. Both builds have the same version number.
 
 **Check for updates automatically** is on by default. The app checks GitHub at startup and every 24 hours while running. Turn it off to use only **Check**. Click the tray notification to open Settings.
 
