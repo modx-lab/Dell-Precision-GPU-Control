@@ -5,22 +5,37 @@ $src = "$PSScriptRoot\src"
 $out = "$PSScriptRoot\build"
 New-Item -ItemType Directory -Force $out | Out-Null
 
-# Fonts are embedded as WPF resources; the resource name must match the assembly name.
-$w = New-Object System.Resources.ResourceWriter "$out\fonts.resources"
-foreach ($f in 'Inter-Regular.ttf', 'Inter-Medium.ttf', 'Inter-SemiBold.ttf', 'InterDisplay-Bold.ttf', 'LICENSE.txt') {
-    $stream = New-Object System.IO.MemoryStream (, [System.IO.File]::ReadAllBytes("$src\fonts\$f"))
-    $w.AddResource('fonts/' + $f.ToLowerInvariant(), [System.IO.Stream]$stream)
+$target = Join-Path $out 'Dell Precision GPU Control.exe'
+$work = Join-Path $out ('.build-' + [guid]::NewGuid().ToString('N'))
+$resources = Join-Path $work 'fonts.resources'
+$binary = Join-Path $work 'PrecisionGpuControl.exe'
+New-Item -ItemType Directory -Path $work | Out-Null
+
+try {
+    # WPF looks up embedded fonts by assembly name.
+    $writer = [System.Resources.ResourceWriter]::new($resources)
+    try {
+        foreach ($font in 'Inter-Regular.ttf', 'Inter-Medium.ttf', 'Inter-SemiBold.ttf', 'InterDisplay-Bold.ttf', 'LICENSE.txt') {
+            $stream = [System.IO.MemoryStream]::new([System.IO.File]::ReadAllBytes("$src\fonts\$font"))
+            $writer.AddResource('fonts/' + $font.ToLowerInvariant(), $stream, $true)
+        }
+    } finally {
+        $writer.Dispose()
+    }
+
+    $opt = @('-nologo', '-nowarn:618', '-codepage:65001', '-target:winexe', '-platform:x64', '-optimize', "-lib:$fx\WPF",
+        '-r:PresentationCore.dll', '-r:PresentationFramework.dll', '-r:WindowsBase.dll', '-r:System.Xaml.dll', '-r:System.Runtime.Serialization.dll',
+        "-resource:$src\ui.xaml,ui.xaml", "-resource:$resources,PrecisionGpuControl.g.resources",
+        "-win32icon:$src\icons\app.ico", "-win32manifest:$src\app.manifest", "-out:$binary")
+    foreach ($i in 'app', 'on', 'off', 'on-sleep', 'off-sleep') { $opt += "-resource:$src\icons\$i.ico,$i.ico" }
+    & "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs" "$src\Monitor.cs" "$src\Updates.cs"
+    if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+
+    Move-Item -LiteralPath $binary -Force -Destination $target
+} finally {
+    foreach ($path in $binary, $resources) {
+        if (Test-Path -LiteralPath $path -PathType Leaf) { Remove-Item -LiteralPath $path }
+    }
+    [System.IO.Directory]::Delete($work)
 }
-$w.Generate(); $w.Close()
-
-$opt = @('-nologo', '-nowarn:618', '-codepage:65001', '-target:winexe', '-platform:x64', '-optimize', "-lib:$fx\WPF",
-    '-r:PresentationCore.dll', '-r:PresentationFramework.dll', '-r:WindowsBase.dll', '-r:System.Xaml.dll', '-r:System.Runtime.Serialization.dll',
-    "-resource:$src\ui.xaml,ui.xaml", "-resource:$out\fonts.resources,PrecisionGpuControl.g.resources",
-    "-win32icon:$src\icons\app.ico", "-win32manifest:$src\app.manifest", "-out:$out\PrecisionGpuControl.exe")
-foreach ($i in 'app', 'on', 'off', 'on-sleep', 'off-sleep') { $opt += "-resource:$src\icons\$i.ico,$i.ico" }
-& "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs" "$src\Monitor.cs" "$src\Updates.cs"
-if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-
-Move-Item -Force "$out\PrecisionGpuControl.exe" "$out\Dell Precision GPU Control.exe"
-Remove-Item "$out\fonts.resources"
-Write-Host "Done: $out\Dell Precision GPU Control.exe"
+Write-Host "Done: $target"
