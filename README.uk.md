@@ -1,4 +1,4 @@
-# Dell Precision GPU Control
+# Dell Precision GPU Control [v1.0.3](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.3)
 
 [English](README.md) · [Русский](README.ru.md) · **Українська** · [Завантажити для Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
@@ -31,7 +31,7 @@
 
 **Перевірено лише на Dell Precision 5560 з RTX A2000.** Доступність функцій залежить від відеокарти й драйвера.
 
-На GitHub Shift + клацання відкриває нове вікно, Ctrl + клацання — нову вкладку. Щоб відкривати посилання звичайним клацанням в окремій вкладці або вікні, [завантажте HTML-довідник](manuals.html) і відкрийте його в браузері.
+Якщо виникнуть проблеми, ви завжди можете [поставити мені запитання на GitHub](https://github.com/modx-lab/Dell-Precision-GPU-Control/issues/new) або [надіслати виправлення через pull request](https://github.com/modx-lab/Dell-Precision-GPU-Control/compare).
 
 | Dell Precision | Варіанти відеокарт NVIDIA | Документація |
 | --- | --- | --- |

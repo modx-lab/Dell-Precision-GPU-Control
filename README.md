@@ -1,4 +1,4 @@
-# Dell Precision GPU Control
+# Dell Precision GPU Control [v1.0.3](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.3)
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
@@ -31,7 +31,7 @@ Limiting the clock speed can reduce performance in games and demanding applicati
 
 **Tested only on a Dell Precision 5560 with an RTX A2000.** Available features depend on your GPU and driver.
 
-On GitHub, Shift+click opens a new window and Ctrl+click opens a new tab. For a regular click, [download the HTML directory](manuals.html) and open it in your browser.
+If you run into a problem, you can [ask me directly on GitHub](https://github.com/modx-lab/Dell-Precision-GPU-Control/issues/new) or [submit a fix in a pull request](https://github.com/modx-lab/Dell-Precision-GPU-Control/compare).
 
 | Dell Precision | NVIDIA GPU options | Documentation |
 | --- | --- | --- |
