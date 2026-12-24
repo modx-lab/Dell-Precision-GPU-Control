@@ -229,11 +229,7 @@ partial class Ui
             button.Content = L.T("Скопировать информацию");
             button.IsEnabled = true;
         };
-        F<Button>("Updates").Click += async delegate { await CheckUpdates(); };
-        F<Button>("Release").Click += delegate {
-            try { System.Diagnostics.Process.Start("https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"); }
-            catch (System.ComponentModel.Win32Exception e) { Say(e.Message); }
-        };
+        SetupUpdates();
         trayMode = Math.Max(0,Math.Min(3,Sys.Read("TrayMode",0)));
         batteryMode = Math.Max(0,Math.Min(3,Sys.Read("BatteryMode",0)));
         F<RadioButton>("Tray"+trayMode).IsChecked = true;
@@ -251,49 +247,6 @@ partial class Ui
         }
         Microsoft.Win32.SystemEvents.PowerModeChanged += OnPowerMode;
     }
-    internal static Version LatestVersion()
-    {
-        // Read the public release redirect only. No download or execution.
-        const string root = "https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/";
-        var request = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(root + "latest");
-        request.AllowAutoRedirect = false;
-        request.Timeout = request.ReadWriteTimeout = 10000;
-        request.UserAgent = "Dell-Precision-GPU-Control/" + CurrentVersion;
-        using (var response = (System.Net.HttpWebResponse)request.GetResponse())
-        {
-            string path = response.Headers["Location"];
-            Uri url;
-            Version latest;
-            if (string.IsNullOrEmpty(path) || !Uri.TryCreate(request.RequestUri, path, out url) ||
-                !url.AbsoluteUri.StartsWith(root + "tag/", StringComparison.OrdinalIgnoreCase) ||
-                !Version.TryParse(url.Segments.Last().TrimStart('v','V'), out latest))
-                throw new System.Net.WebException();
-            return latest;
-        }
-    }
-
-    async Task CheckUpdates()
-    {
-        var button = F<Button>("Updates");
-        var result = F<TextBlock>("UpdateStatus");
-        var release = F<Button>("Release");
-        button.IsEnabled = false;
-        release.Visibility = Visibility.Collapsed;
-        result.Text = L.T("Проверка…");
-        try
-        {
-            var latest = await Task.Run(() => LatestVersion());
-            result.Text = latest > CurrentVersion ? L.T("Доступна версия ") + latest : L.T("Обновлений нет");
-            if (latest > CurrentVersion) release.Visibility = Visibility.Visible;
-        }
-        catch (System.Net.WebException)
-        {
-            result.Text = L.T("Не удалось проверить обновления");
-            release.Visibility = Visibility.Visible;
-        }
-        finally { button.IsEnabled = true; }
-    }
-
     void SaveOption(string name,int value)
     {
         try { Sys.Write(name,value); }

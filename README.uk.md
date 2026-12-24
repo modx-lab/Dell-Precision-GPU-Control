@@ -2,11 +2,11 @@
 
 [English](README.md) · [Русский](README.ru.md) · **Українська** · [Завантажити для Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
-Утиліта для ноутбуків Dell Precision дає змогу обмежити частоту й потужність відеокарти NVIDIA, щоб зменшити нагрівання та споживання енергії.
+Утиліта для ноутбуків Dell Precision дає змогу обмежити частоти ядра й відеопам’яті NVIDIA, стежити за потужністю, температурою GPU й Hot Spot та бачити причини тротлінгу. Для роботи від батареї можна вибрати окремий профіль.
 
 <img src="screenshots/main-uk.png" width="600" alt="Головне вікно">
 
-*Показники відеокарти й процеси на знімках наведено для прикладу.*
+*У головному вікні вибрано режим «Середній», у компактному — «Тихий». Показники датчиків і процеси наведено для прикладу.*
 
 ## Навіщо обмежувати частоту відеокарти
 
@@ -42,36 +42,38 @@
 
 Якщо виникнуть проблеми, ви завжди можете [поставити мені запитання на GitHub](https://github.com/modx-lab/Dell-Precision-GPU-Control/issues/new) або [надіслати виправлення через pull request](https://github.com/modx-lab/Dell-Precision-GPU-Control/compare).
 
-| Dell Precision | Варіанти відеокарт NVIDIA | Документація |
-| --- | --- | --- |
-| [5510](https://www.dell.com/support/product-details/en-us/product/precision-m5510-workstation) | Quadro M1000M | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-m5510-workstation/resources/manuals) |
-| [5520](https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Precision-5520-Spec-Sheet.pdf#page=2) | Quadro M1200 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-5520-laptop/resources/manuals) |
-| [5530](https://dl.dell.com/topicspdf/precision-15-5530-laptop_specifications_en-us.pdf#page=10) | Quadro P1000, Quadro P2000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-5530-laptop/resources/manuals) |
-| [5540](https://i.dell.com/sites/csdocuments/shared-content_data-sheets_documents/en/precision-5540-spec-sheet.pdf#page=4) | Quadro T1000, Quadro T2000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-5540-laptop/resources/manuals) |
-| [5550](https://www.dell.com/en-us/shop/workstations-isv-certified/spd/precision-15-5550-laptop) | Quadro T1000, Quadro T2000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-5550-laptop/manuals) |
-| [5560](https://downloads.dell.com/topicspdf/precision-15-5560-laptop_Owners-Manual_en-us.pdf#page=20) | T1200, **RTX A2000** | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-5560-laptop/manuals) |
-| [5570](https://www.dell.com/en-us/shop/laptops-2-in-1-pcs/spd/precision-15-5570-laptop) | RTX A1000, RTX A2000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-5570-laptop/manuals) |
-| [5680](https://www.dell.com/en-us/shop/laptops/spd/precision-16-5680-laptop) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada, GeForce RTX 4090 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-16-5680-laptop/resources/manuals) |
-| [5690](https://www.dell.com/en-us/shop/dell-laptops/precision-5690-workstation/spd/precision-16-5690-laptop) | RTX 1000 Ada, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-16-5690-laptop/resources/manuals) |
-| [5750](https://dl.dell.com/topicspdf/precision-17-5750-laptop_Owners-Manual_en-us.pdf#page=14) | Quadro T2000, Quadro RTX 3000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-5750-laptop/resources/manuals) |
-| [5760](https://dl.dell.com/topicspdf/precision-17-5760-laptop_users-guide_en-us.pdf#page=19) | RTX A2000, RTX A3000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-5760-laptop/resources/manuals) |
-| [5770](https://www.dell.com/en-us/shop/dell-laptops-and-notebooks/spd/precision-17-5770-laptop) | RTX A2000, RTX A3000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-5770-laptop/resources/manuals) |
-| [7510](https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/en/us/Dell_Precision_15_7000_Series_7510_Spec_Sheet.pdf#page=2) | Quadro M1000M, Quadro M2000M | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-m7510-workstation/resources/manuals) |
-| [7520](https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Precision-7520-Spec-Sheet.pdf#page=2) | Quadro M1200, Quadro M2200 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-7520-laptop/resources/manuals) |
-| [7530](https://i.dell.com/sites/csdocuments/Product_Docs/en/precision-7530-spec-sheet.pdf#page=4) | Quadro P1000, Quadro P2000, Quadro P3200 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-7530-laptop/resources/manuals) |
-| [7540](https://i.dell.com/sites/csdocuments/shared-content_data-sheets_documents/en/us/861_dell_precision_7540_spec_sheet.pdf#page=4) | Quadro T1000, Quadro T2000, Quadro RTX 3000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-7540-laptop/manuals) |
-| [7550](https://downloads.dell.com/topicspdf/precision-15-7550-laptop_Users-Guide_en-us.pdf#page=5) | Quadro T1000, Quadro T2000, Quadro RTX 3000, Quadro RTX 4000, Quadro RTX 5000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-7550-laptop/resources/manuals) |
-| [7560](https://downloads.dell.com/topicspdf/precision-15-7560-laptop_Owners-Manual6_en-us.pdf#page=4) | T1200, RTX A2000, RTX A3000, RTX A4000, RTX A5000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-15-7560-laptop/resources/manuals) |
-| [7670](https://i.dell.com/sites/csdocuments/Merchandizing_Docs/ja/mws-precision-7670-spec-sheet-jp.pdf#page=7) | RTX A1000, RTX A2000, RTX A3000, RTX A4500, RTX A5500, GeForce RTX 3080 Ti | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-16-7670-laptop/resources/manuals) |
-| [7680](https://www.dell.com/fr-ch/shop/cty/pdp/spd/precision-16-7680-laptop) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada, GeForce RTX 4090 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-16-7680-laptop/resources/manuals) |
-| [7710](https://dl.dell.com/topicspdf/precision-m7710-workstation_owners-manual_en-us.pdf#page=51) | Quadro M3000M, Quadro M4000M, Quadro M5000M | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-m7710-workstation/resources/manuals) |
-| [7720](https://dl.dell.com/topicspdf/precision-17-7720-laptop_owners-manual_en-us.pdf#page=59) | Quadro M1200, Quadro P3000, Quadro P4000, Quadro P5000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-7720-laptop/resources/manuals) |
-| [7730](https://i.dell.com/sites/csdocuments/Product_Docs/en/precision-7730-spec-sheet.pdf#page=4) | Quadro P3200, Quadro P4200, Quadro P5200 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-7730-laptop/resources/manuals) |
-| [7740](https://downloads.dell.com/topicspdf/precision-17-7740-laptop_Owners-Manual_en-us.pdf#page=15) | Quadro RTX 3000, Quadro RTX 4000, Quadro RTX 5000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-7740-laptop/resources/manuals) |
-| [7750](https://dl.dell.com/topicspdf/precision-17-7750-laptop_users-guide_en-us.pdf#page=5) | Quadro T1000, Quadro RTX 3000, Quadro RTX 4000, Quadro RTX 5000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-7750-laptop/resources/manuals) |
-| [7760](https://dl.dell.com/topicspdf/precision-17-7760-laptop_owners-manual_en-us.pdf#page=21) | T1200, RTX A3000, RTX A4000, RTX A5000 | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-7760-laptop/resources/manuals) |
-| [7770](https://www.dell.com/en-us/shop/dell-laptops/precision-7770-workstation/spd/precision-17-7770-laptop) | RTX A1000, RTX A3000, RTX A4500, RTX A5500, GeForce RTX 3080 Ti | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-7770-laptop/resources/manuals) |
-| [7780](https://www.dell.com/en-us/shop/dell-laptops/precision-7780-workstation/spd/precision-17-7780-laptop) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada | [Посібники](https://www.dell.com/support/product-details/en-us/product/precision-17-7780-laptop/resources/manuals) |
+Натисніть номер моделі, щоб відкрити офіційні посібники Dell.
+
+| Dell Precision | Варіанти відеокарт NVIDIA |
+| --- | --- |
+| [5510](https://www.dell.com/support/product-details/en-us/product/precision-m5510-workstation/resources/manuals) | Quadro M1000M |
+| [5520](https://www.dell.com/support/product-details/en-us/product/precision-15-5520-laptop/resources/manuals) | Quadro M1200 |
+| [5530](https://www.dell.com/support/product-details/en-us/product/precision-15-5530-laptop/resources/manuals) | Quadro P1000, Quadro P2000 |
+| [5540](https://www.dell.com/support/product-details/en-us/product/precision-15-5540-laptop/resources/manuals) | Quadro T1000, Quadro T2000 |
+| [5550](https://www.dell.com/support/product-details/en-us/product/precision-15-5550-laptop/manuals) | Quadro T1000, Quadro T2000 |
+| [5560](https://www.dell.com/support/product-details/en-us/product/precision-15-5560-laptop/manuals) | T1200, **RTX A2000** |
+| [5570](https://www.dell.com/support/product-details/en-us/product/precision-15-5570-laptop/manuals) | RTX A1000, RTX A2000 |
+| [5680](https://www.dell.com/support/product-details/en-us/product/precision-16-5680-laptop/resources/manuals) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada, GeForce RTX 4090 |
+| [5690](https://www.dell.com/support/product-details/en-us/product/precision-16-5690-laptop/resources/manuals) | RTX 1000 Ada, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada |
+| [5750](https://www.dell.com/support/product-details/en-us/product/precision-17-5750-laptop/resources/manuals) | Quadro T2000, Quadro RTX 3000 |
+| [5760](https://www.dell.com/support/product-details/en-us/product/precision-17-5760-laptop/resources/manuals) | RTX A2000, RTX A3000 |
+| [5770](https://www.dell.com/support/product-details/en-us/product/precision-17-5770-laptop/resources/manuals) | RTX A2000, RTX A3000 |
+| [7510](https://www.dell.com/support/product-details/en-us/product/precision-m7510-workstation/resources/manuals) | Quadro M1000M, Quadro M2000M |
+| [7520](https://www.dell.com/support/product-details/en-us/product/precision-15-7520-laptop/resources/manuals) | Quadro M1200, Quadro M2200 |
+| [7530](https://www.dell.com/support/product-details/en-us/product/precision-15-7530-laptop/resources/manuals) | Quadro P1000, Quadro P2000, Quadro P3200 |
+| [7540](https://www.dell.com/support/product-details/en-us/product/precision-15-7540-laptop/manuals) | Quadro T1000, Quadro T2000, Quadro RTX 3000 |
+| [7550](https://www.dell.com/support/product-details/en-us/product/precision-15-7550-laptop/resources/manuals) | Quadro T1000, Quadro T2000, Quadro RTX 3000, Quadro RTX 4000, Quadro RTX 5000 |
+| [7560](https://www.dell.com/support/product-details/en-us/product/precision-15-7560-laptop/resources/manuals) | T1200, RTX A2000, RTX A3000, RTX A4000, RTX A5000 |
+| [7670](https://www.dell.com/support/product-details/en-us/product/precision-16-7670-laptop/resources/manuals) | RTX A1000, RTX A2000, RTX A3000, RTX A4500, RTX A5500, GeForce RTX 3080 Ti |
+| [7680](https://www.dell.com/support/product-details/en-us/product/precision-16-7680-laptop/resources/manuals) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada, GeForce RTX 4090 |
+| [7710](https://www.dell.com/support/product-details/en-us/product/precision-m7710-workstation/resources/manuals) | Quadro M3000M, Quadro M4000M, Quadro M5000M |
+| [7720](https://www.dell.com/support/product-details/en-us/product/precision-17-7720-laptop/resources/manuals) | Quadro M1200, Quadro P3000, Quadro P4000, Quadro P5000 |
+| [7730](https://www.dell.com/support/product-details/en-us/product/precision-17-7730-laptop/resources/manuals) | Quadro P3200, Quadro P4200, Quadro P5200 |
+| [7740](https://www.dell.com/support/product-details/en-us/product/precision-17-7740-laptop/resources/manuals) | Quadro RTX 3000, Quadro RTX 4000, Quadro RTX 5000 |
+| [7750](https://www.dell.com/support/product-details/en-us/product/precision-17-7750-laptop/resources/manuals) | Quadro T1000, Quadro RTX 3000, Quadro RTX 4000, Quadro RTX 5000 |
+| [7760](https://www.dell.com/support/product-details/en-us/product/precision-17-7760-laptop/resources/manuals) | T1200, RTX A3000, RTX A4000, RTX A5000 |
+| [7770](https://www.dell.com/support/product-details/en-us/product/precision-17-7770-laptop/resources/manuals) | RTX A1000, RTX A3000, RTX A4500, RTX A5500, GeForce RTX 3080 Ti |
+| [7780](https://www.dell.com/support/product-details/en-us/product/precision-17-7780-laptop/resources/manuals) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada |
 
 ### Чому деякі функції можуть бути недоступні
 
@@ -106,13 +108,28 @@
 
 **«Відновлювати обмеження»** увімкнено за замовчуванням. Після виходу Windows зі сну або відновлення зв’язку з драйвером програма чекає на пробудження відеокарти й повторно застосовує обмеження частот. Вимкнення цієї функції не впливає на автозапуск і профіль батареї.
 
-У розділі **«Оновлення з GitHub»** натисніть **«Перевірити»**, щоб порівняти встановлену версію з останнім випуском. Програма звертається до GitHub лише на запит. Якщо є оновлення, можна відкрити сторінку випуску й установити його вручну.
-
 <img src="screenshots/settings-uk.png" width="600" alt="Налаштування">
 
 **Автозапуск типово ввімкнено.** Програма копіює себе до `C:\Program Files\Precision-GPU`, створює завдання в Планувальнику завдань і відновлює параметри під час входу у Windows.
 
 Програма не має цифрового підпису, тому Windows SmartScreen може показати попередження.
+
+### Оновлення
+
+> В опублікованій версії **v1.0.5** є ручна перевірка через GitHub. Автоматична перевірка й установлення з програми доступні у збірці з поточного вихідного коду.
+
+**«Автоматично перевіряти оновлення»** увімкнено за замовчуванням. Програма перевіряє GitHub під час запуску й кожні 24 години роботи. Якщо вимкнути перемикач, залишиться ручна перевірка кнопкою **«Перевірити»**. Натисніть сповіщення в треї, щоб відкрити налаштування.
+
+Натисніть **«Оновити й перезапустити»** та підтвердьте завантаження EXE. Програма перевірить розмір, SHA-256 і версію файлу, збереже поруч попередню версію з розширенням `.bak` і перезапуститься за тим самим шляхом. Якщо новий процес не запуститься, програма спробує відновити резервну копію. Якщо у випуску немає EXE з контрольною сумою, скористайтеся кнопкою **«Відкрити GitHub»**.
+
+<details>
+<summary>Показати приклад доступного оновлення</summary>
+
+Версію 1.0.6 на знімку наведено для прикладу. Перед заміною програма покаже шлях до EXE та запитає підтвердження.
+
+<img src="screenshots/update-uk.png" width="600" alt="Показати приклад доступного оновлення">
+
+</details>
 
 ### Компактний режим · Світла тема
 
