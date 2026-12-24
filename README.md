@@ -104,6 +104,8 @@ Open **ⓘ** for the app version, laptop BIOS, NVIDIA driver, VBIOS, VRAM type, 
 
 Hover over the cards for more readings. The status under the laptop name distinguishes standby, idle and active use, and shows thermal or power limits reported by the driver.
 
+**Utilization** shows the percentage of the last NVIDIA sampling interval during which the GPU ran at least one kernel. VRAM usage appears below it. The status can show **Under load** even at 0% GPU utilization if the memory controller, encoder or decoder is busy.
+
 <img src="screenshots/info-en.png" width="600" alt="GPU information">
 
 ## Settings
