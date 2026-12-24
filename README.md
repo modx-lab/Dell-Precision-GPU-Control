@@ -1,10 +1,12 @@
 # Dell Precision GPU Control
 
-**English** · [Русский](README.ru.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
+**English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
 Limit the clock speed and power draw of your NVIDIA GPU to reduce heat and energy use on a Dell Precision laptop.
 
-![Dell Precision GPU Control main window](screenshots/main.png)
+<img src="screenshots/main-en.png" width="600" alt="Main window">
+
+*GPU readings and processes are examples.*
 
 ## Choose a mode
 
@@ -26,11 +28,26 @@ You need 64-bit Windows, .NET Framework 4.7.2 or later, an NVIDIA driver and adm
 
 1. Download the `.exe` from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and run it as administrator. No installer is required.
 2. Choose a mode and check temperature and power draw under your usual workload. The window also shows clock speeds, GPU utilization, standby status and processes using the GPU.
-3. Choose a language (English, Russian or Ukrainian) and a light or dark theme in settings. Use compact mode to keep an eye on GPU readings.
+
+## Settings
+
+Click the gear in the upper-right corner to choose English, Russian or Ukrainian, switch between dark, light and system themes, or change compact mode and startup preferences.
+
+<img src="screenshots/settings-en.png" width="600" alt="Settings">
 
 **Start at Windows sign-in is enabled by default.** The app copies itself to `C:\Program Files\Precision-GPU`, creates a scheduled task and restores your settings at sign-in.
 
 Windows SmartScreen may display a warning because the app is unsigned.
+
+### Compact mode · Light theme
+
+<img src="screenshots/compact-en.png" width="400" alt="Compact mode · Light theme">
+
+### GPU processes
+
+Click the processes card to see executable names and paths.
+
+<img src="screenshots/processes-en.png" width="600" alt="GPU processes">
 
 ## Uninstall
 
