@@ -45,6 +45,8 @@ Limiting the clock speed can reduce performance in games and demanding applicati
 | 5760 | RTX A2000, RTX A3000 |
 | 5770 | RTX A2000, RTX A3000 |
 
+> On older models **Precision 5510, 5520 and 5530**, some features may be unavailable due to NVIDIA driver limitations.
+
 You need 64-bit Windows, .NET Framework 4.7.2 or later, an NVIDIA driver and administrator rights.
 
 ## First run
