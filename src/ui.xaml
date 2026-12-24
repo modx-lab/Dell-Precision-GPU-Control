@@ -74,16 +74,21 @@
     <StackPanel VerticalAlignment="Center"><TextBlock Text="Видеокарта в режиме ожидания" Style="{StaticResource Title}"/><TextBlock Text="Энергопотребление минимальное. Показатели отобразятся после перехода видеокарты в активный режим." Style="{StaticResource Sub}"/></StackPanel></DockPanel></Border></Grid>
   <Grid x:Name="Cards" Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="0"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <Border Style="{StaticResource CardBox}" Padding="16,13"><StackPanel x:Name="Controls">
-   <TextBlock Text="Максимальная частота ядра" Style="{StaticResource Title}"/>
-   <TextBlock Text="Снижение частоты уменьшает нагрев и энергопотребление" Style="{StaticResource Sub}"/>
+   <TextBlock x:Name="ClockTitle" Text="Максимальная частота ядра" Style="{StaticResource Title}"/>
+   <TextBlock x:Name="ClockHint" Text="Снижение частоты уменьшает нагрев и энергопотребление" Style="{StaticResource Sub}"/>
    <Border Style="{StaticResource TabList}" Margin="0,10,0,0"><UniformGrid Columns="3">
     <RadioButton x:Name="Quiet" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Тихий"><StackPanel><TextBlock Text="Тихий" HorizontalAlignment="Center"/><TextBlock x:Name="QuietText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
     <RadioButton x:Name="Mid" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Средний"><StackPanel><TextBlock Text="Средний" HorizontalAlignment="Center"/><TextBlock x:Name="MidText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
     <RadioButton x:Name="Full" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Без ограничений"><StackPanel><TextBlock Text="Стандартный" HorizontalAlignment="Center"/><TextBlock Text="без ограничений" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton></UniformGrid></Border>
    <Border x:Name="CustomCard" BorderThickness="1" CornerRadius="8" Padding="12,7" Margin="0,10,0,2"><DockPanel>
     <Button x:Name="Apply" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Применить" Margin="14,0,0,0" VerticalAlignment="Center"/>
-    <StackPanel><DockPanel><TextBlock DockPanel.Dock="Right" UseLayoutRounding="False" Padding="0,0,1,0"><Run x:Name="CustomNum" FontWeight="SemiBold"/><Run x:Name="CustomUnit" Foreground="{DynamicResource Dim}"/></TextBlock><TextBlock Text="Другое значение" Style="{StaticResource Label}"/></DockPanel>
-     <Slider x:Name="Custom" Minimum="300" Maximum="2100" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" Margin="0,1,0,0" AutomationProperties.Name="Другое значение, МГц"/></StackPanel>
+    <StackPanel><DockPanel><TextBlock DockPanel.Dock="Right" UseLayoutRounding="False" Padding="0,0,1,0"><Run x:Name="CustomNum" FontWeight="SemiBold"/><Run x:Name="CustomUnit" Foreground="{DynamicResource Dim}"/></TextBlock><TextBlock x:Name="CoreLabel" Text="Другое значение" Style="{StaticResource Label}"/></DockPanel>
+     <Slider x:Name="Custom" Minimum="300" Maximum="2100" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" Margin="0,1,0,0" AutomationProperties.Name="Другое значение, МГц"/>
+     <StackPanel x:Name="MemoryRow" Visibility="Collapsed" Margin="0,5,0,0">
+      <DockPanel><TextBlock x:Name="MemoryValue" DockPanel.Dock="Right" FontWeight="SemiBold"/><TextBlock Text="Видеопамять" Style="{StaticResource Label}"/></DockPanel>
+      <Slider x:Name="Memory" Minimum="0" Maximum="1" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Видеопамять"/>
+     </StackPanel>
+    </StackPanel>
    </DockPanel></Border>
   </StackPanel></Border>
   <Grid x:Name="Side" Grid.Row="1" Margin="0,10,0,0"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>

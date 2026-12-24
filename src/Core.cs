@@ -203,6 +203,36 @@ static class Sys
 
     const string ClockQuery = "--query-supported-clocks=mem,gr --format=csv,noheader,nounits";
 
+    // Индекс 0 означает штатное управление памятью. Не используем отложенную
+    // смену частоты, требующую перезагрузки драйвера.
+    public static int[] MemorySteps()
+    {
+        string info, rows;
+        if (Exec("nvidia-smi.exe", "-i 0 -lmci", out info) != 0 ||
+            info.IndexOf(": Runtime", StringComparison.OrdinalIgnoreCase) < 0 ||
+            Exec("nvidia-smi.exe", "-i 0 " + ClockQuery, out rows) != 0) return new int[] { 0 };
+        var values = new SortedSet<int> { 0 };
+        foreach (string row in rows.Split('\n'))
+        {
+            string[] pair = row.Split(',');
+            int mem, gr;
+            if (pair.Length == 2 && int.TryParse(pair[0], out mem) && mem > 0 &&
+                int.TryParse(pair[1], out gr) && gr > 0) values.Add(mem);
+        }
+        if (values.Count < 3) return new int[] { 0 };
+        int[] steps = new int[values.Count];
+        values.CopyTo(steps);
+        return steps;
+    }
+
+    public static bool SetMemory(int min, int max, out string response)
+    {
+        string args = max == 0 ? "-rmc" : "-lmc " + min + "," + max;
+        int code = Exec("nvidia-smi.exe", "-i 0 " + args, out response);
+        if (code != 0 && response.Length == 0) response = L.T("код ") + code;
+        return code == 0 && response.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) < 0;
+    }
+
     // Ближайшая доступная частота ядра в пределах лимита и парная частота памяти.
     internal static int SelectClock(string rows, int ceiling, out int mem)
     {

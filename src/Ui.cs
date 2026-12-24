@@ -146,7 +146,9 @@ class Ui
     readonly System.Drawing.Icon iconOn = Tray("on.ico"), iconOff = Tray("off.ico"), iconOnSleep = Tray("on-sleep.ico"), iconOffSleep = Tray("off-sleep.ico");
     // Пока команда выполняется, переключатели не гаснут и не возвращаются в старое положение, иначе окно мигает.
     bool working, boosting, starting;
-    int queued = -1;
+    int queued = -1, queuedMemory, memoryLimit, quietMemory, midMemory;
+    int[] steps = { 0 };
+    Slider memory;
     bool busy, ready, refused, unsupported, asleep;
     DateTime next;
     List<KeyValuePair<string, string>> programs = new List<KeyValuePair<string, string>>();
@@ -166,6 +168,7 @@ class Ui
         state = F<TextBlock>("State"); laptop = F<TextBlock>("Laptop"); gpu = F<TextBlock>("Gpu");
         boostText = F<TextBlock>("BoostText"); autoText = F<TextBlock>("AutoText"); noteText = F<TextBlock>("NoteText");
         quiet = F<RadioButton>("Quiet"); mid = F<RadioButton>("Mid"); full = F<RadioButton>("Full"); custom = F<Slider>("Custom");
+        memory = F<Slider>("Memory");
         boost = F<CheckBox>("Boost"); auto = F<CheckBox>("Auto"); note = F<Border>("Note"); customCard = F<Border>("CustomCard"); controls = F<StackPanel>("Controls");
         power = new Stat(win, 0); temp = new Stat(win, 1); core = new Stat(win, 2); use = new Stat(win, 3);
         Collect(win);
@@ -207,8 +210,10 @@ class Ui
         quiet.Click += delegate { SetLimit(fQuiet); };
         mid.Click += delegate { SetLimit(fMid); };
         full.Click += delegate { SetLimit(0); };
-        F<Button>("Apply").Click += delegate { SetLimit((int)custom.Value); };
-        custom.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) SetLimit((int)custom.Value); };
+        F<Button>("Apply").Click += delegate { ApplyCustom(); };
+        custom.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) ApplyCustom(); };
+        memory.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) ApplyCustom(); };
+        memory.ValueChanged += delegate { ShowCustom(); };
         custom.ValueChanged += delegate { ShowCustom(); };
         boost.Click += async delegate { if (boosting) boost.IsChecked = boost.IsChecked != true; else await SetBoost(boost.IsChecked == true); };
         auto.Click += async delegate { if (starting) auto.IsChecked = auto.IsChecked != true; else await SetAuto(auto.IsChecked == true); };
@@ -248,7 +253,13 @@ class Ui
         foreach (object c in LogicalTreeHelper.GetChildren(o)) if (c is DependencyObject) Collect((DependencyObject)c);
     }
 
-    void ShowCustom() { F<Run>("CustomNum").Text = custom.Value.ToString("0"); F<Run>("CustomUnit").Text = L.T(" МГц"); }
+    void ShowCustom()
+    {
+        int value = steps[(int)memory.Value];
+        F<TextBlock>("MemoryValue").Text = value == 0 ? L.T("Авто") : value + L.T(" МГц");
+        F<Run>("CustomNum").Text = custom.Value.ToString("0");
+        F<Run>("CustomUnit").Text = L.T(" МГц");
+    }
 
     void Relabel()
     {
@@ -256,6 +267,16 @@ class Ui
         F<TextBlock>("QuietText").Text = L.T("до ") + fQuiet + L.T(" МГц"); F<TextBlock>("MidText").Text = L.T("до ") + fMid + L.T(" МГц");
         mQuiet.Text = L.T("Тихий, до ") + fQuiet + L.T(" МГц"); mMid.Text = L.T("Средний, до ") + fMid + L.T(" МГц");
         ShowCustom();
+        if (steps.Length > 1)
+        {
+            F<TextBlock>("ClockTitle").Text = L.T("Ядро и видеопамять");
+            F<TextBlock>("ClockHint").Text = L.T("Ядро / видеопамять, МГц");
+            F<TextBlock>("CoreLabel").Text = L.T("Ядро");
+            F<TextBlock>("QuietText").Text = fQuiet + " / " + quietMemory;
+            F<TextBlock>("MidText").Text = fMid + " / " + midMemory;
+            mQuiet.Text += " · VRAM " + quietMemory + L.T(" МГц");
+            mMid.Text += " · VRAM " + midMemory + L.T(" МГц");
+        }
         F<TextBlock>("StateSize").Text = L.T("Предел ") + "0000" + L.T(" МГц"); F<TextBlock>("AutoSize").Text = L.T("В области уведомлений, с пределом частоты ") + "0000" + L.T(" МГц");
         if (Sys.Laptop.Length > 0) { laptop.Text = Sys.Laptop; gpu.Text = found ? Sys.Gpu : L.T("Видеокарта NVIDIA не обнаружена"); }
         UpdateBoost(); UpdateStatus(); ShowPrograms(programs); Fit(true);
@@ -288,9 +309,18 @@ class Ui
 
         fQuiet = (int)Math.Round(Sys.MaxClock * 0.48 / 50) * 50;
         fMid = (int)Math.Round(Sys.MaxClock * 0.57 / 50) * 50;
+        if (found) steps = await Task.Run(() => Sys.MemorySteps());
+        if (steps.Length > 1)
+        {
+            // Две ступени ниже максимума, если доступны.
+            quietMemory = steps[Math.Max(1, steps.Length - 3)];
+            midMemory = steps[steps.Length - 2];
+            memory.Maximum = steps.Length - 1;
+            F<StackPanel>("MemoryRow").Visibility = Visibility.Visible;
+        }
         custom.Maximum = Sys.MaxClock; custom.Value = (fQuiet + fMid) / 2;
         Relabel();
-        if (compact) Resize();
+        if (compact || (steps.Length > 1 && win.IsVisible)) Resize();
         bool want = Sys.Read("Autostart", 1) != 0;
         auto.IsChecked = want; UpdateStatus();
         if (want) await SetAuto(true);
@@ -298,23 +328,33 @@ class Ui
 
         // До этой команды ни одно положение не выделено, иначе переключатель сначала показывает «Стандартный».
         int saved = Sys.Read("LimitMHz", 0); bool limited = saved >= 300 && saved <= Sys.MaxClock;
-        if (limited) { custom.Value = saved; await Apply(saved); }
+        int savedMemory = Sys.Read("MemoryMHz", 0);
+        if (Array.IndexOf(steps, savedMemory) < 0) savedMemory = 0;
+        if (limited) { custom.Value = saved; memory.Value = Array.IndexOf(steps, savedMemory); await Apply(saved, savedMemory); }
         controls.IsEnabled = true; UpdateStatus();
         // Драйвер или Windows могли включить устройство обратно.
         if (Sys.Read("NoBoost", 0) == 1 && Sys.BoostState() == 1) await SetBoost(true);
         await Poll();
         ready = true; timer.Start();
-        for (int i = 0; i < 4 && limited && refused && !unsupported; i++) { await Task.Delay(5000); await Apply(saved); }
+        for (int i = 0; i < 4 && limited && refused && !unsupported; i++) { await Task.Delay(5000); if (requested == 0 && refused) await Apply(saved, savedMemory); }
     }
 
-    public async void SetLimit(int mhz) { await Apply(mhz); }
+    async void ApplyCustom() { await Apply((int)custom.Value, steps[(int)memory.Value]); }
+
+    public async void SetLimit(int mhz)
+    {
+        int mem = mhz == fQuiet ? quietMemory : mhz == fMid ? midMemory : 0;
+        if (mhz > 0) custom.Value = mhz;
+        memory.Value = Array.IndexOf(steps, mem);
+        await Apply(mhz, mem);
+    }
 
     // Команда сама ненадолго будит карту, это не повод менять режим ожидания на активный и обратно.
     void Hold(bool on) { if (asleep) next = on ? DateTime.MaxValue : DateTime.Now.AddSeconds(5); }
 
-    async Task Apply(int mhz)
+    async Task Apply(int mhz, int mem)
     {
-        if (working) { queued = mhz; return; }
+        if (working) { queued = mhz; queuedMemory = mem; return; }
         working = true; Hold(true); tray.ContextMenuStrip.Enabled = false;
         int applied = 0;
         bool success = false;
@@ -326,10 +366,32 @@ class Ui
         if (!refused) { requested = mhz; limit = applied; }
         else if (mhz > 0) limit = mhz;
         string msg = unsupported ? L.T("Ограничение частоты не поддерживается этой видеокартой.") : refused ? L.T("Команда отклонена драйвером: ") + r.Replace("\r\n", " ") : null;
-        if (!refused) try { Sys.Write("LimitMHz", mhz); } catch (Exception e) { msg = L.T("Не удалось сохранить параметр: ") + e.Message; }
+        bool coreOk = !refused;
+        bool memoryOk = false;
+        if (steps.Length > 1 && (coreOk || mhz == 0) && (mem > 0 || memoryLimit > 0 || mhz == 0))
+        {
+            string error = "";
+            if (await Task.Run(() => Sys.SetMemory(steps[1], mem, out error)))
+            {
+                memoryLimit = mem;
+                memoryOk = true;
+            }
+            else
+            {
+                msg = (msg == null ? "" : msg + " ") + L.T("Не удалось изменить предел видеопамяти. ") + error;
+                if (mem == 0) refused = true;
+                if (queued < 0) memory.Value = Array.IndexOf(steps, memoryLimit);
+            }
+        }
+        try
+        {
+            if (coreOk) Sys.Write("LimitMHz", mhz);
+            if (memoryOk || (coreOk && mem == 0)) Sys.Write("MemoryMHz", memoryLimit);
+        }
+        catch (Exception e) { msg = L.T("Не удалось сохранить параметр: ") + e.Message; }
         Say(msg);
         working = false; Hold(false); tray.ContextMenuStrip.Enabled = true;
-        if (queued >= 0) { int q = queued; queued = -1; await Apply(q); return; }
+        if (queued >= 0) { int q = queued; queued = -1; await Apply(q, queuedMemory); return; }
         UpdateStatus();
     }
 
@@ -339,6 +401,7 @@ class Ui
         state.Text = ok ? L.T("Предел ") + limit + L.T(" МГц") : limit > 0 || refused ? L.T("Не действует") : L.T("Без ограничений");
         state.ToolTip = ok ? L.T("Ограничение применено драйвером") : refused ? L.T("Ограничение отклонено драйвером") :
             limit > 0 ? L.T("Установлен предел ") + limit + L.T(" МГц, фактическая частота ядра ") + clock.ToString("0") + L.T(" МГц") : L.T("Ограничение частоты не установлено");
+        if (memoryLimit > 0) state.ToolTip += "\nVRAM: " + memoryLimit + L.T(" МГц");
         bool broken = !ok && (limit > 0 || refused);
         Border badge = F<Border>("Badge");
         badge.SetResourceReference(Border.BackgroundProperty, ok ? "Pri" : "Bg");
@@ -352,8 +415,10 @@ class Ui
         tray.Icon = asleep ? ok ? iconOnSleep : iconOffSleep : ok ? iconOn : iconOff;
         string t = "GPU: " + (ok ? L.T("предел ") + limit + L.T(" МГц") : limit > 0 || refused ? L.T("ограничение не действует") : L.T("без ограничений")) + (asleep ? "\n" + L.T("режим ожидания") : metrics);
         tray.Text = t.Length > 63 ? t.Substring(0, 63) : t;
-        if (!working && controls.IsEnabled) { quiet.IsChecked = ok && requested == fQuiet; mid.IsChecked = ok && requested == fMid; full.IsChecked = limit == 0 && !refused; }
-        customCard.SetResourceReference(Border.BorderBrushProperty, ok && requested != fQuiet && requested != fMid ? "Pri" : "Line");
+        bool isQuiet = requested == fQuiet && memoryLimit == quietMemory;
+        bool isMid = requested == fMid && memoryLimit == midMemory;
+        if (!working && controls.IsEnabled) { quiet.IsChecked = ok && isQuiet; mid.IsChecked = ok && isMid; full.IsChecked = limit == 0 && memoryLimit == 0 && !refused; }
+        customCard.SetResourceReference(Border.BorderBrushProperty, ok && !isQuiet && !isMid ? "Pri" : "Line");
         autoText.Text = auto.IsChecked != true ? L.T("Отключено. После перезагрузки ограничение не сохраняется") :
             limit > 0 && !refused ? L.T("В области уведомлений, с пределом частоты ") + limit + L.T(" МГц") : L.T("В области уведомлений");
     }

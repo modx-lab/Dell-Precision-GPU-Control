@@ -16,6 +16,12 @@ static class L
 
     static readonly Dictionary<string, string[]> D = new Dictionary<string, string[]>
     {
+        { "Видеопамять", new[] { "Відеопам’ять", "VRAM" } },
+        { "Ядро и видеопамять", new[] { "Ядро й відеопам’ять", "Core and memory clocks" } },
+        { "Ядро / видеопамять, МГц", new[] { "Ядро / відеопам’ять, МГц", "Core / VRAM limits in MHz" } },
+        { "Ядро", new[] { "Ядро", "Core" } },
+        { "Авто", new[] { "Авто", "Auto" } },
+        { "Не удалось изменить предел видеопамяти. ", new[] { "Не вдалося змінити межу відеопам’яті. ", "Could not change the VRAM limit. " } },
         { "Режим ожидания", new[] { "Режим очікування", "Standby" } },
         { "Активный режим", new[] { "Активний режим", "Active" } },
         { "режим ожидания", new[] { "режим очікування", "standby" } },

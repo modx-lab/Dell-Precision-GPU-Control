@@ -21,6 +21,7 @@ On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/work
 | Goal | What to do |
 | --- | --- |
 | Reduce heat | Choose one of two presets or set a custom core clock limit. |
+| Limit VRAM speed | If the second slider is available, select a limit and click **Apply**. **Auto** returns memory control to the driver. Quiet and Medium show core and memory limits in MHz. |
 | Lower the power limit | Enable **Reduced power limit** to disable Dynamic Boost. On the tested RTX A2000, the limit dropped from 45 W to 40 W. |
 | Restore default settings | Select **Standard** and turn off **Reduced power limit**. |
 
