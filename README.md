@@ -8,6 +8,12 @@ Limit the clock speed and power draw of your NVIDIA GPU to reduce heat and energ
 
 *GPU readings and processes are examples.*
 
+## Why limit the GPU?
+
+Dell packed a powerful CPU and a dedicated GPU into the slim chassis of the [Precision 5560](https://www.notebookcheck.net/Dell-Precision-5560-workstation-review-The-Quadro-RTX-A2000-boost.568606.0.html). When both chips run under sustained load, the cooling system can struggle to dissipate the heat. The laptop may reduce clock speeds to prevent overheating.
+
+On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/workstations/professional-laptops/), the CPU and GPU share a power budget. If the CPU sets the pace for your workload, the GPU may have more processing power than you need. Capping the GPU clock can reduce heat and leave more power available to the CPU.
+
 ## Choose a mode
 
 | Goal | What to do |
