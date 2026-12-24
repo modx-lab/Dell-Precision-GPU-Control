@@ -1,4 +1,4 @@
-# Dell Precision GPU Control [v1.0.3](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.3)
+# Dell Precision GPU Control [v1.0.4](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.4)
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
@@ -26,7 +26,7 @@ The table shows **upper limits**, not live readings, for a Precision 5560 with a
 | **Balanced** | 1200 MHz | 5001 MHz | For everyday work that benefits from a higher core clock. |
 | **Standard** | Auto | Auto | To remove both clock limits and let the driver manage them. |
 
-> These values apply to the current source code. In the **v1.0.3** release, Quiet uses 810 MHz for VRAM on this GPU. To match the new preset, set 1000 MHz for the core and 5001 MHz for VRAM, then click **Apply**.
+> Upgrading from **v1.0.3**? If you used **Quiet**, select it again to apply the new VRAM limit. The app keeps your saved clock limits after an update.
 
 On other GPUs, the limits depend on the clocks reported by the driver. Both presets choose a supported VRAM clock near 90% of the maximum. Only clocks at or above 80% and below 100% qualify. If none qualify, the driver manages VRAM automatically.
 
