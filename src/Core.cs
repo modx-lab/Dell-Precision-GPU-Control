@@ -18,8 +18,8 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: System.Reflection.AssemblyTitle("Dell Precision GPU Control")]
 [assembly: System.Reflection.AssemblyProduct("Dell Precision GPU Control")]
-[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.1")]
+[assembly: System.Reflection.AssemblyVersion("1.0.2.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.2")]
 // Без этой метки WPF округляет размеры по старым правилам и срезает рамки и буквы при масштабе 115–175 %.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
@@ -107,12 +107,19 @@ static class Sys
         string maker = (Registry.GetValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\BIOS", "SystemManufacturer", "") as string ?? "").Trim();
         if (maker.StartsWith("Dell", StringComparison.OrdinalIgnoreCase)) maker = "Dell";
         if (!Laptop.StartsWith(maker, StringComparison.OrdinalIgnoreCase)) Laptop = maker + " " + Laptop;
-        string[] f = Smi("--query-gpu=name,clocks.max.gr --format=csv,noheader,nounits").Split(',');
-        if (f.Length < 2) return false;
+        string data;
+        if (Exec("nvidia-smi.exe", "-i 0 --query-gpu=name,clocks.max.gr --format=csv,noheader,nounits", out data) != 0)
+        {
+            if (Exec("nvidia-smi.exe", "-i 0 --query-gpu=name --format=csv,noheader,nounits", out data) != 0) return false;
+        }
+        string[] f = data.Split(',');
+        if (String.IsNullOrWhiteSpace(f[0])) return false;
         Gpu = f[0].Trim();
         if (!Gpu.StartsWith("NVIDIA", StringComparison.OrdinalIgnoreCase)) Gpu = "NVIDIA " + Gpu;
-        int m;
-        if (int.TryParse(f[1].Trim(), out m) && m >= 600) MaxClock = m;
+        int m, mem;
+        if (f.Length < 2 || !int.TryParse(f[1].Trim(), out m) || m < 600)
+            m = SelectClock(Smi(ClockQuery), int.MaxValue, out mem);
+        MaxClock = m >= 600 ? m : 2100;
         return true;
     }
 
@@ -194,22 +201,39 @@ static class Sys
         return o.Length > 0 ? o : L.T("код ") + c;
     }
 
-    // mhz = 0 снимает ограничение. -lgc есть только у Volta и новее, поэтому для
-    // Maxwell и Pascal (5510, 5520, 5530) пробуем частоты приложений (-ac).
-    public static string SetClock(int mhz)
+    const string ClockQuery = "--query-supported-clocks=mem,gr --format=csv,noheader,nounits";
+
+    // Ближайшая доступная частота ядра в пределах лимита и парная частота памяти.
+    internal static int SelectClock(string rows, int ceiling, out int mem)
     {
-        string r = Smi(mhz > 0 ? "-lgc 210," + mhz : "-rgc");
-        if (!r.ToLowerInvariant().Contains("not supported")) return r;
-        if (mhz == 0) return Smi("-rac");
-        int mem = 0, clock = 0;
-        foreach (string l in Smi("--query-supported-clocks=mem,gr --format=csv,noheader,nounits").Split('\n'))
+        mem = 0;
+        int clock = 0;
+        foreach (string l in rows.Split('\n'))
         {
             string[] f = l.Split(',');
             int m, g;
-            if (f.Length < 2 || !int.TryParse(f[0].Trim(), out m) || !int.TryParse(f[1].Trim(), out g) || g > mhz) continue;
-            if (m > mem || m == mem && g > clock) { mem = m; clock = g; }
+            if (f.Length != 2 || !int.TryParse(f[0], out m) || !int.TryParse(f[1], out g) || m <= 0 || g <= 0 || g > ceiling) continue;
+            if (g > clock || g == clock && m > mem) { mem = m; clock = g; }
         }
-        return clock == 0 ? r : Smi("-ac " + mem + "," + clock);
+        return clock;
+    }
+
+    public static string SetClock(int mhz, out int applied, out bool success)
+    {
+        applied = mhz;
+        string r;
+        int code = Exec("nvidia-smi.exe", "-i 0 " + (mhz > 0 ? "-lgc 210," + mhz : "-rgc"), out r);
+        // Maxwell и Pascal могут поддерживать только частоты приложений.
+        if (code == 3 || r.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            int mem = 0;
+            if (mhz > 0) applied = SelectClock(Smi(ClockQuery), mhz, out mem);
+            if (mhz == 0 || applied > 0)
+                code = Exec("nvidia-smi.exe", "-i 0 " + (mhz == 0 ? "-rac" : "-ac " + mem + "," + applied), out r);
+        }
+        success = code == 0 && (mhz == 0 || applied > 0);
+        if (code == 3) return "not supported";
+        return r.Length > 0 ? r : L.T("код ") + code;
     }
 
     public static int Read(string name, int def)

@@ -150,7 +150,7 @@ class Ui
     bool busy, ready, refused, unsupported, asleep;
     DateTime next;
     List<KeyValuePair<string, string>> programs = new List<KeyValuePair<string, string>>();
-    int limit, above, awake, fQuiet = 1000, fMid = 1200;
+    int limit, requested, above, awake, fQuiet = 1000, fMid = 1200;
     double clock, watts, pause;
     string metrics = "";
 
@@ -316,12 +316,15 @@ class Ui
     {
         if (working) { queued = mhz; return; }
         working = true; Hold(true); tray.ContextMenuStrip.Enabled = false;
-        string r = await Task.Run(() => Sys.SetClock(mhz));
+        int applied = 0;
+        bool success = false;
+        string r = await Task.Run(() => Sys.SetClock(mhz, out applied, out success));
         string l = r.ToLowerInvariant();
         unsupported = l.Contains("not supported");
-        refused = unsupported || l.Contains("insufficient") || l.Contains("unable") || l.Contains("failed") || l.Contains("invalid") || (mhz > 0 && !l.Contains("set to"));
+        refused = !success || unsupported || l.Contains("insufficient") || l.Contains("unable") || l.Contains("failed") || l.Contains("invalid");
         above = 0;
-        if (!refused || mhz > 0) limit = mhz;
+        if (!refused) { requested = mhz; limit = applied; }
+        else if (mhz > 0) limit = mhz;
         string msg = unsupported ? L.T("Ограничение частоты не поддерживается этой видеокартой.") : refused ? L.T("Команда отклонена драйвером: ") + r.Replace("\r\n", " ") : null;
         if (!refused) try { Sys.Write("LimitMHz", mhz); } catch (Exception e) { msg = L.T("Не удалось сохранить параметр: ") + e.Message; }
         Say(msg);
@@ -349,8 +352,8 @@ class Ui
         tray.Icon = asleep ? ok ? iconOnSleep : iconOffSleep : ok ? iconOn : iconOff;
         string t = "GPU: " + (ok ? L.T("предел ") + limit + L.T(" МГц") : limit > 0 || refused ? L.T("ограничение не действует") : L.T("без ограничений")) + (asleep ? "\n" + L.T("режим ожидания") : metrics);
         tray.Text = t.Length > 63 ? t.Substring(0, 63) : t;
-        if (!working && controls.IsEnabled) { quiet.IsChecked = ok && limit == fQuiet; mid.IsChecked = ok && limit == fMid; full.IsChecked = limit == 0 && !refused; }
-        customCard.SetResourceReference(Border.BorderBrushProperty, ok && limit != fQuiet && limit != fMid ? "Pri" : "Line");
+        if (!working && controls.IsEnabled) { quiet.IsChecked = ok && requested == fQuiet; mid.IsChecked = ok && requested == fMid; full.IsChecked = limit == 0 && !refused; }
+        customCard.SetResourceReference(Border.BorderBrushProperty, ok && requested != fQuiet && requested != fMid ? "Pri" : "Line");
         autoText.Text = auto.IsChecked != true ? L.T("Отключено. После перезагрузки ограничение не сохраняется") :
             limit > 0 && !refused ? L.T("В области уведомлений, с пределом частоты ") + limit + L.T(" МГц") : L.T("В области уведомлений");
     }
