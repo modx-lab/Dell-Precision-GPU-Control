@@ -28,7 +28,22 @@ Limiting the clock speed can reduce performance in games and demanding applicati
 
 ## Compatibility
 
-**Tested only on a Dell Precision 5560 with an RTX A2000.** On Precision models 5510–5570, 5680–5690 and 5750–5770, available features depend on the GPU and driver.
+**Tested only on a Dell Precision 5560 with an RTX A2000.** Available features depend on your GPU and driver.
+
+| Dell Precision | NVIDIA GPU options |
+| --- | --- |
+| 5510 | Quadro M1000M |
+| 5520 | Quadro M1200 |
+| 5530 | Quadro P1000, Quadro P2000 |
+| 5540 | Quadro T1000, Quadro T2000 |
+| 5550 | Quadro T1000, Quadro T2000 |
+| 5560 | T1200, **RTX A2000** |
+| 5570 | RTX A1000, RTX A2000 |
+| 5680 | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada, GeForce RTX 4090 |
+| 5690 | RTX 1000 Ada, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada |
+| 5750 | Quadro T2000, Quadro RTX 3000 |
+| 5760 | RTX A2000, RTX A3000 |
+| 5770 | RTX A2000, RTX A3000 |
 
 You need 64-bit Windows, .NET Framework 4.7.2 or later, an NVIDIA driver and administrator rights.
 
