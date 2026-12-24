@@ -98,7 +98,7 @@
   <DockPanel><Button x:Name="Back" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
    <StackPanel><TextBlock Text="Настройки" Style="{StaticResource H1}"/><TextBlock Text="Язык, оформление и автозапуск" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
   <Border Style="{StaticResource CardBox}" Margin="0,14,0,0"><StackPanel>
-   <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="Ru" Style="{StaticResource Tab}" Content="Русский"/><RadioButton x:Name="Uk" Style="{StaticResource Tab}" Content="Українська"/><RadioButton x:Name="En" Style="{StaticResource Tab}" Content="English"/></StackPanel></Border>
+   <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="En" Style="{StaticResource Tab}" Content="English"/><RadioButton x:Name="Ru" Style="{StaticResource Tab}" Content="Русский"/><RadioButton x:Name="Uk" Style="{StaticResource Tab}" Content="Українська"/></StackPanel></Border>
     <TextBlock Text="Язык" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
    <Border Height="1" Background="{DynamicResource Line}"/>
    <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="Dark" Style="{StaticResource Tab}" Content="Тёмная"/><RadioButton x:Name="Light" Style="{StaticResource Tab}" Content="Светлая"/><RadioButton x:Name="Auto2" Style="{StaticResource Tab}" Content="Системная"/></StackPanel></Border>

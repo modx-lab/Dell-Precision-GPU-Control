@@ -174,7 +174,7 @@ class Ui
         {
             int n = i;
             lang[i].IsChecked = i == L.Cur;
-            lang[i].Click += delegate { L.Cur = n; Relabel(); try { Sys.Write("Lang", n); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
+            lang[i].Click += delegate { L.Cur = n; Relabel(); try { Sys.Write("Language", n); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
         }
         win.Icon = BitmapFrame.Create(Res("app.ico"), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
         win.MaxHeight = SystemParameters.WorkArea.Height;
@@ -458,7 +458,8 @@ static class Program
         WF.Application.EnableVisualStyles();
         // Окно простое, рисуем процессором: без графического драйвера программа занимает на треть меньше памяти.
         RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
-        L.Cur = Math.Max(0, Math.Min(2, Sys.Read("Lang", L.Cur)));
+        int language = Sys.Read("Language", L.Cur);
+        if (language >= 0 && language <= 2) L.Cur = language;
         Mutex old;
         if (Mutex.TryOpenExisting("GPU-A2000-app", out old))
         {

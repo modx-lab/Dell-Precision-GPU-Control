@@ -41,6 +41,8 @@ You need 64-bit Windows, .NET Framework 4.7.2 or later, an NVIDIA driver and adm
 
 Click the gear in the upper-right corner to choose English, Russian or Ukrainian, switch between dark, light and system themes, or change compact mode and startup preferences.
 
+Version 1.0.1 starts in English on first launch after installation or upgrade. Your next language choice is saved automatically.
+
 <img src="screenshots/settings-en.png" width="600" alt="Settings">
 
 **Start at Windows sign-in is enabled by default.** The app copies itself to `C:\Program Files\Precision-GPU`, creates a scheduled task and restores your settings at sign-in.
