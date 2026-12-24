@@ -241,6 +241,7 @@ partial class Ui
         controls.IsEnabled = false;
         Relabel();
         tray.Visible = true;
+        StartUpdateChecks();
         if (!hidden) win.Show();
         win.Dispatcher.BeginInvoke(new Action(Init));
     }
@@ -270,13 +271,8 @@ partial class Ui
     void Relabel()
     {
         foreach (Action a in texts) a();
-        if (F<Button>("Updates").IsEnabled)
-        {
-            F<TextBlock>("UpdateStatus").Text = "v" + CurrentVersion;
-            F<Button>("Release").Visibility = Visibility.Collapsed;
-        }
+        DisplayUpdate();
         F<Button>("Info").ToolTip = L.T("О программе");
-        F<Button>("Gear").ToolTip = L.T("Настройки");
         F<TextBlock>("QuietText").Text = L.T("до ") + fQuiet + L.T(" МГц"); F<TextBlock>("MidText").Text = L.T("до ") + fMid + L.T(" МГц");
         mQuiet.Text = L.T("Тихий, до ") + fQuiet + L.T(" МГц"); mMid.Text = L.T("Средний, до ") + fMid + L.T(" МГц");
         ShowCustom();
@@ -304,6 +300,7 @@ partial class Ui
     void Slow(bool on) { timer.Interval = TimeSpan.FromSeconds(on ? 5 : 1); }
     void Quit()
     {
+        updateTimer.Stop();
         timer.Stop();
         Microsoft.Win32.SystemEvents.PowerModeChanged -= OnPowerMode;
         tray.Visible = false;
@@ -344,7 +341,7 @@ partial class Ui
         bool want = Sys.Read("Autostart", 1) != 0;
         auto.IsChecked = want; UpdateStatus();
         if (want) await SetAuto(true);
-        if (!found) { Say(L.T("Убедитесь, что видеокарта включена и драйвер NVIDIA установлен, затем перезапустите программу.")); return; }
+        if (!found) { initialized = true; Say(L.T("Убедитесь, что видеокарта включена и драйвер NVIDIA установлен, затем перезапустите программу.")); return; }
 
         // До этой команды ни одно положение не выделено, иначе переключатель сначала показывает «Стандартный».
         int saved = Sys.Read("LimitMHz", 0); bool limited = saved >= 300 && saved <= Sys.MaxClock;
@@ -358,8 +355,8 @@ partial class Ui
         // Драйвер или Windows могли включить устройство обратно.
         if (Sys.Read("NoBoost", 0) == 1 && Sys.BoostState() == 1) await SetBoost(true);
         await Poll();
-        ready = true; timer.Start();
-        for (int i = 0; i < 4 && limited && refused && !unsupported; i++) { await Task.Delay(5000); if (requested == 0 && refused) await Apply(saved, savedMemory); }
+        initialized = ready = true; timer.Start();
+        for (int i = 0; i < 4 && limited && refused && !unsupported; i++) { await Task.Delay(5000); if (!installing && requested == 0 && refused) await Apply(saved, savedMemory); }
     }
 
     async void ApplyCustom() { await Apply((int)custom.Value, steps[(int)memory.Value]); }
@@ -595,6 +592,7 @@ static class Program
     [STAThread]
     static void Main(string[] a)
     {
+        if (!Updater.WaitForRestart(a)) return;
         WF.Application.EnableVisualStyles();
         // Окно простое, рисуем процессором: без графического драйвера программа занимает на треть меньше памяти.
         RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
