@@ -1,0 +1,123 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Dell Precision GPU Control" Width="620" MinWidth="380" MinHeight="360" SizeToContent="Height" WindowStartupLocation="CenterScreen"
+ Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}" FontFamily="{DynamicResource Sans}" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+   <Rectangle Margin="-3" RadiusX="10" RadiusY="10" Stroke="{DynamicResource Dim}" StrokeThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="CardBox" TargetType="Border"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="10"/></Style>
+  <Style x:Key="H1" TargetType="TextBlock"><Setter Property="FontFamily" Value="{DynamicResource Display}"/><Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style x:Key="Title" TargetType="TextBlock"><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style x:Key="Label" TargetType="TextBlock"><Setter Property="FontWeight" Value="Medium"/></Style>
+  <Style x:Key="Sub" TargetType="TextBlock"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{DynamicResource Dim}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,2,0,0"/></Style>
+  <Style x:Key="Small" TargetType="TextBlock"><Setter Property="FontSize" Value="11"/><Setter Property="Foreground" Value="{DynamicResource Dim}"/></Style>
+  <Style x:Key="Unit" TargetType="Run"><Setter Property="FontFamily" Value="{DynamicResource Sans}"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Dim}"/></Style>
+  <Style x:Key="Ico" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="Normal"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="TextOptions.TextFormattingMode" Value="Display"/><Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/></Style>
+  <Style x:Key="StatIco" TargetType="TextBlock" BasedOn="{StaticResource Ico}"><Setter Property="Foreground" Value="{DynamicResource Dim}"/><Setter Property="FontSize" Value="13"/><Setter Property="DockPanel.Dock" Value="Right"/></Style>
+  <Style x:Key="Val" TargetType="TextBlock" BasedOn="{StaticResource H1}"><Setter Property="Margin" Value="0,6,0,0"/></Style>
+  <Style TargetType="ProgressBar"><Setter Property="Height" Value="4"/><Setter Property="Margin" Value="0,8,0,0"/><Setter Property="Foreground" Value="{DynamicResource Pri}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ProgressBar">
+   <Grid><Border x:Name="PART_Track" Background="{DynamicResource Muted}" CornerRadius="2"/><Canvas><Border x:Name="PART_Indicator" Height="4" Background="{TemplateBinding Foreground}" CornerRadius="2"/></Canvas></Grid></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Tab" TargetType="RadioButton"><Setter Property="Padding" Value="11,4"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Dim}"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border x:Name="b" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}"><StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter UseLayoutRounding="False" VerticalAlignment="Center"/><Border Width="1"/></StackPanel></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource Fg}"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource TabOn}"/><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource TabLine}"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="TabList" TargetType="Border"><Setter Property="Background" Value="{DynamicResource Muted}"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="3"/></Style>
+  <Style x:Key="IcoBtn" TargetType="Button"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/><Setter Property="Width" Value="30"/><Setter Property="Height" Value="30"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="7"><TextBlock Text="{TemplateBinding Content}" Style="{StaticResource Ico}"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Muted}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="CardBtn" TargetType="Button"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="b" Style="{StaticResource CardBox}" Padding="16,11"><DockPanel VerticalAlignment="Top"><TextBlock DockPanel.Dock="Right" Text="&#xE76C;" Style="{StaticResource Ico}" FontSize="12" Foreground="{DynamicResource Dim}" Margin="14,0,0,0"/><ContentPresenter/></DockPanel></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Muted}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Btn" TargetType="Button"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource PriFg}"/><Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="b" Background="{DynamicResource Pri}" CornerRadius="7" Height="30" Padding="13,0"><StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter UseLayoutRounding="False" VerticalAlignment="Center"/><Border Width="1"/></StackPanel></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.9"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.8"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Switch" TargetType="CheckBox"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <Border x:Name="t" Width="34" Height="19" CornerRadius="9.5" Background="{DynamicResource Off}"><Ellipse x:Name="k" Width="15" Height="15" Fill="White" HorizontalAlignment="Left" Margin="2,0"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="t" Property="Background" Value="{DynamicResource Pri}"/><Setter TargetName="k" Property="Fill" Value="{DynamicResource PriFg}"/><Setter TargetName="k" Property="HorizontalAlignment" Value="Right"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="t" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Track" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton">
+   <Border Background="Transparent" Height="20"><Border Height="4" CornerRadius="2" Background="{TemplateBinding Background}"/></Border></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="Slider"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+   <Grid Height="20" Background="Transparent"><Track x:Name="PART_Track">
+     <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Track}" Background="{DynamicResource Pri}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton>
+     <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Track}" Background="{DynamicResource Muted}" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
+     <Track.Thumb><Thumb Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="14" Height="14" Fill="{DynamicResource Bg}" Stroke="{DynamicResource Pri}" StrokeThickness="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+    </Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+ </Window.Resources>
+ <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto"><ScrollViewer.Template><ControlTemplate TargetType="ScrollViewer"><Grid><ScrollContentPresenter x:Name="PART_ScrollContentPresenter"/>
+   <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Width="6" MinWidth="6" Margin="0,4,5,4" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"><ScrollBar.Template><ControlTemplate TargetType="ScrollBar">
+    <Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="3" Background="{DynamicResource Off}"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></ScrollBar.Template></ScrollBar></Grid></ControlTemplate></ScrollViewer.Template>
+ <Grid x:Name="Root"><StackPanel x:Name="Main" Margin="18" VerticalAlignment="Top">
+  <DockPanel>
+   <Button x:Name="Gear" DockPanel.Dock="Right" Style="{StaticResource IcoBtn}" Content="&#xE713;" Margin="8,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Настройки"/>
+   <Border x:Name="Badge" DockPanel.Dock="Right" BorderThickness="1" CornerRadius="7" Padding="8,3" VerticalAlignment="Center" Margin="10,0,0,0"><Grid UseLayoutRounding="False" TextElement.FontWeight="Medium" TextElement.FontSize="11"><Grid.Resources><Style TargetType="TextBlock"><Setter Property="Padding" Value="0,0,1,0"/></Style></Grid.Resources><TextBlock Text="Без ограничений" Visibility="Hidden"/><TextBlock Text="Не действует" Visibility="Hidden"/><TextBlock x:Name="StateSize" Visibility="Hidden"/><TextBlock x:Name="State" HorizontalAlignment="Center"/></Grid></Border>
+   <StackPanel><TextBlock x:Name="Laptop" Text="Определение модели…" Style="{StaticResource H1}" TextTrimming="CharacterEllipsis"/>
+    <WrapPanel><TextBlock x:Name="Gpu" Style="{StaticResource Sub}" Margin="0,2,10,0"/><StackPanel x:Name="Power" Orientation="Horizontal" Margin="0,2,0,0" Visibility="Collapsed"><Grid Width="11" Margin="0,0,5,0"><TextBlock x:Name="PowerIco" Style="{StaticResource Ico}"/></Grid><Grid TextElement.FontWeight="Medium" TextElement.FontSize="12"><TextBlock Text="Режим ожидания" Visibility="Hidden"/><TextBlock Text="Активный режим" Visibility="Hidden"/><TextBlock x:Name="PowerText"/></Grid></StackPanel></WrapPanel></StackPanel>
+  </DockPanel>
+  <Grid><UniformGrid x:Name="Stats" Columns="4" Margin="-5,9,-5,-5">
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE945;" Style="{StaticResource StatIco}"/><TextBlock Text="Мощность" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
+    <TextBlock Style="{StaticResource Val}"><Run x:Name="V0" Text="—"/><Run x:Name="U0" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S0" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P0"/></StackPanel></Border>
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE9CA;" Style="{StaticResource StatIco}"/><TextBlock Text="Температура" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
+    <TextBlock Style="{StaticResource Val}"><Run x:Name="V1" Text="—"/><Run x:Name="U1" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S1" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P1"/></StackPanel></Border>
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE950;" Style="{StaticResource StatIco}"/><TextBlock Text="Частота ядра" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
+    <TextBlock Style="{StaticResource Val}"><Run x:Name="V2" Text="—"/><Run x:Name="U2" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S2" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P2"/></StackPanel></Border>
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE9D9;" Style="{StaticResource StatIco}"/><TextBlock Text="Загрузка" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
+    <TextBlock Style="{StaticResource Val}"><Run x:Name="V3" Text="—"/><Run x:Name="U3" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S3" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P3"/></StackPanel></Border>
+  </UniformGrid>
+   <Border x:Name="Sleep" Style="{StaticResource CardBox}" Margin="0,14,0,0" Padding="16,0" Visibility="Collapsed"><DockPanel VerticalAlignment="Center">
+    <Border Width="38" Height="38" CornerRadius="9" Background="{DynamicResource Muted}" Margin="0,0,14,0"><TextBlock Text="&#xE708;" Style="{StaticResource Ico}" FontSize="17"/></Border>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="Видеокарта в режиме ожидания" Style="{StaticResource Title}"/><TextBlock Text="Энергопотребление минимальное. Показатели отобразятся после перехода видеокарты в активный режим." Style="{StaticResource Sub}"/></StackPanel></DockPanel></Border></Grid>
+  <Grid x:Name="Cards" Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="0"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Style="{StaticResource CardBox}" Padding="16,13"><StackPanel x:Name="Controls">
+   <TextBlock Text="Максимальная частота ядра" Style="{StaticResource Title}"/>
+   <TextBlock Text="Снижение частоты уменьшает нагрев и энергопотребление" Style="{StaticResource Sub}"/>
+   <Border Style="{StaticResource TabList}" Margin="0,10,0,0"><UniformGrid Columns="3">
+    <RadioButton x:Name="Quiet" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Тихий"><StackPanel><TextBlock Text="Тихий" HorizontalAlignment="Center"/><TextBlock x:Name="QuietText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
+    <RadioButton x:Name="Mid" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Средний"><StackPanel><TextBlock Text="Средний" HorizontalAlignment="Center"/><TextBlock x:Name="MidText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
+    <RadioButton x:Name="Full" Style="{StaticResource Tab}" Padding="4" AutomationProperties.Name="Без ограничений"><StackPanel><TextBlock Text="Стандартный" HorizontalAlignment="Center"/><TextBlock Text="без ограничений" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton></UniformGrid></Border>
+   <Border x:Name="CustomCard" BorderThickness="1" CornerRadius="8" Padding="12,7" Margin="0,10,0,2"><DockPanel>
+    <Button x:Name="Apply" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Применить" Margin="14,0,0,0" VerticalAlignment="Center"/>
+    <StackPanel><DockPanel><TextBlock DockPanel.Dock="Right" UseLayoutRounding="False" Padding="0,0,1,0"><Run x:Name="CustomNum" FontWeight="SemiBold"/><Run x:Name="CustomUnit" Foreground="{DynamicResource Dim}"/></TextBlock><TextBlock Text="Другое значение" Style="{StaticResource Label}"/></DockPanel>
+     <Slider x:Name="Custom" Minimum="300" Maximum="2100" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" Margin="0,1,0,0" AutomationProperties.Name="Другое значение, МГц"/></StackPanel>
+   </DockPanel></Border>
+  </StackPanel></Border>
+  <Grid x:Name="Side" Grid.Row="1" Margin="0,10,0,0"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+  <Border x:Name="PowerCard" Style="{StaticResource CardBox}" Padding="16,11,16,10"><DockPanel VerticalAlignment="Top">
+   <CheckBox x:Name="Boost" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="10,0,0,0" AutomationProperties.Name="Снижение предела мощности"/>
+   <StackPanel Margin="0,0,0,1"><TextBlock Text="Снижение предела мощности" Style="{StaticResource Title}" TextWrapping="Wrap"/><Grid><TextBlock Text="Отключает функцию Dynamic Boost, повышающую предел мощности видеокарты" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="BoostText" Style="{StaticResource Sub}" ToolTip="NVIDIA Platform Controllers and Framework"/></Grid></StackPanel></DockPanel></Border>
+  <Button x:Name="ProcCard" Grid.Row="1" Style="{StaticResource CardBtn}" Margin="0,10,0,0" AutomationProperties.Name="Процессы, использующие видеокарту"><StackPanel>
+   <TextBlock Text="Процессы, использующие видеокарту" Style="{StaticResource Title}" TextWrapping="Wrap"/><TextBlock x:Name="ProcNames" Style="{StaticResource Sub}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></StackPanel></Button></Grid></Grid>
+  <Border x:Name="Note" Visibility="Collapsed" BorderBrush="{DynamicResource Bad}" BorderThickness="1" CornerRadius="10" Padding="16,9" Margin="0,10,0,0"><TextBlock x:Name="NoteText" Foreground="{DynamicResource Bad}" TextWrapping="Wrap" FontSize="12" LineHeight="17"/></Border>
+ </StackPanel>
+ <Border x:Name="Page" Background="{DynamicResource Bg}" Visibility="Collapsed"><StackPanel Margin="18">
+  <DockPanel><Button x:Name="Back" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
+   <StackPanel><TextBlock Text="Настройки" Style="{StaticResource H1}"/><TextBlock Text="Язык, оформление и автозапуск" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
+  <Border Style="{StaticResource CardBox}" Margin="0,14,0,0"><StackPanel>
+   <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="Ru" Style="{StaticResource Tab}" Content="Русский"/><RadioButton x:Name="Uk" Style="{StaticResource Tab}" Content="Українська"/><RadioButton x:Name="En" Style="{StaticResource Tab}" Content="English"/></StackPanel></Border>
+    <TextBlock Text="Язык" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
+   <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="Dark" Style="{StaticResource Tab}" Content="Тёмная"/><RadioButton x:Name="Light" Style="{StaticResource Tab}" Content="Светлая"/><RadioButton x:Name="Auto2" Style="{StaticResource Tab}" Content="Системная"/></StackPanel></Border>
+    <TextBlock Text="Тема" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
+   <DockPanel Margin="16,11"><CheckBox x:Name="Compact" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Компактный режим"/>
+    <StackPanel><TextBlock Text="Компактный режим" Style="{StaticResource Label}"/><TextBlock Text="Узкое окно, показатели в два ряда" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
+   <DockPanel Margin="16,11"><CheckBox x:Name="Auto" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Запуск при входе в Windows"/>
+    <StackPanel><TextBlock Text="Запуск при входе в Windows" Style="{StaticResource Label}"/><Grid><TextBlock Text="Отключено. После перезагрузки ограничение не сохраняется" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="AutoSize" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="AutoText" Style="{StaticResource Sub}"/></Grid></StackPanel></DockPanel>
+  </StackPanel></Border>
+  <Border x:Name="Note2" Visibility="Collapsed" BorderBrush="{DynamicResource Bad}" BorderThickness="1" CornerRadius="10" Padding="16,9" Margin="0,10,0,0"><TextBlock x:Name="NoteText2" Foreground="{DynamicResource Bad}" TextWrapping="Wrap" FontSize="12" LineHeight="17"/></Border>
+ </StackPanel></Border>
+ <Border x:Name="ProcPage" Background="{DynamicResource Bg}" Visibility="Collapsed"><StackPanel Margin="18">
+  <DockPanel><Button x:Name="Back2" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
+   <StackPanel><TextBlock Text="Процессы" Style="{StaticResource H1}"/><TextBlock Text="Название процесса и путь к файлу" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
+  <Border Style="{StaticResource CardBox}" Margin="0,14,0,0"><Grid><TextBlock x:Name="ProcNone" Text="Нет активных процессов" Style="{StaticResource Sub}" Margin="16,12"/>
+   <ItemsControl x:Name="ProcList" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+    <Border x:Name="b" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0"><StackPanel Margin="16,9,16,10"><TextBlock Text="{Binding Key}" Style="{StaticResource Label}" TextWrapping="Wrap"/><TextBlock Text="{Binding Value}" Style="{StaticResource Sub}"/></StackPanel></Border>
+    <DataTemplate.Triggers><DataTrigger Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}"><Setter TargetName="b" Property="BorderThickness" Value="0"/></DataTrigger></DataTemplate.Triggers></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></Grid></Border>
+ </StackPanel></Border></Grid></ScrollViewer>
+</Window>
