@@ -116,7 +116,7 @@ Windows SmartScreen may display a warning because the app is unsigned.
 
 ### Updates
 
-> The published **v1.0.5** supports manual checks through GitHub. Automatic checks and in-app installation are available in this source build.
+> If your **v1.0.5** has no automatic update switch, download the revised EXE from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.5) and replace your copy manually. Both builds have the same version number.
 
 **Check for updates automatically** is on by default. The app checks GitHub at startup and every 24 hours while running. Turn it off to use only **Check**. Click the tray notification to open Settings.
 
