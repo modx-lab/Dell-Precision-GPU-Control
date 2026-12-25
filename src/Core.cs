@@ -31,12 +31,33 @@ sealed class Proc : System.ComponentModel.INotifyPropertyChanged
     public string Path { get; set; }
     public string Dir { get; set; }
     public int Id { get; set; }
-    public string Gpu { get; private set; }
-    public string Vram { get; private set; }
-    public void Set(string gpu, string vram)
+    // Нет данных — NaN
+    public double Load { get; private set; }
+    public double Memory { get; private set; }
+    public string Gpu { get { return double.IsNaN(Load) ? "—" : Load.ToString("0"); } }
+    public string Vram { get { return double.IsNaN(Memory) ? "—" : Memory.ToString("0"); } }
+    public void Set(double load, double memory)
     {
-        Gpu = gpu; Vram = vram;
+        Load = Math.Round(load, MidpointRounding.AwayFromZero); Memory = Math.Round(memory, MidpointRounding.AwayFromZero);
         if (PropertyChanged != null) PropertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(null));
+    }
+
+    // Столбец × 2: 0 — имя, 1 — PID, 2 — GPU, 3 — VRAM. Нечётное — по убыванию
+    public static List<Proc> Sorted(IEnumerable<Proc> list, int order)
+    {
+        int column = order / 2, sign = order % 2 == 0 ? 1 : -1;
+        var r = new List<Proc>(list);
+        r.Sort((x, y) =>
+        {
+            if (column == 1) return sign * x.Id.CompareTo(y.Id);
+            double a = column == 2 ? x.Load : x.Memory, b = column == 2 ? y.Load : y.Memory;
+            // Строки без данных в конце
+            if (column > 1 && double.IsNaN(a) != double.IsNaN(b)) return double.IsNaN(a) ? 1 : -1;
+            if (column > 1 && a.CompareTo(b) != 0) return sign * a.CompareTo(b);
+            int name = string.Compare(x.Name, y.Name, StringComparison.CurrentCultureIgnoreCase);
+            return name != 0 ? (column == 0 ? sign : 1) * name : x.Id.CompareTo(y.Id);
+        });
+        return r;
     }
 }
 
@@ -170,7 +191,7 @@ static class Sys
     // Процессы из ответа nvidia-smi
     public static List<Proc> Programs(string q, Dictionary<int, Usage.Load> loads)
     {
-        var r = new List<Proc>(); var memory = new Dictionary<int, double>();
+        var r = new List<Proc>(); var seen = new HashSet<int>();
         int pid = 0;
         foreach (string l in q.Split((char)10))
         {
@@ -188,18 +209,16 @@ static class Sys
                 try { using (Process p = Process.GetProcessById(pid)) name = p.ProcessName; } catch (Exception) { continue; }
                 v = dir = L.T("Путь недоступен");
             }
-            if (!memory.ContainsKey(pid))
+            if (seen.Add(pid))
             {
                 Usage.Load load;
                 if (!loads.TryGetValue(pid, out load)) load = new Usage.Load();
                 var p = new Proc { Name = name, Path = v, Dir = dir.EndsWith(":") ? dir + "\\" : dir, Id = pid };
-                p.Set(double.IsNaN(load.Gpu) ? "—" : load.Gpu.ToString("0"), double.IsNaN(load.Vram) ? "—" : load.Vram.ToString("0"));
-                memory[pid] = double.IsNaN(load.Vram) ? -1 : Math.Round(load.Vram);
+                p.Set(load.Gpu, load.Vram);
                 r.Add(p);
             }
             pid = 0;
         }
-        r.Sort((x, y) => memory[x.Id] != memory[y.Id] ? memory[y.Id].CompareTo(memory[x.Id]) : x.Name != y.Name ? string.Compare(x.Name, y.Name, StringComparison.CurrentCultureIgnoreCase) : x.Id.CompareTo(y.Id));
         return r;
     }
 

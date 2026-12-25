@@ -88,7 +88,7 @@ Click **ⓘ** in the upper-right corner or, in the classic theme, **About** at t
 
 ### GPU processes
 
-Click the processes card to see the PID, GPU load, video memory and file path of each program. Programs using the most video memory come first. The load and memory figures come from Windows performance counters and cover the NVIDIA GPU only. In the classic theme, the list is always visible in the main window.
+Click the processes card to see the PID, GPU load, video memory and file path of each program. Programs using the most video memory come first. To sort by name, PID, GPU load or video memory, click the column heading. Click it again to reverse the order. The app remembers your choice. Rows stay in place while the pointer is over the list. The load and memory figures come from Windows performance counters and cover the NVIDIA GPU only. In the classic theme, the list is always visible in the main window.
 
 <img src="screenshots/processes-en.png" width="600" alt="GPU processes">
 
@@ -114,7 +114,7 @@ A narrow single-column window, shown here in the modern theme. The classic theme
 
 A gray window in the style of ThrottleStop. To turn it on, select **Gray** under **Classic theme** in Settings.
 
-The table lists eight sensors with current, minimum, average and maximum values. Profiles and limits are on the left. **PerfCap Reason** and the power limit are below the table, followed by running processes.
+The table lists eight sensors with current, minimum, average and maximum values, starting with temperatures and power draw. Profiles and limits are on the left. **PerfCap Reason** and the power limit are below the table, followed by running processes.
 
 The bar along the bottom edge stays on every page and in compact mode. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
 

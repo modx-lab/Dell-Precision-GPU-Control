@@ -204,6 +204,8 @@ partial class Ui
     int lastClock, lastMemory;
     DateTime next;
     List<Proc> programs = new List<Proc>();
+    // Сортировка процессов, см. Proc.Sorted
+    int order = 7;
     int limit, requested, above, awake, fQuiet = 1000, fMid = 1200;
     double clock, watts, pause;
     double currentMemory = double.NaN;
@@ -256,6 +258,20 @@ partial class Ui
         F<Button>("ProcCard").Click += delegate { ShowPage("ProcPage"); };
         F<Button>("Back").Click += delegate { ShowPage(null); };
         F<Button>("Back2").Click += delegate { ShowPage(null); };
+        order = Math.Max(0, Math.Min(7, Sys.Read("ProcessSort", 7)));
+        for (int i = 0; i < 4; i++)
+        {
+            int n = i;
+            F<Button>("Sort" + i).Click += delegate
+            {
+                // Сначала имя и PID по возрастанию, числа по убыванию
+                order = order / 2 == n ? order ^ 1 : n * 2 + n / 2;
+                ShowOrder(); ShowPrograms(programs, true); SaveOption("ProcessSort", order);
+            };
+        }
+        F<ItemsControl>("ProcList").MouseLeave += delegate { ShowPrograms(programs); };
+        F<ScrollViewer>("cProcScroll").MouseLeave += delegate { ShowPrograms(programs); };
+        ShowOrder();
         win.PreviewKeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Escape && page != null) { ShowPage(null); e.Handled = true; } };
         win.StateChanged += delegate { if (win.WindowState == WindowState.Minimized) { win.Hide(); Slow(true); } else last = win.WindowState; };
         // Дальше содержимое подстраивается под окно
@@ -641,17 +657,28 @@ partial class Ui
         UpdateStatus();
     }
 
-    // При том же составе меняются только числа
-    void ShowPrograms(List<Proc> p)
+    // Стрелка в заголовке столбца
+    void ShowOrder()
     {
-        F<TextBlock>("ProcNames").Text = p.Count == 0 ? L.T("Нет активных процессов") : string.Join(", ", p.Select(x => x.Name).Distinct());
+        for (int i = 0; i < 4; i++) F<Button>("Sort" + i).CommandParameter = F<Button>("cSort" + i).CommandParameter = order / 2 != i ? null : order % 2 == 0 ? "Up" : "Down";
+    }
+
+    void ShowPrograms(List<Proc> p, bool sort = false)
+    {
+        F<TextBlock>("ProcNames").Text = p.Count == 0 ? L.T("Нет активных процессов") : string.Join(", ", Proc.Sorted(p, 7).Select(x => x.Name).Distinct());
         F<TextBlock>("ProcNone").Visibility = Show(p.Count == 0);
-        if (p != programs && p.Count > 0 && p.Select(x => x.Id + x.Path).SequenceEqual(programs.Select(x => x.Id + x.Path)))
+        // Прежние строки остаются, меняются только числа
+        var rows = Proc.Sorted(p.Select(x =>
         {
-            for (int i = 0; i < p.Count; i++) programs[i].Set(p[i].Gpu, p[i].Vram);
-            return;
-        }
-        F<ItemsControl>("ProcList").ItemsSource = F<ItemsControl>("cProcList").ItemsSource = programs = p;
+            Proc old = programs.Find(y => y.Id == x.Id && y.Path == x.Path);
+            if (old != null && old != x) old.Set(x.Load, x.Memory);
+            return old ?? x;
+        }), order);
+        // Под указателем мыши строки не переставляются
+        if (!sort && (F<ItemsControl>("ProcList").IsMouseOver || F<ScrollViewer>("cProcScroll").IsMouseOver))
+            rows = rows.OrderBy(x => programs.Contains(x) ? programs.IndexOf(x) : programs.Count).ToList();
+        if (rows.SequenceEqual(programs)) return;
+        F<ItemsControl>("ProcList").ItemsSource = F<ItemsControl>("cProcList").ItemsSource = programs = rows;
     }
 
     async Task Poll()

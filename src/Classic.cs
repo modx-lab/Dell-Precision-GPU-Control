@@ -121,17 +121,21 @@ partial class Ui
         F<TextBlock>("BarPower").Text = Machine.Supply();
     }
 
+    // Порядок строк
+    static readonly int[] Rows = { iTemp, iHot, iPower, iLoad, iCore, iMemory, iBus, iVram };
+
     // Таблица датчиков
     void ShowTable()
     {
         string gib = L.T("ГиБ");
         string[] names = { L.T("Ядро, МГц"), L.T("Память, МГц"), L.T("Загрузка GPU, %"), L.T("Шина VRAM, %"), double.IsNaN(total) ? "VRAM, " + gib : L.T("VRAM из ") + (total / 1024).ToString("0.#") + " " + gib, "GPU, °C", "Hot Spot, °C", L.T("Мощность, Вт") };
-        for (int i = 0; i < names.Length; i++)
+        for (int r = 0; r < Rows.Length; r++)
         {
+            int i = Rows[r];
             string[] row = { names[i], Cell(asleep ? double.NaN : now[i], i), Cell(stats[i].Min, i), Cell(stats[i].Mean, i), Cell(stats[i].Max, i) };
-            for (int c = 0; c < 5; c++) { cells[i + 1, c].Text = row[c]; cells[i + 1, c].ToolTip = rowTips[i]; }
+            for (int c = 0; c < 5; c++) { cells[r + 1, c].Text = row[c]; cells[r + 1, c].ToolTip = rowTips[i]; }
         }
-        cells[iTemp + 1, 1].SetResourceReference(TextBlock.ForegroundProperty, !asleep && now[iTemp] >= HotLine ? "Bad" : "Fg");
+        cells[Array.IndexOf(Rows, iTemp) + 1, 1].SetResourceReference(TextBlock.ForegroundProperty, !asleep && now[iTemp] >= HotLine ? "Bad" : "Fg");
         F<HeaderedContentControl>("cGpu").Header = found ? Sys.Gpu.Replace(" Laptop GPU", "") : "NVIDIA";
         F<TextBlock>("cLive").Text = L.T("Ядро") + " " + Cell(asleep ? double.NaN : now[iCore], iCore) + " · " + L.T("память ") + Cell(asleep ? double.NaN : now[iMemory], iMemory) + (asleep || double.IsNaN(now[iCore]) ? "" : L.T(" МГц"));
         F<TextBlock>("cWatts").Text = !asleep && watts > 0 ? Fmt(watts, L.T("Вт")) : "—";
