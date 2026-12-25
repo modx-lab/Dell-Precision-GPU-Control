@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
-Limit NVIDIA GPU core and memory clocks on a Dell Precision laptop to reduce heat. Monitor power draw, GPU and Hot Spot temperatures, and the reason the driver limits the clock. Choose a separate profile for battery power.
+Make your Dell Precision laptop run cooler by capping its NVIDIA GPU clock speeds. Pick a ready-made mode or set your own core and memory limits. The app can switch to another mode on battery power. It also shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU.
 
 <img src="screenshots/main-en.png" width="600" alt="Main window">
 
