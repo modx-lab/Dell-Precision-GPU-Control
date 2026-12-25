@@ -235,10 +235,10 @@ partial class Ui
         F<TextBlock>("UpdateStatus").Text = text;
         F<Button>("Updates").IsEnabled = !checking && !installing;
         F<Button>("Updates").Content = L.T(CanInstall ? "Обновить и перезапустить" : "Проверить");
-        F<TextBlock>("cUpdate").SetResourceReference(TextBlock.ForegroundProperty,available != null && updateMessage == null ? "Accent" : "Fg");
+        F<TextBlock>("UpdateStatus").SetResourceReference(TextBlock.ForegroundProperty,available != null && updateMessage == null ? "Accent" : "Dim");
         F<Button>("Gear").ToolTip = available == null ? L.T("Настройки") : L.T("Доступна версия ") + available.Version;
         F<Button>("Gear").SetResourceReference(Control.ForegroundProperty,available == null ? "Fg" : "Accent");
-        if (available != null && page == "Page" && !Classic)
+        if (available != null && page == "Page")
             F<ScrollViewer>("Scroll").ScrollToBottom();
     }
 

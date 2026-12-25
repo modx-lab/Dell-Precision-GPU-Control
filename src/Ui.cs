@@ -20,29 +20,16 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using WF = System.Windows.Forms;
 
-// Карточка показателя
-class Stat
-{
-    readonly Run val, unit; readonly TextBlock sub; readonly ProgressBar bar;
-    public Stat(Window w, int i) { val = (Run)w.FindName("V" + i); unit = (Run)w.FindName("U" + i); sub = (TextBlock)w.FindName("S" + i); bar = (ProgressBar)w.FindName("P" + i); }
-    public void Set(double v, string format, string u, string note, double max, bool bad)
-    {
-        val.Text = double.IsNaN(v) ? "—" : v.ToString(format); unit.Text = double.IsNaN(v) ? "" : "\u00A0" + u; sub.Text = note;
-        bar.Maximum = max > 0 ? max : 100; bar.Value = double.IsNaN(v) ? 0 : Math.Min(v, bar.Maximum);
-        bar.SetResourceReference(Control.ForegroundProperty, bad ? "Bad" : "Pri");
-    }
-}
-
 partial class Ui
 {
     readonly List<Action> texts = new List<Action>();
     bool found, compact;
     int theme;
     // Цвета тем
-    static readonly string[] Keys = { "Bg", "Fg", "Card", "Line", "Dim", "Muted", "Pri", "PriFg", "Off", "TabOn", "TabLine", "Bad" };
-    static readonly string[] DarkSet = { "#020618", "#F8FAFC", "#040A17", "#1B2030", "#90A1B9", "#1D293D", "#E2E8F0", "#0F172B", "#45556C", "#0B1224", "#3A475C", "#FF6467" };
-    static readonly string[] GraySet = { "#F0F0F0", "#000000", "#F0F0F0", "#DCDCDC", "#555555", "#E1E1E1", "#111111", "#FFFFFF", "#777777", "#FFFFFF", "#0078D7", "#B80000" };
-    static readonly string[] LightSet = { "#FFFFFF", "#020618", "#FFFFFF", "#E2E8F0", "#62748E", "#F1F5F9", "#0F172B", "#F8FAFC", "#A9B5C6", "#FFFFFF", "#E2E8F0", "#E7000B" };
+    static readonly string[] Keys = { "Bg", "Fg", "Card", "Line", "Dim", "Muted", "Pri", "PriFg", "Off", "TabOn", "TabLine", "Bad", "Head", "Bar", "BarLine", "BarSplit", "LogoText", "Accent", "Soft", "Edge", "Good", "GoodBg", "Warn", "WarnBg", "Alarm", "AlarmBg", "Rest", "RestBg" };
+    static readonly string[] DarkSet = { "#020618", "#F8FAFC", "#040A17", "#1B2030", "#90A1B9", "#1D293D", "#E2E8F0", "#0F172B", "#45556C", "#0B1224", "#3A475C", "#FF6467", "#0A1122", "#020618", "#1B2030", "#1B2030", "#5B8CFF", "#93C5FD", "#10213F", "#2A3650", "#4ADE80", "#0D2A24", "#FBBF24", "#292416", "#F87171", "#381B26", "#A3B1C6", "#1A2231" };
+    static readonly string[] GraySet = { "#F0F0F0", "#000000", "#F0F0F0", "#DCDCDC", "#555555", "#E1E1E1", "#111111", "#FFFFFF", "#777777", "#FFFFFF", "#0078D7", "#B80000", "#FFFFFF", "#E9E9E9", "#DCDCDC", "#CFCFCF", "#2456D6", "#0067C0", "#DCEBF8", "#ADADAD", "#0B6B0B", "#D3ECD3", "#7A4B00", "#FBE6B8", "#B00000", "#F7D0D0", "#505050", "#E0E0E0" };
+    static readonly string[] LightSet = { "#FFFFFF", "#020618", "#FFFFFF", "#E2E8F0", "#62748E", "#F1F5F9", "#0F172B", "#F8FAFC", "#A9B5C6", "#FFFFFF", "#E2E8F0", "#E7000B", "#F8FAFC", "#FFFFFF", "#E2E8F0", "#E2E8F0", "#2456D6", "#1D4ED8", "#EFF4FF", "#CBD5E1", "#166534", "#DCFCE7", "#92400E", "#FEF3C7", "#B91C1C", "#FEE2E2", "#475569", "#EEF2F6" };
 
     // WindowsTheme: «как в Windows» до версии 1.0.7
     const int DarkTheme = 0, LightTheme = 1, WindowsTheme = 2, ClassicTheme = 3;
@@ -62,8 +49,11 @@ partial class Ui
         bool light = t != DarkTheme, form = (t == ClassicTheme) != Classic;
         theme = t;
         string[] set = Classic ? GraySet : light ? LightSet : DarkSet;
-        win.Resources["Accent"] = new SolidColorBrush(Classic ? Color.FromRgb(0,103,192) : light ? Color.FromRgb(29,78,216) : Color.FromRgb(147,197,253));
         for (int i = 0; i < Keys.Length; i++) win.Resources[Keys[i]] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(set[i]));
+        Border bar = F<Border>("cBar");
+        bar.Height = 32;
+        Skin();
+        bar.SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, Classic ? "Plain" : "Sans");
         IntPtr h = new WindowInteropHelper(win).Handle;
         int on = light ? 0 : 1;
         if (h != IntPtr.Zero)
@@ -75,9 +65,38 @@ partial class Ui
             SendMessage(h, 0x86, b, IntPtr.Zero); SendMessage(h, 0x86, a, IntPtr.Zero);
         }
         if (!form) return;
-        Pages();
-        if (win.WindowState == WindowState.Maximized) Fit(true); else Resize();
+        Pages(); Fit(true);
     }
+
+    // Вид общих страниц
+    void Skin()
+    {
+        Func<double, double, double, double, CornerRadius> round = (a, b, c, d) => Classic ? new CornerRadius(0) : new CornerRadius(a, b, c, d);
+        win.Resources["RCard"] = round(10, 10, 10, 10); win.Resources["RTab"] = round(7, 7, 7, 7); win.Resources["RPill"] = round(6, 6, 6, 6);
+        win.Resources["RTop"] = round(7, 7, 0, 0); win.Resources["RSide"] = round(8, 0, 0, 8);
+        win.Resources["SubSize"] = Classic ? 11.5 : 12.0;
+        foreach (Border view in new[] { F<Border>("Page"), F<Border>("InfoPage") })
+        {
+            if (Classic)
+            {
+                view.Resources["Display"] = win.Resources["Plain"];
+                view.SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "Plain");
+                System.Windows.Documents.TextElement.SetFontSize(view, 12.5);
+            }
+            else
+            {
+                view.Resources.Remove("Display");
+                view.ClearValue(System.Windows.Documents.TextElement.FontFamilyProperty);
+                view.ClearValue(System.Windows.Documents.TextElement.FontSizeProperty);
+            }
+        }
+        foreach (string name in new[] { "Compact", "Auto", "Restore", "AutoUpdates" }) F<CheckBox>(name).Style = (Style)win.Resources[Classic ? "cSwitch" : "Switch"];
+        F<Button>("Release").Style = F<Button>("CopyInfo").Style = (Style)win.Resources[Classic ? "cBtn" : "Btn2"];
+        F<Button>("Updates").Style = (Style)win.Resources[Classic ? "cBtn" : "Btn"];
+    }
+
+    // Рамка фокуса видна только при переходе с клавиатуры
+    void FocusLine(bool on) { if (on) win.Resources["FocusLine"] = win.Resources[Classic ? "Accent" : "Dim"]; else win.Resources["FocusLine"] = Brushes.Transparent; }
 
     string page;
     // null: главная
@@ -88,67 +107,94 @@ partial class Ui
         Pages();
         if (name == null) Fit(true);
         F<ScrollViewer>("Scroll").ScrollToTop();
-        F<Button>(Classic ? name == "Page" ? "cBack" : name == "InfoPage" ? "cBackInfo" : from == "InfoPage" ? "cInfoBtn" : "cGear" :
-            name == "Page" ? "Back" : name == "InfoPage" ? "BackInfo" : name == "ProcPage" ? "Back2" : from == "ProcPage" ? "ProcCard" : from == "InfoPage" ? "Info" : "Gear").Focus();
+        F<Button>(name == "Page" ? "Back" : name == "InfoPage" ? "BackInfo" : from == "InfoPage" ? Classic ? "cInfoBtn" : "Info" : Classic ? "cGear" : "Gear").Focus();
     }
 
     static Visibility Show(bool on) { return on ? Visibility.Visible : Visibility.Collapsed; }
     void Pages()
     {
-        if (Classic && page == "ProcPage") page = null;
-        F<Grid>("Classic").Visibility = F<Border>("cBar").Visibility = Show(Classic);
-        F<Grid>("cMain").Visibility = Show(page == null); F<Grid>("cPage").Visibility = Show(page == "Page"); F<Grid>("cInfo").Visibility = Show(page == "InfoPage");
-        F<StackPanel>("Main").Visibility = Show(!Classic && page == null);
-        foreach (string p in new[] { "Page", "ProcPage", "InfoPage" }) F<Border>(p).Visibility = Show(!Classic && page == p);
-        win.Title = Classic && page != null ? L.T(page == "Page" ? "Настройки" : "О программе") : "Dell Precision GPU Control " + CurrentVersion;
+        F<Grid>("Classic").Visibility = Show(Classic && page == null);
+        F<Grid>("Main").Visibility = Show(!Classic && page == null);
+        F<Border>("Page").Visibility = Show(page == "Page"); F<Border>("InfoPage").Visibility = Show(page == "InfoPage");
+        win.Title = "Dell Precision GPU Control " + CurrentVersion;
     }
 
-    // Раскладки: 0 обычная, 1 широкая, 2 узкая
-    static readonly double[] ModernWidths = { 600, 760, 400 }, ClassicWidths = { 618, 1e9, 418 };
-    double[] Widths { get { return Classic ? ClassicWidths : ModernWidths; } }
-    FrameworkElement Home { get { return Classic ? (FrameworkElement)F<Grid>("cMain") : F<StackPanel>("Main"); } }
-    readonly double[] heights = new double[3];
+    // Раскладки: 0 обычная, 1 узкая
+    static readonly double[] Widths = { 662, 418 };
+    Grid Home { get { return F<Grid>(Classic ? "cMain" : "Main"); } }
+    readonly double[] heights = new double[2];
     WindowState last = WindowState.Normal;
 
     void Form(int n)
     {
-        if (Classic) { ClassicForm(n == 2); return; }
-        bool wide = n == 1;
+        bool narrow = n == 1;
+        F<WrapPanel>("ThemeHead").Orientation = narrow ? Orientation.Vertical : Orientation.Horizontal;
+        F<UniformGrid>("Themes").Columns = narrow ? 1 : 3;
+        foreach (string name in new[] { "Gray", "Light", "Dark" }) F<RadioButton>(name).Style = (Style)win.Resources[narrow ? "ThemeRow" : "ThemeCard"];
         foreach (string name in new[] { "BatteryTabs", "UpdateButtons" })
         {
-            DockPanel.SetDock(F<FrameworkElement>(name), n == 2 ? Dock.Bottom : Dock.Right);
-            F<FrameworkElement>(name).Margin = n == 2 ? new Thickness(0, 7, 0, 0) : new Thickness(14, 0, 0, 0);
+            DockPanel.SetDock(F<FrameworkElement>(name), narrow ? Dock.Bottom : Dock.Right);
+            F<FrameworkElement>(name).Margin = narrow ? new Thickness(0, 7, 0, 0) : new Thickness(14, 0, 0, 0);
         }
         foreach (string name in new[] { "En", "Ru", "Uk", "Tray0", "Tray1", "Tray2", "Tray3", "Battery0", "Battery1", "Battery2", "Battery3" })
-            F<RadioButton>(name).Padding = n == 2 ? new Thickness(7, 4, 7, 4) : new Thickness(11, 4, 11, 4);
-        F<Grid>("InfoCards").ColumnDefinitions[1].Width = new GridLength(n == 2 ? 0 : 6, GridUnitType.Star);
-        Border info = F<Border>("InfoCard");
-        Grid.SetRow(info, n == 2 ? 1 : 0); Grid.SetColumn(info, n == 2 ? 0 : 1);
-        info.Margin = n == 2 ? new Thickness(0, 10, 0, 0) : new Thickness(10, 0, 0, 0);
-        laptop.FontSize = n == 2 ? 18 : 20;
-        F<UniformGrid>("Stats").Columns = n == 2 ? 2 : 4;
-        F<Grid>("Cards").ColumnDefinitions[1].Width = new GridLength(wide ? 1 : 0, GridUnitType.Star);
-        Grid side = F<Grid>("Side");
-        Grid.SetRow(side, wide ? 0 : 1); Grid.SetColumn(side, wide ? 1 : 0);
-        side.Margin = wide ? new Thickness(10, 0, 0, 0) : new Thickness(0, 10, 0, 0);
-        F<Border>("PowerCard").Padding = new Thickness(16, wide ? 13 : 11, 16, 10);
+            F<RadioButton>(name).Padding = narrow ? new Thickness(7, 4, 7, 4) : new Thickness(11, 4, 11, 4);
+        Columns("InfoCards", narrow, 292, 12, true);
+        Place("InfoCard", narrow ? 1 : 0, narrow ? 0 : 2, narrow ? 12 : 0);
+        if (Classic) { ClassicForm(narrow); return; }
+        Columns("Main", narrow, 292, 12, true);
+        Place("Left", narrow ? 1 : 0, 0, narrow ? 12 : 0); Place("Right", 0, narrow ? 0 : 2, 0);
+        F<StackPanel>("LogoBox").Visibility = Show(!narrow);
+        Profiles("", narrow);
+        win.Resources["ProcName"] = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(126);
+        win.Resources["ProcDir"] = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        F<DockPanel>("ProcBox").Height = 30 + 26 * (narrow ? 4 : 5);
+        foreach (string name in new[] { "Gear", "Info", "Reset" }) F<Button>(name).FontSize = narrow ? 11 : 13;
+    }
+
+    // Профили: 2 × 2 или в ряд
+    void Profiles(string prefix, bool narrow)
+    {
+        double[] parts = narrow ? new double[] { 54, 62, 88, 66 } : new double[] { 1, 1, 0, 0 };
+        string[] names = { "Quiet", "Mid", "Full", "Hand" };
+        for (int i = 0; i < 4; i++)
+        {
+            RadioButton choice = F<RadioButton>(prefix + names[i]);
+            F<Grid>(prefix + "Profiles").ColumnDefinitions[i].Width = new GridLength(parts[i], GridUnitType.Star);
+            Grid.SetRow(choice, narrow ? 0 : i / 2); Grid.SetColumn(choice, narrow ? i : i % 2);
+            choice.Margin = new Thickness(3, !narrow && i > 1 ? 6 : 0, 3, 0);
+            if (prefix == "c") choice.Style = (Style)win.Resources[narrow ? "cTileRow" : "cTile"]; else choice.MinHeight = narrow ? 44.5 : 0;
+        }
+    }
+
+    // Один или два столбца
+    void Columns(string name, bool narrow, double left, double gap, bool share = false)
+    {
+        var columns = F<Grid>(name).ColumnDefinitions;
+        columns[0].Width = narrow ? new GridLength(1, GridUnitType.Star) : share ? new GridLength(0.88, GridUnitType.Star) : new GridLength(left);
+        columns[1].Width = new GridLength(narrow ? 0 : gap);
+        columns[2].Width = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+    }
+    void Place(string name, int row, int column, double top)
+    {
+        FrameworkElement e = F<FrameworkElement>(name);
+        Grid.SetRow(e, row); Grid.SetColumn(e, column);
+        e.Margin = new Thickness(0, top, 0, 0);
     }
 
     void Heights()
     {
         FrameworkElement main = Home;
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 2; i++)
         {
-            if (Classic && i == 1) { heights[i] = double.PositiveInfinity; continue; }
-            Form(i); main.Measure(new Size(Widths[i], double.PositiveInfinity)); heights[i] = main.DesiredSize.Height + (Classic ? F<Border>("cBar").Height : 0);
+            Form(i); main.Measure(new Size(Widths[i], double.PositiveInfinity)); heights[i] = main.DesiredSize.Height + F<Border>("cBar").Height;
         }
     }
 
     // Размер окна по высоте главной
     void Resize()
     {
-        double width = (compact ? 420 : 620) + (Classic ? 16 : 0);
-        if (win.SizeToContent != SizeToContent.Manual) { win.Width = width; Form(compact ? 2 : 0); return; }
+        double width = Widths[compact ? 1 : 0] + 18;
+        if (win.SizeToContent != SizeToContent.Manual) { win.Width = width; Form(compact ? 1 : 0); return; }
         win.WindowState = WindowState.Normal;
         FrameworkElement main = Home; Visibility was = main.Visibility;
         main.Visibility = Visibility.Visible; Heights(); main.Visibility = was;
@@ -156,7 +202,7 @@ partial class Ui
         double k = HwndSource.FromHwnd(h).CompositionTarget.TransformFromDevice.M11;
         System.Drawing.Rectangle a = WF.Screen.FromHandle(h).WorkingArea;
         double chrome = win.ActualHeight - F<DockPanel>("Shell").ActualHeight;
-        win.Width = width; win.Height = Math.Min(a.Height * k, Math.Ceiling(chrome + heights[compact ? 2 : 0]));
+        win.Width = width; win.Height = Math.Min(a.Height * k, Math.Ceiling(chrome + heights[compact ? 1 : 0]));
         { win.Left = Math.Max(a.Left * k, Math.Min(win.Left, a.Right * k - win.Width)); win.Top = Math.Max(a.Top * k, Math.Min(win.Top, a.Bottom * k - win.Height)); }
         Fit(false);
     }
@@ -168,8 +214,8 @@ partial class Ui
         double w = view.ActualWidth, h = F<DockPanel>("Shell").ActualHeight;
         if (win.SizeToContent != SizeToContent.Manual || w < 1 || h < 1) return;
         if (measure && main.Visibility == Visibility.Visible) Heights();
-        int best = 2; double scale = 0;
-        for (int i = compact ? 2 : 0; i < 3; i++)
+        int best = 1; double scale = 0;
+        for (int i = compact ? 1 : 0; i < 2; i++)
         {
             double s = Math.Min(2, Math.Min(w / Widths[i], h / heights[i]));
             if (w >= Widths[i] * 0.85 && s > scale + 0.01) { best = i; scale = s; }
@@ -183,13 +229,12 @@ partial class Ui
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int n);
 
     readonly Window win;
-    readonly TextBlock state, laptop, gpu, boostText, autoText, noteText;
+    readonly TextBlock laptop, gpu, boostText, autoText, noteText;
     readonly RadioButton quiet, mid, full;
     readonly Slider custom;
     readonly CheckBox boost, auto;
-    readonly Border note, customCard;
+    readonly Border note;
     readonly StackPanel controls;
-    readonly Stat power, temp, core, use;
     readonly DispatcherTimer timer = new DispatcherTimer();
     readonly WF.NotifyIcon tray = new WF.NotifyIcon();
     readonly WF.ToolStripItem mQuiet, mMid;
@@ -219,12 +264,12 @@ partial class Ui
         Uri pack = new Uri("pack://application:,,,/");
         win.Resources["Sans"] = new FontFamily(pack, "./fonts/#Inter, Segoe UI");
         win.Resources["Display"] = new FontFamily(pack, "./fonts/#Inter Display, ./fonts/#Inter, Segoe UI");
-        state = F<TextBlock>("State"); laptop = F<TextBlock>("Laptop"); gpu = F<TextBlock>("Gpu");
+        win.Resources["Plain"] = new FontFamily("Segoe UI");
+        laptop = F<TextBlock>("BarLaptop"); gpu = F<TextBlock>("InfoGpu");
         boostText = F<TextBlock>("BoostText"); autoText = F<TextBlock>("AutoText"); noteText = F<TextBlock>("NoteText");
         quiet = F<RadioButton>("Quiet"); mid = F<RadioButton>("Mid"); full = F<RadioButton>("Full"); custom = F<Slider>("Custom");
         memory = F<Slider>("Memory");
-        boost = F<CheckBox>("Boost"); auto = F<CheckBox>("Auto"); note = F<Border>("Note"); customCard = F<Border>("CustomCard"); controls = F<StackPanel>("Controls");
-        power = new Stat(win, 0); temp = new Stat(win, 1); core = new Stat(win, 2); use = new Stat(win, 3);
+        boost = F<CheckBox>("Boost"); auto = F<CheckBox>("Auto"); note = F<Border>("Note"); controls = F<StackPanel>("Controls");
         Collect(win);
         RadioButton[] lang = { F<RadioButton>("Ru"), F<RadioButton>("Uk"), F<RadioButton>("En") };
         for (int i = 0; i < 3; i++)
@@ -237,27 +282,26 @@ partial class Ui
         win.MaxHeight = SystemParameters.WorkArea.Height;
 
         win.SourceInitialized += delegate { SetTheme(theme); };
-        SetTheme(SavedTheme());
+        SetTheme(SavedTheme()); FocusLine(false);
         Pages();
         var themes = new Dictionary<string, int> { { "Dark", DarkTheme }, { "Light", LightTheme }, { "Gray", ClassicTheme } };
         foreach (var item in themes)
         {
             int n = item.Value; RadioButton choice = F<RadioButton>(item.Key);
             choice.IsChecked = n == theme;
-            choice.Click += delegate { SetTheme(n); UpdateStatus(); if (Classic) F<RadioButton>("cGray").Focus(); else choice.Focus(); try { Sys.Write("Theme", n); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
+            choice.Click += delegate { SetTheme(n); UpdateStatus(); choice.Focus(); try { Sys.Write("Theme", n); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
         }
         CheckBox small = F<CheckBox>("Compact");
         small.IsChecked = compact = Sys.Read("Compact", 0) == 1;
         Resize();
         small.Click += delegate { compact = small.IsChecked == true; Resize(); try { Sys.Write("Compact", compact ? 1 : 0); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
         Options();
+        SetupTable(0, F<Grid>("Table")); SetupTable(1, F<Grid>("cTable"));
         SetupClassic();
         F<Button>("Info").Click += delegate { ShowInfo(); ShowPage("InfoPage"); };
         F<Button>("BackInfo").Click += delegate { ShowPage(null); };
         F<Button>("Gear").Click += delegate { ShowPage("Page"); };
-        F<Button>("ProcCard").Click += delegate { ShowPage("ProcPage"); };
         F<Button>("Back").Click += delegate { ShowPage(null); };
-        F<Button>("Back2").Click += delegate { ShowPage(null); };
         order = Math.Max(0, Math.Min(7, Sys.Read("ProcessSort", 7)));
         for (int i = 0; i < 4; i++)
         {
@@ -269,20 +313,22 @@ partial class Ui
                 ShowOrder(); ShowPrograms(programs, true); SaveOption("ProcessSort", order);
             };
         }
-        F<ItemsControl>("ProcList").MouseLeave += delegate { ShowPrograms(programs); };
+        F<ScrollViewer>("ProcScroll").MouseLeave += delegate { ShowPrograms(programs); };
         F<ScrollViewer>("cProcScroll").MouseLeave += delegate { ShowPrograms(programs); };
         ShowOrder();
-        win.PreviewKeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Escape && page != null) { ShowPage(null); e.Handled = true; } };
+        win.PreviewKeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Tab || e.Key >= Key.Left && e.Key <= Key.Down) FocusLine(true); if (e.Key == Key.Escape && page != null) { ShowPage(null); e.Handled = true; } };
+        win.PreviewMouseDown += delegate { FocusLine(false); };
         win.StateChanged += delegate { if (win.WindowState == WindowState.Minimized) { win.Hide(); Slow(true); } else last = win.WindowState; };
         // Дальше содержимое подстраивается под окно
         win.ContentRendered += delegate { win.SizeToContent = SizeToContent.Manual; win.MaxHeight = double.PositiveInfinity; Fit(true); };
         F<ScrollViewer>("Scroll").SizeChanged += delegate { Fit(false); };
-        F<StackPanel>("Main").SizeChanged += delegate(object o, SizeChangedEventArgs e) { if (e.HeightChanged) Fit(true); };
+        F<Grid>("Main").SizeChanged += delegate(object o, SizeChangedEventArgs e) { if (e.HeightChanged) Fit(true); };
         F<Grid>("cMain").SizeChanged += delegate(object o, SizeChangedEventArgs e) { if (e.HeightChanged) Fit(true); };
         win.Closed += delegate { Quit(); };
         quiet.Click += delegate { SetLimit(fQuiet); };
         mid.Click += delegate { SetLimit(fMid); };
         full.Click += delegate { SetLimit(0); };
+        F<RadioButton>("Hand").Click += delegate { picked = true; ShowLimits(); Settle(); };
         settle.Tick += delegate { Commit(); };
         foreach (string name in new[] { "Custom", "Memory", "cCustom", "cMemory" }) F<Slider>(name).KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) Commit(); };
         Arrows(custom, 25, "Core", "cCore"); Arrows(memory, 1, "Mem", "cMem");
@@ -337,8 +383,8 @@ partial class Ui
     {
         int mem = steps[(int)memory.Value]; bool number = controls.IsEnabled && (!Free || picked || working);
         string mhz = !controls.IsEnabled ? "—" : number ? custom.Value.ToString("0") : L.T("без предела"), vram = !controls.IsEnabled ? "—" : mem == 0 ? L.T("Авто") : mem.ToString();
-        F<Run>("CustomNum").Text = F<TextBlock>("cCore").Text = mhz; F<Run>("CustomUnit").Text = number ? L.T(" МГц") : "";
-        F<Run>("MemoryNum").Text = F<TextBlock>("cMem").Text = vram; F<Run>("MemoryUnit").Text = controls.IsEnabled && mem > 0 ? L.T(" МГц") : "";
+        F<TextBlock>("CustomNum").Text = F<TextBlock>("cCore").Text = mhz;
+        F<TextBlock>("MemoryNum").Text = F<TextBlock>("cMem").Text = vram;
     }
 
     void Arrows(Slider slider, int step, params string[] names)
@@ -373,18 +419,14 @@ partial class Ui
     {
         foreach (Action a in texts) a();
         DisplayUpdate();
-        F<Button>("Info").ToolTip = L.T("О программе");
+        F<DockPanel>("BoostRow").ToolTip = L.T("Отключает функцию Dynamic Boost, повышающую предел мощности видеокарты");
         F<Button>("Reset").ToolTip = L.T("Сбросить мин., сред. и макс.");
         Pages();
-        F<TextBlock>("QuietText").Text = L.T("до ") + fQuiet + L.T(" МГц"); F<TextBlock>("MidText").Text = L.T("до ") + fMid + L.T(" МГц");
+        F<TextBlock>("QuietText").Text = fQuiet.ToString(); F<TextBlock>("MidText").Text = fMid.ToString(); F<TextBlock>("FullText").Text = L.T("без предела");
         mQuiet.Text = L.T("Тихий, до ") + fQuiet + L.T(" МГц"); mMid.Text = L.T("Средний, до ") + fMid + L.T(" МГц");
         if (steps.Length > 1)
         {
-            F<TextBlock>("ClockTitle").Text = L.T("Ядро и видеопамять");
-            F<TextBlock>("ClockHint").Text = L.T("Ядро / видеопамять, МГц");
             string value = presetMemory == 0 ? L.T("Авто") : presetMemory.ToString();
-            F<TextBlock>("QuietText").Text = fQuiet + " / " + value;
-            F<TextBlock>("MidText").Text = fMid + " / " + value;
             string suffix = " · VRAM " + value + (presetMemory == 0 ? "" : L.T(" МГц"));
             mQuiet.Text += suffix;
             mMid.Text += suffix;
@@ -411,7 +453,7 @@ partial class Ui
 
     public void Open()
     {
-        win.Show(); win.WindowState = last; win.Activate(); Slow(false);
+        FocusLine(false); win.Show(); win.WindowState = last; win.Activate(); Slow(false);
         if (ready) { var t = Poll(); }
     }
 
@@ -537,27 +579,24 @@ partial class Ui
     // Предел и профиль
     void ShowLimits()
     {
-        bool ok = limit > 0 && !refused && above < 3, broken = !ok && (limit > 0 || refused), free = Free;
+        bool ok = limit > 0 && !refused && above < 3, broken = !ok && (limit > 0 || refused), free = Free, bad = broken || !found && initialized;
         bool isQuiet = ok && requested == fQuiet && memoryLimit == presetMemory;
         bool isMid = ok && requested == fMid && memoryLimit == presetMemory;
         bool manual = ok && !isQuiet && !isMid;
         string at = limit + (memoryLimit > 0 ? " / " + memoryLimit : "") + L.T(" МГц");
-        state.ToolTip = ok ? L.T("Ограничение применено драйвером") : refused ? L.T("Ограничение отклонено драйвером") :
+        string tip = ok ? L.T("Ограничение применено драйвером") : refused ? L.T("Ограничение отклонено драйвером") :
             limit > 0 ? L.T("Установлен предел ") + limit + L.T(" МГц, фактическая частота ядра ") + clock.ToString("0") + L.T(" МГц") : L.T("Ограничение частоты не установлено");
-        if (memoryLimit > 0) state.ToolTip += "\nVRAM: " + memoryLimit + L.T(" МГц");
-        F<Border>("Presets").ToolTip = F<TextBlock>("cLimit").ToolTip = state.ToolTip;
+        if (memoryLimit > 0) tip += "\nVRAM: " + memoryLimit + L.T(" МГц");
+        F<Border>("Presets").ToolTip = F<TextBlock>("Limit").ToolTip = F<TextBlock>("cLimit").ToolTip = tip;
+        F<TextBlock>("Limit").Text = !found ? "—" : ok ? at : L.T(broken ? "Не действует" : "Без ограничений");
         F<TextBlock>("cLimit").Text = !found ? L.T(initialized ? "Видеокарта NVIDIA не обнаружена" : "Определение модели…") : ok ? L.T("Предел ") + at : L.T(broken ? "Предел не действует" : "Без ограничений");
-        F<TextBlock>("cLimit").SetResourceReference(TextBlock.ForegroundProperty, broken || !found && initialized ? "Bad" : "Fg");
-        customCard.SetResourceReference(Border.BorderBrushProperty, manual ? "Accent" : "Line");
+        foreach (string name in new[] { "Limit", "cLimit" }) F<TextBlock>(name).SetResourceReference(TextBlock.ForegroundProperty, bad ? "Bad" : "Fg");
         ShowValues();
         if (working || !controls.IsEnabled) return;
 
-        state.Text = broken ? L.T("Не действует") : manual ? L.T("Вручную") + " · " + at : L.T("Предел ") + at;
-        state.Visibility = Show(broken || manual || ok && requested != limit);
-        state.SetResourceReference(TextBlock.ForegroundProperty, broken ? "Bad" : "Accent");
-        F<RadioButton>("cHand").Tag = picked || manual ? custom.Value.ToString("0") : L.T("свой предел");
-        quiet.IsChecked = isQuiet; mid.IsChecked = isMid; full.IsChecked = free;
-        F<RadioButton>(picked || broken || manual || !isQuiet && !isMid && !free ? "cHand" : isQuiet ? "cQuiet" : isMid ? "cMid" : "cFull").IsChecked = true;
+        F<RadioButton>("cHand").Tag = F<TextBlock>("HandText").Text = picked || manual ? custom.Value.ToString("0") : L.T("свой предел");
+        string profile = picked || broken || manual || !isQuiet && !isMid && !free ? "Hand" : isQuiet ? "Quiet" : isMid ? "Mid" : "Full";
+        F<RadioButton>(profile).IsChecked = F<RadioButton>("c" + profile).IsChecked = true;
     }
 
     void UpdateStatus()
@@ -569,19 +608,15 @@ partial class Ui
         F<TextBlock>("PowerIco").Text = asleep ? "\uE708" : "\uEA3B"; F<TextBlock>("PowerIco").FontSize = asleep ? 11 : 7;
         string status = asleep ? "Режим ожидания" : activity;
         bool hot = status == "Перегрев", rest = asleep || status == "Простой";
-        F<TextBlock>("PowerText").Text = L.T(hot ? "Активна" : status);
-        F<TextBlock>("PowerCap").Text = rest || (caps & ~Idle) == 0 ? "" : " · " + CapText(caps & ~Idle);
-        F<TextBlock>("PowerCap").ToolTip = F<TextBlock>("cCaps").ToolTip = CapTip();
-        foreach (string name in new[] { "PowerIco", "PowerText", "PowerCap" })
-            F<TextBlock>(name).SetResourceReference(TextBlock.ForegroundProperty, hot ? "Bad" : rest || name == "PowerCap" ? "Dim" : "Fg");
+        F<TextBlock>("PowerText").Text = L.T(status);
+        foreach (string name in new[] { "PowerIco", "PowerText" })
+            F<TextBlock>(name).SetResourceReference(TextBlock.ForegroundProperty, hot ? "Bad" : rest ? "Dim" : "Fg");
         if (!hot && !rest) F<TextBlock>("PowerIco").Foreground = Brushes.MediumSeaGreen;
-        F<TextBlock>("cCaps").Text = CapText(caps);
+        ShowCaps();
         TextBlock line = F<TextBlock>("cState");
         line.Text = found ? L.T(hot ? "Активна · перегрев" : status) : " ";
         if (hot || rest) line.SetResourceReference(TextBlock.ForegroundProperty, hot ? "Bad" : "Dim"); else line.Foreground = Brushes.Green;
         if (page == "InfoPage") ShowInfo();
-        F<UniformGrid>("Stats").Visibility = asleep ? Visibility.Hidden : Visibility.Visible;
-        F<Border>("Sleep").Visibility = Show(asleep);
         ShowTable();
         SetTray(asleep ? ok ? iconOnSleep : iconOffSleep : ok ? iconOn : iconOff);
         bool isQuiet = requested == fQuiet && memoryLimit == presetMemory;
@@ -601,9 +636,7 @@ partial class Ui
     {
         int st = Sys.BoostState();
         boost.IsChecked = st == 0; boost.IsEnabled = st >= 0;
-        boostText.Text = st < 0 ? L.T("Функция Dynamic Boost не обнаружена") :
-            st == 0 ? L.T("Функция Dynamic Boost отключена") : L.T("Отключает функцию Dynamic Boost, повышающую предел мощности видеокарты");
-        F<TextBlock>("cBoost").Text = L.T(st < 0 ? "Dynamic Boost не обнаружен" : st == 0 ? "Dynamic Boost отключён" : "Dynamic Boost включён");
+        boostText.Text = F<TextBlock>("cBoost").Text = L.T(st < 0 ? "Dynamic Boost не обнаружен" : st == 0 ? "Dynamic Boost отключён" : "Dynamic Boost включён");
     }
 
     async Task SetBoost(bool disable)
@@ -665,7 +698,6 @@ partial class Ui
 
     void ShowPrograms(List<Proc> p, bool sort = false)
     {
-        F<TextBlock>("ProcNames").Text = p.Count == 0 ? L.T("Нет активных процессов") : string.Join(", ", Proc.Sorted(p, 7).Select(x => x.Name).Distinct());
         F<TextBlock>("ProcNone").Visibility = Show(p.Count == 0);
         // Прежние строки остаются, меняются только числа
         var rows = Proc.Sorted(p.Select(x =>
@@ -675,7 +707,7 @@ partial class Ui
             return old ?? x;
         }), order);
         // Под указателем мыши строки не переставляются
-        if (!sort && (F<ItemsControl>("ProcList").IsMouseOver || F<ScrollViewer>("cProcScroll").IsMouseOver))
+        if (!sort && (F<ScrollViewer>("ProcScroll").IsMouseOver || F<ScrollViewer>("cProcScroll").IsMouseOver))
             rows = rows.OrderBy(x => programs.Contains(x) ? programs.IndexOf(x) : programs.Count).ToList();
         if (rows.SequenceEqual(programs)) return;
         F<ItemsControl>("ProcList").ItemsSource = F<ItemsControl>("cProcList").ItemsSource = programs = rows;

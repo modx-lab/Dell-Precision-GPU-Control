@@ -1,4 +1,4 @@
-# Dell Precision GPU Control [v1.0.7](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.7)
+# Dell Precision GPU Control [v1.0.8](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.8)
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
@@ -8,7 +8,7 @@ Make your Dell Precision laptop run cooler by capping its NVIDIA GPU clock speed
 
 *The main window shows Balanced. The compact view shows Quiet. Readings and running processes are examples.*
 
-If you prefer all the numbers in one place, switch to the [classic theme](#classic-theme), styled after ThrottleStop.
+The app has three [themes](#themes): modern dark, modern light and classic, styled after ThrottleStop.
 
 ## Requirements and first run
 
@@ -41,7 +41,7 @@ On other GPUs, the limits depend on the clocks reported by the driver. **Quiet**
 
 ### Manual settings and power limit
 
-**Manual settings.** Drag the core slider or click the arrows beside it. Each step is 25 MHz. If your GPU supports it, a second slider sets the VRAM limit and moves through the available clocks. Select **Auto** to leave VRAM under driver control. A new limit applies on its own shortly after you release the slider or arrow. If the driver rejects the command, a **Retry** button appears.
+**Manual settings.** Moving a slider selects the **Manual** profile. Drag the core slider or click the arrows beside it. Each step is 25 MHz. If your GPU supports it, a second slider sets the VRAM limit and moves through the available clocks. Select **Auto** to leave VRAM under driver control. A new limit applies on its own shortly after you release the slider or arrow. If the driver rejects the command, a **Retry** button appears.
 
 **Power limit.** The **Reduced power limit** switch disables Dynamic Boost independently of the selected mode. On the test GPU, the limit dropped from 45 W to 40 W. To remove both clock limits and restore Dynamic Boost, select **Standard** and turn the switch off.
 
@@ -55,17 +55,17 @@ On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/work
 
 ## Monitoring
 
-Hover over the cards for minimum, average and maximum values. The GPU status under the laptop name is **Standby**, **Idle** or **Active**. In standby, the peak temperature and power draw replace the cards.
+The table lists eight sensors with current, minimum, average and maximum values. The GPU status at the top is **Standby**, **Idle** or **Active**. In standby, the **Now** column shows dashes, and the minimum, average and maximum stay visible.
 
-The round arrow in the upper-right corner resets the minimum, average and maximum. In the classic theme, these values are always in the table, and the **Reset min/max** button is at the bottom.
+**Reset min/max** at the bottom of the window clears the minimum, average and maximum.
 
-**GPU / Hot Spot** shows the core temperature and the hottest point reported by the driver. A dash means the reading is unavailable. The maximum below is the highest core temperature sampled since the app started or the last reset.
+**GPU** is the core temperature, and **Hot Spot** is the hottest point reported by the driver. A dash means the reading is unavailable.
 
-**GPU / VRAM bus** shows the share of time the GPU was running at least one task and, after the slash, the share of time video memory was being read or written. The NVIDIA driver measures both over its last sampling interval. VRAM usage appears below them.
+**GPU load** is the share of time the GPU was running at least one task. **VRAM bus** is the share of time video memory was being read or written. The NVIDIA driver measures both over its last sampling interval. The last row shows VRAM usage in GiB.
 
 ### PerfCap Reason
 
-Codes next to the GPU status show what is limiting the clock right now. In the classic theme they are in the **PerfCap Reason** row. Hover over them to see what they mean.
+Codes in the **PerfCap Reason** row show what is limiting the clock right now. Hover over them to see what they mean.
 
 | Code | Reason |
 | --- | --- |
@@ -74,13 +74,21 @@ Codes next to the GPU status show what is limiting the clock right now. In the c
 | `VRel` | Reliability voltage limit |
 | `VOp` | Operating voltage limit |
 | `HW` | Hardware slowdown |
-| `Idle` | Low load (classic theme only) |
+| `Clk` | The clock has reached the limit set in the app |
+| `Idle` | Low load |
 
-The driver can report `Thrm` even on a cool GPU, so the status turns red only when the temperature is close to the slowdown threshold.
+`Clk` is this app's own code. With a clock limit on, the GPU often stays well below its power limit, and the driver reports `Idle` even at 100% load. The app then shows `Clk` if the clock has reached your limit, or a dash if it has not.
+
+The color shows whether the limit matters:
+
+- **Green:** normal operation. A power, voltage or clock limit is in effect.
+- **Yellow:** the driver reports `Thrm`, but the GPU is not hot. This can happen even on a cool GPU.
+- **Red:** `HW`, or `Thrm` when the temperature is close to the slowdown threshold. The GPU status also turns red when it overheats.
+- **Gray:** the GPU is idle.
 
 ### Laptop and GPU information
 
-Click **ⓘ** in the upper-right corner or, in the classic theme, **About** at the bottom of the window. The page shows the laptop's processor, RAM, Windows edition and build, BIOS version and power source. For the GPU, it shows the NVIDIA driver, VBIOS, VRAM type, current power limit, Dynamic Boost status and more. The app version and license are there too.
+Click **About** at the bottom of the window. The page shows the laptop's processor, RAM, Windows edition and build, BIOS version and power source. For the GPU, it shows the NVIDIA driver, VBIOS, VRAM type, current power limit, Dynamic Boost status and more. The app version and license are there too.
 
 **Copy information** copies the app name and version and the laptop and GPU details to the clipboard. Review the text before sharing it.
 
@@ -88,15 +96,13 @@ Click **ⓘ** in the upper-right corner or, in the classic theme, **About** at t
 
 ### GPU processes
 
-Click the processes card to see the PID, GPU load, video memory and file path of each program. Programs using the most video memory come first. To sort by name, PID, GPU load or video memory, click the column heading. Click it again to reverse the order. The app remembers your choice. Rows stay in place while the pointer is over the list. The load and memory figures come from Windows performance counters and cover the NVIDIA GPU only. In the classic theme, the list is always visible in the main window.
-
-<img src="screenshots/processes-en.png" width="600" alt="GPU processes">
+The table at the bottom of the main window shows the PID, GPU load, video memory and folder of each program. Hover over a row to see the full path. Programs using the most video memory come first. To sort by name, PID, GPU load or video memory, click the column heading. Click it again to reverse the order. The app remembers your choice. Rows stay in place while the pointer is over the list. The load and memory figures come from Windows performance counters and cover the NVIDIA GPU only.
 
 ## Settings
 
-Click the gear in the upper-right corner or, in the classic theme, **Settings** at the bottom. Here you can choose English, Russian or Ukrainian, pick a theme, turn on compact mode and change startup preferences.
+Click **Settings** at the bottom of the window. Here you can choose English, Russian or Ukrainian, pick a theme, turn on compact mode and change startup preferences.
 
-**Modern theme** comes in dark and light and shows the key readings in large type. **Classic theme** is gray and shows all sensors and processes at once. Both have the same functions.
+**Theme** offers **Classic**, **Modern light** and **Modern dark**. The change applies at once, and the window keeps its size. All three have the same sensors, profiles and settings.
 
 **On battery** temporarily switches profiles. Reconnecting AC restores your previous clock limits. **Tray icon** can show temperature, power draw or utilization as green digits, in the style of ThrottleStop. The normal icon returns when the GPU sleeps.
 
@@ -104,50 +110,42 @@ Click the gear in the upper-right corner or, in the classic theme, **Settings** 
 
 <img src="screenshots/settings-en.png" width="600" alt="Settings">
 
-### Compact mode · Light theme
+### Themes
 
-A narrow single-column window, shown here in the modern theme. The classic theme has [its own compact view](#classic-theme).
+**Modern dark** is shown at the top of this page. **Modern light** has the same layout on a white background.
 
-<img src="screenshots/compact-en.png" width="400" alt="Compact mode · Light theme">
+<img src="screenshots/main-light-en.png" width="600" alt="Modern light theme">
 
-### Classic theme
+#### Classic theme
 
-A gray window in the style of ThrottleStop. To turn it on, select **Gray** under **Classic theme** in Settings.
+A gray window in the style of ThrottleStop, with standard Windows buttons and check boxes.
 
-The table lists eight sensors with current, minimum, average and maximum values, starting with temperatures and power draw. Profiles and limits are on the left. **PerfCap Reason** and the power limit are below the table, followed by running processes.
+<img src="screenshots/classic-en.png" width="600" alt="Classic theme">
 
-The bar along the bottom edge stays on every page and in compact mode. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
+The **Settings** and **About** pages are laid out the same way in every theme.
 
-<img src="screenshots/classic-en.png" width="620" alt="Classic theme">
+<img src="screenshots/classic-settings-en.png" width="600" alt="Classic theme settings">
 
-All settings fit on one page.
+The bar along the bottom edge stays on every page. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
 
-<img src="screenshots/classic-settings-en.png" width="620" alt="Classic theme settings">
+### Compact mode
 
-The **About** page shows the same details as in the modern theme.
+A narrow single-column window, available in every theme. The main page has no logo, and the process list has no **Folder** column.
 
-<img src="screenshots/classic-info-en.png" width="620" alt="About page in the classic theme">
-
-In compact mode, everything is in a single column. The main page has no logo, and the process list has no **Folder** column.
-
-<img src="screenshots/classic-compact-en.png" width="420" alt="Compact mode in the classic theme">
+<img src="screenshots/compact-en.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en.png" width="380" alt="Compact mode, classic theme">
 
 ## Updates
 
 **Check for updates automatically** is on by default. The app checks GitHub at startup and every 24 hours while running. If you turn it off, you can still check manually with **Check**. Click the tray notification to open Settings.
 
-When the app finds a new version, **Check** turns into **Update and restart**. Click it and confirm the EXE download. The app checks the file's size, SHA-256 digest and version, keeps the previous file alongside it as a `.bak` and restarts from the same path. If the new process cannot start, the app attempts to restore the backup. If the release has no verifiable EXE, use **Open GitHub** (**GitHub** in the classic theme). This button is always visible.
+When the app finds a new version, **Check** turns into **Update and restart**. Click it and confirm the EXE download. The app checks the file's size, SHA-256 digest and version, keeps the previous file alongside it as a `.bak` and restarts from the same path. If the new process cannot start, the app attempts to restore the backup. If the release has no verifiable EXE, use **Open GitHub**. This button is always visible.
 
 <details>
 <summary>Show an example of an available update</summary>
 
-Version 1.0.8 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
+Version 1.0.9 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
 <img src="screenshots/update-en.png" width="600" alt="Available update">
-
-The same page in the classic theme.
-
-<img src="screenshots/classic-update-en.png" width="620" alt="Available update in the classic theme">
 
 </details>
 

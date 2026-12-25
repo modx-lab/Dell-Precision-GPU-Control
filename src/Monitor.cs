@@ -159,7 +159,7 @@ partial class Ui
     string vram = "—", activity = "Активна";
     int caps;
     // Биты причин ограничения
-    const int Pwr = 1, Thrm = 2, Idle = 16, Hardware = 32;
+    const int Pwr = 1, Thrm = 2, Idle = 16, Hardware = 32, Clock = 64;
 
     // Номера датчиков
     const int iCore = 0, iMemory = 1, iLoad = 2, iBus = 3, iVram = 4, iTemp = 5, iHot = 6, iPower = 7;
@@ -188,15 +188,52 @@ partial class Ui
         return "\n" + name + "   " + (double.IsNaN(s.Max) ? "—" : Cell(s.Min,i) + " / " + Cell(s.Mean,i) + " / " + Cell(s.Max,i) + " " + unit);
     }
 
-    static readonly string[] CapCodes = { "Pwr", "Thrm", "VRel", "VOp", "Idle", "HW" };
-    static readonly string[] CapNames = { "Предел мощности", "Ограничение по температуре", "Ограничение по надёжному напряжению", "Ограничение по рабочему напряжению", "Низкая нагрузка", "Аппаратное ограничение" };
-    string CapText(int mask) { return asleep || mask == 0 ? "—" : string.Join(", ", CapCodes.Where((s, i) => (mask >> i & 1) != 0)); }
+    static readonly string[] CapCodes = { "Pwr", "Thrm", "VRel", "VOp", "Idle", "HW", "Clk" };
+    static readonly string[] CapNames = { "Предел мощности", "Ограничение по температуре", "Ограничение по надёжному напряжению", "Ограничение по рабочему напряжению", "Низкая нагрузка", "Аппаратное ограничение", "Частота достигла установленного предела" };
+    string shownCaps;
+    // Метки: зелёная норма, жёлтая внимание, красная проблема, серая простой
+    internal static string CapColor(int bit, bool overheat)
+    {
+        return bit == Hardware || bit == Thrm && overheat ? "Alarm" : bit == Thrm ? "Warn" : bit == Idle ? "Rest" : "Good";
+    }
+    void ShowCaps()
+    {
+        int mask = asleep ? 0 : caps; bool hot = activity == "Перегрев";
+        string tip = CapTip(), state = mask + "|" + hot + "|" + tip;
+        if (state == shownCaps) return;
+        shownCaps = state;
+        foreach (string name in new[] { "Caps", "cCaps" })
+        {
+            StackPanel line = F<StackPanel>(name);
+            line.Children.Clear(); line.ToolTip = tip;
+            if (mask == 0) line.Children.Add(new TextBlock { Text = "—", VerticalAlignment = VerticalAlignment.Center });
+            for (int i = 0; i < CapCodes.Length; i++)
+            {
+                if ((mask >> i & 1) == 0) continue;
+                string color = CapColor(1 << i, hot);
+                TextBlock code = new TextBlock { Text = CapCodes[i], FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
+                Border pill = new Border { Child = code, Padding = new Thickness(7, 0, 7, 0), Margin = new Thickness(line.Children.Count == 0 ? 0 : 5, 0, 0, 0) };
+                code.SetResourceReference(TextBlock.ForegroundProperty, color);
+                pill.SetResourceReference(Border.BackgroundProperty, color + "Bg");
+                pill.SetResourceReference(Border.CornerRadiusProperty, "RPill");
+                line.Children.Add(pill);
+            }
+        }
+    }
     string CapTip() { return "PerfCap Reason" + (asleep || caps == 0 ? "" : string.Concat(CapCodes.Select((s, i) => (caps >> i & 1) == 0 ? "" : "\n" + s + ": " + L.T(CapNames[i])))); }
     internal static int ReasonMask(string[] f)
     {
         Func<int,bool> on = i => i < f.Length && f[i].Trim() == "Active";
         bool power = on(10) || on(13), heat = on(11) || on(12);
         return (power ? Pwr : 0) | (heat ? Thrm : 0) | (on(14) ? Idle : 0) | (on(15) && !on(11) && !on(13) ? Hardware : 0);
+    }
+    // Под нагрузкой драйвер отвечает Idle, если частоту держит предел программы
+    internal static int CapMask(int perf, int reported, bool active, bool atLimit)
+    {
+        int mask = perf < 0 ? reported : perf | reported & (Hardware | Pwr);
+        if (!active || (mask & Idle) == 0) return mask;
+        mask &= ~Idle;
+        return mask == 0 && atLimit ? Clock : mask;
     }
     // С этой температуры показание красное
     double HotLine { get { return double.IsNaN(slowdown) ? 90 : Math.Min(90, slowdown - 5); } }
@@ -206,8 +243,6 @@ partial class Ui
     void ShowInfo()
     {
         string version = "Dell Precision GPU Control  ·  v" + CurrentVersion;
-        F<TextBlock>("Version").Text = version + "  ·  GPL-3.0";
-        F<TextBlock>("InfoGpu").Text = gpu.Text;
         F<TextBlock>("InfoLaptop").Text = laptop.Text;
         string driver = Field(adapter, "KMD Version");
         int boostStatus = Sys.BoostState();
@@ -236,7 +271,7 @@ partial class Ui
         };
         F<ItemsControl>("Machine").ItemsSource = system;
         F<ItemsControl>("Details").ItemsSource = rows;
-        F<ItemsControl>("cApp").ItemsSource = new Dictionary<string,string> { { L.T("Версия"), CurrentVersion.ToString() }, { L.T("Лицензия"), "GPL-3.0" } };
+        F<ItemsControl>("AppInfo").ItemsSource = new Dictionary<string,string> { { L.T("Версия"), CurrentVersion.ToString() }, { L.T("Лицензия"), "GPL-3.0" } };
         infoText = string.Join(Environment.NewLine, new[] { version, "", laptop.Text }
             .Concat(system.Select(row => row.Key + ": " + row.Value)).Concat(new[] { "", gpu.Text })
             .Concat(rows.Select(row => row.Key + ": " + row.Value)));
@@ -257,8 +292,8 @@ partial class Ui
     {
         currentTemp = t; currentPower = p; load = u;
         int reported = ReasonMask(f);
-        caps = perf < 0 ? reported : perf | reported & Hardware;
-        activity = Activity(f,u,p,c,((caps | reported) & Thrm) != 0 && t >= HotLine);
+        activity = Activity(f,u,p,c,((Math.Max(perf,0) | reported) & Thrm) != 0 && t >= HotLine);
+        caps = CapMask(perf, reported, activity != "Простой", limit > 0 && !refused && c >= limit - 30) | (activity == "Перегрев" ? Thrm : 0);
         Func<int,double> value = i => i < f.Length ? Num(f[i]) : double.NaN;
         if (!double.IsNaN(value(6))) total = value(6);
         encoder = value(8); decoder = value(9);
@@ -275,31 +310,11 @@ partial class Ui
 
     void ShowStats()
     {
-        double p = now[iPower], t = now[iTemp];
-        string w = L.T("Вт"), mhz = L.T("МГц"), gib = L.T("ГиБ"), head = L.T("Мин. / сред. / макс.");
+        string gib = L.T("ГиБ");
         vram = double.IsNaN(now[iVram]) || double.IsNaN(total) ? "—" : string.Format("{0:0.#} / {1:0.#} {2}", now[iVram], total/1024, gib);
-        power.Set(p, "0.0", w, watts > 0 ? L.T("предел ") + Fmt(watts,w) : " ", watts, false);
-        temp.Set(t, "0", "°C", L.T("макс. ") + Fmt(Math.Round(stats[iTemp].Max),"°C"), 100, t >= HotLine);
-        F<Run>("Hot").Text = " / " + (double.IsNaN(hotSpot) ? "—" : hotSpot.ToString("0") + "°");
-        core.Set(now[iCore], "0", mhz, L.T("память ") + Fmt(now[iMemory], mhz), Sys.MaxClock, false);
-        use.Set(now[iLoad], "0", "%", "VRAM " + vram, 100, false);
-        F<Run>("Bus").Text = " / " + Fmt(now[iBus],"%");
-        var cards = F<UniformGrid>("Stats").Children;
-        string power1 = Summary(L.T("Мощность"),iPower,w), temp1 = Summary("GPU",iTemp,"°C") + Summary("Hot Spot",iHot,"°C");
-        string clock1 = Summary(L.T("Ядро"),iCore,mhz) + Summary(L.T("Видеопамять"),iMemory,mhz);
-        string load1 = Summary("GPU",iLoad,"%") + Summary(L.T("Шина VRAM"),iBus,"%") + Summary("VRAM",iVram,gib);
         string engines = "NVENC   " + Fmt(encoder,"%") + "\nNVDEC   " + Fmt(decoder,"%");
-        ((Border)cards[0]).ToolTip = head + power1;
-        ((Border)cards[1]).ToolTip = head + temp1 + "\n\n" + L.T("Порог троттлинга") + "   " + Fmt(slowdown,"°C");
-        ((Border)cards[2]).ToolTip = head + clock1 + "\n\n" + L.T("Максимальная частота ядра") + "   " + (Sys.HasMaxClock ? Fmt(Sys.MaxClock,mhz) : "—") +
-            "\n" + L.T("Ядро / видеопамять, МГц") + "   " + (limit > 0 && !refused ? limit.ToString() : "—") + " / " +
-            (memoryLimit > 0 ? memoryLimit.ToString() : L.T("Авто"));
-        ((Border)cards[3]).ToolTip = head + load1 + "\n\nGPU: " + L.T("доля времени, когда видеокарта выполняла хотя бы одну задачу") +
-            "\n" + L.T("Шина VRAM") + ": " + L.T("доля времени, когда шло чтение или запись видеопамяти") + "\n\n" + engines;
-        F<TextBlock>("SleepMax").Text = double.IsNaN(stats[iTemp].Max) ? "" : L.T("Максимум: ") + Fmt(Math.Round(stats[iTemp].Max),"°C") + ", " + Fmt(stats[iPower].Max,w);
-        F<TextBlock>("SleepMax").Visibility = Show(!double.IsNaN(stats[iTemp].Max));
-        F<Border>("Sleep").ToolTip = head + temp1 + power1 + clock1 + load1;
         rowTips[iTemp] = L.T("Порог троттлинга") + "   " + Fmt(slowdown,"°C");
+        rowTips[iCore] = L.T("Максимальная частота ядра") + "   " + (Sys.HasMaxClock ? Fmt(Sys.MaxClock, L.T("МГц")) : "—");
         rowTips[iLoad] = "GPU: " + L.T("доля времени, когда видеокарта выполняла хотя бы одну задачу") + "\n" + engines;
         rowTips[iBus] = L.T("Шина VRAM") + ": " + L.T("доля времени, когда шло чтение или запись видеопамяти");
     }

@@ -28,7 +28,7 @@ try {
         "-resource:$src\ui.xaml,ui.xaml", "-resource:$resources,PrecisionGpuControl.g.resources",
         "-win32icon:$src\icons\app.ico", "-win32manifest:$src\app.manifest", "-out:$binary")
     foreach ($i in 'app', 'on', 'off', 'on-sleep', 'off-sleep') { $opt += "-resource:$src\icons\$i.ico,$i.ico" }
-    & "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs" "$src\Monitor.cs" "$src\Classic.cs" "$src\Usage.cs" "$src\Updates.cs"
+    & "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs" "$src\Monitor.cs" "$src\Classic.cs" "$src\Table.cs" "$src\Usage.cs" "$src\Updates.cs"
     if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 
     Move-Item -LiteralPath $binary -Force -Destination $target
