@@ -18,10 +18,27 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: System.Reflection.AssemblyTitle("Dell Precision GPU Control")]
 [assembly: System.Reflection.AssemblyProduct("Dell Precision GPU Control")]
-[assembly: System.Reflection.AssemblyVersion("1.0.6.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.6")]
-// Без этой метки WPF округляет размеры по старым правилам и срезает рамки и буквы при масштабе 115–175 %.
+[assembly: System.Reflection.AssemblyVersion("1.0.7.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.7")]
+// Точное округление размеров в WPF
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
+
+// Процесс на видеокарте
+sealed class Proc : System.ComponentModel.INotifyPropertyChanged
+{
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+    public string Name { get; set; }
+    public string Path { get; set; }
+    public string Dir { get; set; }
+    public int Id { get; set; }
+    public string Gpu { get; private set; }
+    public string Vram { get; private set; }
+    public void Set(string gpu, string vram)
+    {
+        Gpu = gpu; Vram = vram;
+        if (PropertyChanged != null) PropertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(null));
+    }
+}
 
 static class Sys
 {
@@ -40,7 +57,7 @@ static class Sys
     static PropKey powerData = new PropKey { Id = new Guid("a45c254e-df1c-4efd-8020-67d146a850e0"), Pid = 32 }; // DEVPKEY_Device_PowerData
     static string boostId, gpuId;
 
-    // Подключённое устройство, у которого в реестре значение name равно want.
+    // Подключённое устройство по значению в реестре
     static string Find(string bus, string prefix, string name, string want)
     {
         const string Enum = @"SYSTEM\CurrentControlSet\Enum\";
@@ -59,7 +76,7 @@ static class Sys
         return null;
     }
 
-    // Спит ли видеокарта (питание D3). Отвечает Windows, карту этот вопрос не будит, в отличие от nvidia-smi.
+    // Питание D3, проверка не будит карту
     public static bool Asleep()
     {
         uint dev, type, size = 256; byte[] d = new byte[size];
@@ -67,7 +84,7 @@ static class Sys
         return gpuId != null && CM_Locate_DevNodeW(out dev, gpuId, 0) == 0 && CM_Get_DevNode_PropertyW(dev, ref powerData, out type, d, ref size, 0) == 0 && BitConverter.ToInt32(d, 4) == 4;
     }
 
-    // NVIDIA Platform Controllers and Framework: -1 нет устройства, 0 отключено, 1 работает.
+    // -1 нет устройства, 0 отключено, 1 работает
     public static int BoostState()
     {
         uint dev, st, problem;
@@ -77,7 +94,7 @@ static class Sys
         return problem == 22 ? 0 : 1;
     }
 
-    // null при успехе, иначе текст ошибки.
+    // null при успехе, иначе текст ошибки
     public static string SetBoost(bool on)
     {
         string o;
@@ -101,7 +118,7 @@ static class Sys
         return p;
     }
 
-    // Имя карты и её максимальная частота; false, если драйвер NVIDIA не отвечает.
+    // Имя карты и максимальная частота
     public static bool Detect()
     {
         Laptop = (Registry.GetValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\BIOS", "SystemProductName", "") as string ?? "").Trim();
@@ -125,7 +142,7 @@ static class Sys
         return true;
     }
 
-    // Перенос настроек из первой версии программы (GPU-A2000).
+    // Настройки первой версии (GPU-A2000)
     public static void Migrate()
     {
         try
@@ -150,11 +167,10 @@ static class Sys
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageNameW(IntPtr p, int flags, StringBuilder path, ref int size);
 
-    // Программы из ответа nvidia-smi -q -d PIDS: имя файла и полный путь. Путь спрашиваем у Windows,
-    // потому что nvidia-smi искажает нелатинские буквы и не всегда его знает.
-    public static List<KeyValuePair<string, string>> Programs(string q)
+    // Процессы из ответа nvidia-smi
+    public static List<Proc> Programs(string q, Dictionary<int, Usage.Load> loads)
     {
-        var r = new List<KeyValuePair<string, string>>();
+        var r = new List<Proc>(); var memory = new Dictionary<int, double>();
         int pid = 0;
         foreach (string l in q.Split((char)10))
         {
@@ -163,19 +179,27 @@ static class Sys
             if (k == "Process ID") int.TryParse(v, out pid);
             if (k != "Name" || pid == 0) continue;
             StringBuilder b = new StringBuilder(1024); int size = b.Capacity;
+            // Путь от Windows: nvidia-smi искажает кириллицу
             IntPtr h = OpenProcess(0x1000, false, pid);
             if (h != IntPtr.Zero) { if (QueryFullProcessImageNameW(h, 0, b, ref size)) v = b.ToString(); CloseHandle(h); }
-            string name = v.Substring(v.LastIndexOf((char)92) + 1);
+            string name = v.Substring(v.LastIndexOf((char)92) + 1), dir = v.Contains("\\") ? v.Substring(0, v.LastIndexOf((char)92)) : null;
             if (!v.Contains("\\"))
             {
                 try { using (Process p = Process.GetProcessById(pid)) name = p.ProcessName; } catch (Exception) { continue; }
-                v = L.T("Путь недоступен");
+                v = dir = L.T("Путь недоступен");
             }
-            var e = new KeyValuePair<string, string>(name, v);
-            if (!r.Contains(e)) r.Add(e);
+            if (!memory.ContainsKey(pid))
+            {
+                Usage.Load load;
+                if (!loads.TryGetValue(pid, out load)) load = new Usage.Load();
+                var p = new Proc { Name = name, Path = v, Dir = dir.EndsWith(":") ? dir + "\\" : dir, Id = pid };
+                p.Set(double.IsNaN(load.Gpu) ? "—" : load.Gpu.ToString("0"), double.IsNaN(load.Vram) ? "—" : load.Vram.ToString("0"));
+                memory[pid] = double.IsNaN(load.Vram) ? -1 : Math.Round(load.Vram);
+                r.Add(p);
+            }
             pid = 0;
         }
-        r.Sort((x, y) => string.Compare(x.Key, y.Key, StringComparison.CurrentCultureIgnoreCase));
+        r.Sort((x, y) => memory[x.Id] != memory[y.Id] ? memory[y.Id].CompareTo(memory[x.Id]) : x.Name != y.Name ? string.Compare(x.Name, y.Name, StringComparison.CurrentCultureIgnoreCase) : x.Id.CompareTo(y.Id));
         return r;
     }
 
@@ -205,8 +229,7 @@ static class Sys
 
     const string ClockQuery = "--query-supported-clocks=mem,gr --format=csv,noheader,nounits";
 
-    // Индекс 0 означает штатное управление памятью. Не используем отложенную
-    // смену частоты, требующую перезагрузки драйвера.
+    // Доступные частоты памяти, 0 = авто
     public static int[] MemorySteps()
     {
         string info, rows;
@@ -227,8 +250,7 @@ static class Sys
         return steps;
     }
 
-    // Для обоих профилей выбираем ступень около 90% пика. Если между
-    // низкими частотами и максимумом нет подходящей ступени, оставляем авто.
+    // Ступень около 90 % максимума, иначе авто
     public static int PresetMemory(int[] steps)
     {
         int max = steps[steps.Length - 1], best = 0;
@@ -249,7 +271,7 @@ static class Sys
         return code == 0 && response.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) < 0;
     }
 
-    // Ближайшая доступная частота ядра в пределах лимита и парная частота памяти.
+    // Ближайшая частота не выше предела
     internal static int SelectClock(string rows, int ceiling, out int mem)
     {
         mem = 0;
@@ -269,7 +291,7 @@ static class Sys
         applied = mhz;
         string r;
         int code = Exec("nvidia-smi.exe", "-i 0 " + (mhz > 0 ? "-lgc 210," + mhz : "-rgc"), out r);
-        // Maxwell и Pascal могут поддерживать только частоты приложений.
+        // Maxwell и Pascal: частоты приложений
         if (code == 3 || r.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) >= 0)
         {
             int mem = 0;
@@ -293,8 +315,7 @@ static class Sys
         Registry.SetValue(Key, name, v, RegistryValueKind.DWord);
     }
 
-    // Автозапуск ведёт на копию в Program Files: задача с правами администратора
-    // не должна запускать файл, который может подменить обычная программа.
+    // Автозапуск ведёт на копию в Program Files
     public static string SetAutostart(bool on)
     {
         string o;

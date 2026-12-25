@@ -2,6 +2,7 @@
  Title="Dell Precision GPU Control" Width="620" MinWidth="380" MinHeight="360" SizeToContent="Height" WindowStartupLocation="CenterScreen"
  Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}" FontFamily="{DynamicResource Sans}" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
  <Window.Resources>
+  <!-- Стили современной темы -->
   <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate>
    <Rectangle Margin="-3" RadiusX="10" RadiusY="10" Stroke="{DynamicResource Dim}" StrokeThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
   <Style x:Key="CardBox" TargetType="Border"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="10"/></Style>
@@ -12,7 +13,6 @@
   <Style x:Key="Small" TargetType="TextBlock"><Setter Property="FontSize" Value="11"/><Setter Property="Foreground" Value="{DynamicResource Dim}"/></Style>
   <Style x:Key="Unit" TargetType="Run"><Setter Property="FontFamily" Value="{DynamicResource Sans}"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Dim}"/></Style>
   <Style x:Key="Ico" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="Normal"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="TextOptions.TextFormattingMode" Value="Display"/><Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/></Style>
-  <Style x:Key="StatIco" TargetType="TextBlock" BasedOn="{StaticResource Ico}"><Setter Property="Foreground" Value="{DynamicResource Dim}"/><Setter Property="FontSize" Value="13"/><Setter Property="DockPanel.Dock" Value="Right"/></Style>
   <Style x:Key="Val" TargetType="TextBlock" BasedOn="{StaticResource H1}"><Setter Property="Margin" Value="0,6,0,0"/></Style>
   <Style TargetType="ProgressBar"><Setter Property="Height" Value="4"/><Setter Property="Margin" Value="0,8,0,0"/><Setter Property="Foreground" Value="{DynamicResource Pri}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ProgressBar">
    <Grid><Border x:Name="PART_Track" Background="{DynamicResource Muted}" CornerRadius="2"/><Canvas><Border x:Name="PART_Indicator" Height="4" Background="{TemplateBinding Foreground}" CornerRadius="2"/></Canvas></Grid></ControlTemplate></Setter.Value></Setter></Style>
@@ -33,7 +33,10 @@
   <Style x:Key="TabList" TargetType="Border"><Setter Property="Background" Value="{DynamicResource Muted}"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="3"/></Style>
   <Style x:Key="IcoBtn" TargetType="Button"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/><Setter Property="Width" Value="30"/><Setter Property="Height" Value="30"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="7"><TextBlock Text="{TemplateBinding Content}" Style="{StaticResource Ico}"/></Border>
-    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Muted}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Muted}"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Spin" TargetType="RepeatButton"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Width" Value="24"/><Setter Property="Height" Value="24"/><Setter Property="Delay" Value="400"/><Setter Property="Interval" Value="60"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border x:Name="b" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6"><Path x:Name="p" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{DynamicResource Fg}" StrokeThickness="1.4" HorizontalAlignment="Center" VerticalAlignment="Center" UseLayoutRounding="False" SnapsToDevicePixels="False"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Muted}"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Dim}"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
   <Style x:Key="CardBtn" TargetType="Button"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
     <Border x:Name="b" Style="{StaticResource CardBox}" Padding="16,11"><DockPanel VerticalAlignment="Top"><TextBlock DockPanel.Dock="Right" Text="&#xE76C;" Style="{StaticResource Ico}" FontSize="12" Foreground="{DynamicResource Dim}" Margin="14,0,0,0"/><ContentPresenter/></DockPanel></Border>
@@ -45,49 +48,137 @@
      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
   <Style x:Key="Switch" TargetType="CheckBox"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
-    <Border x:Name="t" Width="34" Height="19" CornerRadius="9.5" Background="{DynamicResource Off}"><Ellipse x:Name="k" Width="15" Height="15" Fill="White" HorizontalAlignment="Left" Margin="2,0"/></Border>
+    <Border x:Name="t" Width="34" Height="19" CornerRadius="9.5" Background="{DynamicResource Off}"><Ellipse x:Name="k" Width="15" Height="15" Fill="White" HorizontalAlignment="Left" Margin="2,0" UseLayoutRounding="False" SnapsToDevicePixels="False"/></Border>
     <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="t" Property="Background" Value="{DynamicResource Pri}"/><Setter TargetName="k" Property="Fill" Value="{DynamicResource PriFg}"/><Setter TargetName="k" Property="HorizontalAlignment" Value="Right"/></Trigger>
      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="t" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
   <Style x:Key="Track" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton">
    <Border Background="Transparent" Height="20"><Border Height="4" CornerRadius="2" Background="{TemplateBinding Background}"/></Border></ControlTemplate></Setter.Value></Setter></Style>
   <Style TargetType="Slider"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
-   <Grid Height="20" Background="Transparent"><Track x:Name="PART_Track">
+   <Grid Height="20" Background="Transparent"><TickBar x:Name="ticks" Placement="Bottom" Height="3" VerticalAlignment="Bottom" Margin="0,0,0,-3" Fill="{DynamicResource Dim}" Visibility="Collapsed"/><Track x:Name="PART_Track">
      <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Track}" Background="{DynamicResource Pri}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton>
      <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Track}" Background="{DynamicResource Muted}" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
-     <Track.Thumb><Thumb Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="14" Height="14" Fill="{DynamicResource Bg}" Stroke="{DynamicResource Pri}" StrokeThickness="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
-    </Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+     <Track.Thumb><Thumb Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="14" Height="14" Fill="{DynamicResource Bg}" Stroke="{DynamicResource Pri}" StrokeThickness="2" UseLayoutRounding="False" SnapsToDevicePixels="False"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+    </Track></Grid><ControlTemplate.Triggers><Trigger Property="TickPlacement" Value="BottomRight"><Setter TargetName="ticks" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="ThemeCard" TargetType="RadioButton"><Setter Property="FontWeight" Value="Medium"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="5,0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border x:Name="b" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="9"><StackPanel>
+     <Viewbox><Border Width="124" Height="76" CornerRadius="6,6,0,0" Background="{TemplateBinding Background}"/></Viewbox><Border Height="1" Background="{DynamicResource Line}"/>
+     <StackPanel Orientation="Horizontal" Margin="10,7"><Border x:Name="d" Width="13" Height="13" CornerRadius="6.5" BorderThickness="1" BorderBrush="{DynamicResource Dim}" Margin="0,0,7,0"/><ContentPresenter VerticalAlignment="Center"/></StackPanel></StackPanel></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Muted}"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter TargetName="d" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter TargetName="d" Property="BorderThickness" Value="4"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="Btn2" TargetType="Button"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{DynamicResource Fg}"/><Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="7" Height="30" Padding="12,0"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Muted}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <!-- Стили классической темы -->
+  <Style x:Key="cGroup" TargetType="HeaderedContentControl"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="HeaderedContentControl">
+   <Grid><Border BorderBrush="{DynamicResource Line}" BorderThickness="2" Margin="0,8,0,0" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+    <Border Background="{DynamicResource Bg}" HorizontalAlignment="Center" VerticalAlignment="Top" Padding="4,0"><ContentPresenter ContentSource="Header" TextElement.FontWeight="SemiBold" TextElement.FontSize="13"/></Border></Grid></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="cLine" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,-0.75,0,0.75"/></Style>
+  <Style x:Key="cPart" TargetType="TextBlock"><Setter Property="TextAlignment" Value="Center"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="Margin" Value="4,0"/></Style>
+  <Style x:Key="cSplit" TargetType="Border"><Setter Property="Width" Value="1"/><Setter Property="Margin" Value="0,6"/><Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="Background" Value="#CFCFCF"/></Style>
+  <DataTemplate x:Key="cRow"><DockPanel Margin="10,3"><TextBlock Text="{Binding Value}" DockPanel.Dock="Right" TextAlignment="Right" TextWrapping="Wrap" MaxWidth="190"/><TextBlock Text="{Binding Key}" Foreground="{DynamicResource Dim}" TextWrapping="Wrap" Margin="0,0,8,0"/></DockPanel></DataTemplate>
+  <DataTemplate x:Key="InfoRow"><Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,5"><DockPanel>
+    <TextBlock Text="{Binding Value}" Style="{StaticResource Label}" MaxWidth="150" TextWrapping="Wrap" TextAlignment="Right" DockPanel.Dock="Right"/><TextBlock Text="{Binding Key}" Style="{StaticResource Sub}" Margin="0,0,8,0"/></DockPanel></Border></DataTemplate>
+  <Style x:Key="cList" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#A0A0A0"/></Style>
+  <Style x:Key="cHead" TargetType="Border"><Setter Property="BorderBrush" Value="#E5E5E5"/><Setter Property="BorderThickness" Value="1,0,0,0"/><Setter Property="Padding" Value="0,0,1,0"/></Style>
+  <Style x:Key="cBtn" TargetType="Button"><Setter Property="Height" Value="24"/><Setter Property="Padding" Value="12,0"/><Setter Property="Foreground" Value="Black"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="b" Background="#E1E1E1" BorderBrush="#ADADAD" BorderThickness="1" Padding="{TemplateBinding Padding}"><ContentPresenter Margin="0,-0.75,0,0.75" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#E5F1FB"/><Setter TargetName="b" Property="BorderBrush" Value="#0078D7"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#CCE4F7"/><Setter TargetName="b" Property="BorderBrush" Value="#005499"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Background" Value="#CCCCCC"/><Setter TargetName="b" Property="BorderBrush" Value="#BFBFBF"/><Setter Property="Foreground" Value="#6B6B6B"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="cSpin" TargetType="RepeatButton"><Setter Property="Width" Value="22"/><Setter Property="Height" Value="21"/><Setter Property="Delay" Value="400"/><Setter Property="Interval" Value="60"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton">
+   <Border x:Name="b" Background="#E1E1E1" BorderBrush="#ADADAD" BorderThickness="1"><Path x:Name="p" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Fill="#333333" HorizontalAlignment="Center" VerticalAlignment="Center" UseLayoutRounding="False" SnapsToDevicePixels="False"/></Border>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#E5F1FB"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#CCE4F7"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="p" Property="Fill" Value="#A0A0A0"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="cTop" TargetType="RadioButton"><Setter Property="Foreground" Value="Black"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+   <StackPanel Background="Transparent"><Grid Width="13" Height="13"><Ellipse x:Name="o" Stroke="#333333" Fill="White"/><Ellipse x:Name="d" Width="7" Height="7" Fill="#111111" Visibility="Hidden" UseLayoutRounding="False" SnapsToDevicePixels="False"/></Grid><ContentPresenter HorizontalAlignment="Center" Margin="0,4,0,0"/><TextBlock Text="{TemplateBinding Tag}" FontSize="11" Foreground="{DynamicResource Dim}" HorizontalAlignment="Center"/></StackPanel>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="o" Property="Stroke" Value="#0078D7"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="d" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="cTheme" TargetType="RadioButton"><Setter Property="Foreground" Value="Black"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+   <Border x:Name="b" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="5" Margin="-6,0"><StackPanel Orientation="Horizontal"><Border BorderBrush="#A0A0A0" BorderThickness="1"><Viewbox Width="108"><Border Width="124" Height="76" Background="{TemplateBinding Background}"/></Viewbox></Border>
+    <Grid Width="13" Height="13" Margin="12,0,8,0"><Ellipse x:Name="o" Stroke="#333333" Fill="White"/><Ellipse x:Name="d" Width="7" Height="7" Fill="#111111" Visibility="Hidden" UseLayoutRounding="False" SnapsToDevicePixels="False"/></Grid><ContentPresenter Margin="0,-0.5,0,0.5" VerticalAlignment="Center"/></StackPanel></Border>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#E5F1FB"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="#DCEBF8"/><Setter TargetName="b" Property="BorderBrush" Value="#0078D7"/><Setter TargetName="d" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="cCheck" TargetType="CheckBox"><Setter Property="Foreground" Value="Black"/><Setter Property="Margin" Value="0,12,0,0"/><Setter Property="FocusVisualStyle"><Setter.Value><Style><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Rectangle Margin="17,-1,0,-1" Stroke="Black" StrokeDashArray="1 2"/></ControlTemplate></Setter.Value></Setter></Style></Setter.Value></Setter>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+   <Grid Background="Transparent"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border x:Name="b" Width="13" Height="13" Background="White" BorderBrush="#333333" BorderThickness="1" VerticalAlignment="Center"><Path x:Name="p" Data="F1M0,3.8L1.2,2.6 3.2,4.6 7.8,0 9,1.2 3.2,7z" Fill="#111111" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden" UseLayoutRounding="False" SnapsToDevicePixels="False"/></Border>
+    <ContentPresenter x:Name="c" Grid.Column="1" Margin="7,-0.5,0,0.5" VerticalAlignment="Center"/></Grid>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#0078D7"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="p" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.5"/><Setter Property="Foreground" Value="#6B6B6B"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="cCombo" TargetType="ComboBox"><Setter Property="Width" Value="144"/><Setter Property="Height" Value="24"/><Setter Property="Margin" Value="8,0,0,0"/><Setter Property="Padding" Value="6,2.25,5,3.75"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style x:Key="cSlider" TargetType="Slider"><Setter Property="Margin" Value="7,0"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+   <Grid Height="21" Background="Transparent"><TickBar x:Name="ticks" Placement="Bottom" Height="4" VerticalAlignment="Bottom" Margin="0,0,0,-5" Fill="#8C8C8C" Visibility="Collapsed"/><Border Height="4" Background="#E7EAEA" BorderBrush="#C4C4C4" BorderThickness="1"/><Track x:Name="PART_Track">
+    <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Track}" Background="Transparent" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Track}" Background="Transparent" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
+    <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Path x:Name="p" Data="M0,0H10V14L5,19 0,14z" Fill="#007AD9" VerticalAlignment="Center"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="p" Property="Fill" Value="#171717"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="p" Property="Fill" Value="#BFBFBF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+   </Track></Grid><ControlTemplate.Triggers><Trigger Property="TickPlacement" Value="BottomRight"><Setter TargetName="ticks" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <!-- Рисунки тем и логотип -->
+  <DrawingBrush x:Key="ArtDark"><DrawingBrush.Drawing><DrawingGroup>
+    <GeometryDrawing Brush="#020618" Geometry="F1M0,0h124v76h-124z"/>
+    <GeometryDrawing Geometry="F1M11.5,20.5h26a3,3 0 0 1 3,3v12a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v-12a3,3 0 0 1 3,-3zM48.5,20.5h26a3,3 0 0 1 3,3v12a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v-12a3,3 0 0 1 3,-3zM85.5,20.5h26a3,3 0 0 1 3,3v12a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v-12a3,3 0 0 1 3,-3zM11.5,44.5h100a3,3 0 0 1 3,3v17a3,3 0 0 1 -3,3h-100a3,3 0 0 1 -3,-3v-17a3,3 0 0 1 3,-3z"><GeometryDrawing.Pen><Pen Brush="#33415C" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#E2E8F0" Geometry="F1M10.5,9h41a1.5,1.5 0 0 1 1.5,1.5v2a1.5,1.5 0 0 1 -1.5,1.5h-41a1.5,1.5 0 0 1 -1.5,-1.5v-2a1.5,1.5 0 0 1 1.5,-1.5zM14.5,26h12a1.5,1.5 0 0 1 1.5,1.5v2a1.5,1.5 0 0 1 -1.5,1.5h-12a1.5,1.5 0 0 1 -1.5,-1.5v-2a1.5,1.5 0 0 1 1.5,-1.5zM51.5,26h12a1.5,1.5 0 0 1 1.5,1.5v2a1.5,1.5 0 0 1 -1.5,1.5h-12a1.5,1.5 0 0 1 -1.5,-1.5v-2a1.5,1.5 0 0 1 1.5,-1.5zM88.5,26h12a1.5,1.5 0 0 1 1.5,1.5v2a1.5,1.5 0 0 1 -1.5,1.5h-12a1.5,1.5 0 0 1 -1.5,-1.5v-2a1.5,1.5 0 0 1 1.5,-1.5z"/>
+    <GeometryDrawing Brush="#1D293D" Geometry="F1M17,50h89a3,3 0 0 1 3,3v6a3,3 0 0 1 -3,3h-89a3,3 0 0 1 -3,-3v-6a3,3 0 0 1 3,-3z"/>
+    <GeometryDrawing Brush="#020618" Geometry="F1M48,52h27a2,2 0 0 1 2,2v4a2,2 0 0 1 -2,2h-27a2,2 0 0 1 -2,-2v-4a2,2 0 0 1 2,-2z"/>
+  </DrawingGroup></DrawingBrush.Drawing></DrawingBrush>
+  <DrawingBrush x:Key="ArtLight"><DrawingBrush.Drawing><DrawingGroup>
+    <GeometryDrawing Brush="#FFFFFF" Geometry="F1M0,0h124v76h-124z"/>
+    <GeometryDrawing Geometry="F1M11.5,20.5h26a3,3 0 0 1 3,3v12a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v-12a3,3 0 0 1 3,-3zM48.5,20.5h26a3,3 0 0 1 3,3v12a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v-12a3,3 0 0 1 3,-3zM85.5,20.5h26a3,3 0 0 1 3,3v12a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v-12a3,3 0 0 1 3,-3zM11.5,44.5h100a3,3 0 0 1 3,3v17a3,3 0 0 1 -3,3h-100a3,3 0 0 1 -3,-3v-17a3,3 0 0 1 3,-3z"><GeometryDrawing.Pen><Pen Brush="#CBD5E1" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#0F172B" Geometry="F1M10.5,9h41a1.5,1.5 0 0 1 1.5,1.5v2a1.5,1.5 0 0 1 -1.5,1.5h-41a1.5,1.5 0 0 1 -1.5,-1.5v-2a1.5,1.5 0 0 1 1.5,-1.5zM14.5,26h12a1.5,1.5 0 0 1 1.5,1.5v2a1.5,1.5 0 0 1 -1.5,1.5h-12a1.5,1.5 0 0 1 -1.5,-1.5v-2a1.5,1.5 0 0 1 1.5,-1.5zM51.5,26h12a1.5,1.5 0 0 1 1.5,1.5v2a1.5,1.5 0 0 1 -1.5,1.5h-12a1.5,1.5 0 0 1 -1.5,-1.5v-2a1.5,1.5 0 0 1 1.5,-1.5zM88.5,26h12a1.5,1.5 0 0 1 1.5,1.5v2a1.5,1.5 0 0 1 -1.5,1.5h-12a1.5,1.5 0 0 1 -1.5,-1.5v-2a1.5,1.5 0 0 1 1.5,-1.5z"/>
+    <GeometryDrawing Brush="#E2E8F0" Geometry="F1M17,50h89a3,3 0 0 1 3,3v6a3,3 0 0 1 -3,3h-89a3,3 0 0 1 -3,-3v-6a3,3 0 0 1 3,-3z"/>
+    <GeometryDrawing Brush="#FFFFFF" Geometry="F1M48,52h27a2,2 0 0 1 2,2v4a2,2 0 0 1 -2,2h-27a2,2 0 0 1 -2,-2v-4a2,2 0 0 1 2,-2z"/>
+  </DrawingGroup></DrawingBrush.Drawing></DrawingBrush>
+  <DrawingBrush x:Key="ArtGray"><DrawingBrush.Drawing><DrawingGroup>
+    <GeometryDrawing Brush="#F0F0F0" Geometry="F1M0,0h124v76h-124z"/>
+    <GeometryDrawing Brush="#2F63E8" Geometry="F1M11,8h6a3,3 0 0 1 3,3v6a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-6a3,3 0 0 1 3,-3z"/>
+    <GeometryDrawing Brush="#333333" Geometry="F1M23,9h26v4h-26zM23,15h20v4h-20z"/>
+    <GeometryDrawing Geometry="F1M6.5,28.5h48v12h-48zM6.5,46.5h48v16h-48zM60.5,8.5h57v14h-57z"><GeometryDrawing.Pen><Pen Brush="#C4C4C4" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#F0F0F0" Geometry="F1M19,26h23v4h-23zM17,44h27v4h-27zM74,6h30v4h-30z"/>
+    <GeometryDrawing Brush="#333333" Geometry="F1M21,27h19v2.5h-19zM19,45h23v2.5h-23zM76,7h26v2.5h-26zM74,13h30v2h-30zM79,17h20v2h-20zM11,51h16v2h-16zM11,56h20v2h-20z"/>
+    <GeometryDrawing Brush="#FFFFFF" Geometry="F1M11.5,35a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM22.5,35a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM33.5,35a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0zM44.5,35a2.5,2.5 0 1 1 5,0a2.5,2.5 0 1 1 -5,0z"><GeometryDrawing.Pen><Pen Brush="#555555" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#FFFFFF" Geometry="F1M60.5,28.5h57v34h-57z"><GeometryDrawing.Pen><Pen Brush="#A0A0A0" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#000000" Geometry="F1M64 33h50M64 39h50M64 45h50M64 51h50M64 57h50"><GeometryDrawing.Pen><Pen Brush="#999999" Thickness="1" DashCap="Flat"><Pen.DashStyle><DashStyle Dashes="13 5 6 5 6 5 6 5"/></Pen.DashStyle></Pen></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#E1E1E1" Geometry="F1M6.5,66.5h22v6h-22zM32.5,66.5h22v6h-22zM60.5,66.5h27v6h-27zM90.5,66.5h27v6h-27z"><GeometryDrawing.Pen><Pen Brush="#ADADAD" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+  </DrawingGroup></DrawingBrush.Drawing></DrawingBrush>
+  <DrawingBrush x:Key="Logo"><DrawingBrush.Drawing><DrawingGroup>
+    <GeometryDrawing Brush="#2F63E8" Geometry="F1M26,0h66a26,26 0 0 1 26,26v66a26,26 0 0 1 -26,26h-66a26,26 0 0 1 -26,-26v-66a26,26 0 0 1 26,-26z"/>
+    <GeometryDrawing Geometry="F1M83,30A42,42 0 0 1 86,96"><GeometryDrawing.Pen><Pen Brush="#8FB0FB" Thickness="11" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Geometry="F1M32,94A42,42 0 0 1 77,28M60,65L74,50"><GeometryDrawing.Pen><Pen Brush="#FFFFFF" Thickness="11" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#FFFFFF" Geometry="F1M50,66a9,9 0 1 1 18,0a9,9 0 1 1 -18,0z"/>
+  </DrawingGroup></DrawingBrush.Drawing></DrawingBrush>
  </Window.Resources>
+ <DockPanel x:Name="Shell">
+ <!-- Классическая тема: полоска внизу окна -->
+ <Border x:Name="cBar" DockPanel.Dock="Bottom" Height="26" Background="#E9E9E9" BorderBrush="#DCDCDC" BorderThickness="0,1,0,0" TextElement.FontFamily="Segoe UI" TextElement.FontSize="12" TextElement.Foreground="{DynamicResource Dim}" Visibility="Collapsed"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="135*"/><ColumnDefinition Width="90*"/><ColumnDefinition Width="120*"/><ColumnDefinition Width="100*"/></Grid.ColumnDefinitions>
+  <TextBlock x:Name="BarLaptop" Style="{StaticResource cPart}"/><TextBlock x:Name="BarRam" Grid.Column="1" Style="{StaticResource cPart}"/><TextBlock x:Name="BarGpu" Grid.Column="2" Style="{StaticResource cPart}"/><TextBlock x:Name="BarPower" Grid.Column="3" Style="{StaticResource cPart}"/>
+  <Border Grid.Column="1" Style="{StaticResource cSplit}"/><Border Grid.Column="2" Style="{StaticResource cSplit}"/><Border Grid.Column="3" Style="{StaticResource cSplit}"/></Grid></Border>
  <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto"><ScrollViewer.Template><ControlTemplate TargetType="ScrollViewer"><Grid><ScrollContentPresenter x:Name="PART_ScrollContentPresenter"/>
    <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Width="6" MinWidth="6" Margin="0,4,5,4" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"><ScrollBar.Template><ControlTemplate TargetType="ScrollBar">
     <Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="3" Background="{DynamicResource Off}"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></ScrollBar.Template></ScrollBar></Grid></ControlTemplate></ScrollViewer.Template>
+ <!-- Современная тема: главная -->
  <Grid x:Name="Root"><StackPanel x:Name="Main" Margin="18" VerticalAlignment="Top">
   <DockPanel>
    <Button x:Name="Gear" DockPanel.Dock="Right" Style="{StaticResource IcoBtn}" Content="&#xE713;" Margin="8,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Настройки"/>
    <Button x:Name="Info" DockPanel.Dock="Right" Style="{StaticResource IcoBtn}" Content="&#xE946;" Margin="8,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="О программе"/>
+   <Button x:Name="Reset" DockPanel.Dock="Right" Style="{StaticResource IcoBtn}" Content="&#xE777;" Margin="8,0,0,0" VerticalAlignment="Center" IsEnabled="False" AutomationProperties.Name="Сбросить мин., сред. и макс."/>
    <StackPanel>
     <TextBlock x:Name="Laptop" Text="Определение модели…" Style="{StaticResource H1}" TextTrimming="CharacterEllipsis"/>
     <WrapPanel Margin="0,3,0,0">
      <TextBlock x:Name="Gpu" Style="{StaticResource Sub}" Margin="0,0,10,0"/>
      <StackPanel x:Name="Power" Orientation="Horizontal" Visibility="Collapsed">
       <TextBlock x:Name="PowerIco" Style="{StaticResource Ico}" Margin="0,0,5,0"/>
-      <TextBlock x:Name="PowerText" FontWeight="Medium" FontSize="12"/>
+      <TextBlock x:Name="PowerText" FontWeight="Medium" FontSize="12"/><TextBlock x:Name="PowerCap" FontSize="12"/>
      </StackPanel>
     </WrapPanel>
    </StackPanel>
   </DockPanel>
   <Grid><UniformGrid x:Name="Stats" Columns="4" Margin="-5,9,-5,-5">
-   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE945;" Style="{StaticResource StatIco}"/><TextBlock Text="Мощность" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><TextBlock Text="Мощность" Style="{StaticResource Label}" FontSize="12"/>
     <TextBlock Style="{StaticResource Val}"><Run x:Name="V0" Text="—"/><Run x:Name="U0" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S0" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P0"/></StackPanel></Border>
-   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE9CA;" Style="{StaticResource StatIco}"/><TextBlock Text="GPU / Hot Spot" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><TextBlock Text="GPU / Hot Spot" Style="{StaticResource Label}" FontSize="12"/>
     <TextBlock Style="{StaticResource Val}"><Run x:Name="V1" Text="—"/><Run x:Name="U1" Style="{StaticResource Unit}"/><Run x:Name="Hot" FontSize="14" FontWeight="Medium"/></TextBlock><TextBlock x:Name="S1" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P1"/></StackPanel></Border>
-   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE950;" Style="{StaticResource StatIco}"/><TextBlock Text="Частота ядра" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><TextBlock Text="Частота ядра" Style="{StaticResource Label}" FontSize="12"/>
     <TextBlock Style="{StaticResource Val}"><Run x:Name="V2" Text="—"/><Run x:Name="U2" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S2" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P2"/></StackPanel></Border>
-   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><DockPanel><TextBlock Text="&#xE9D9;" Style="{StaticResource StatIco}"/><TextBlock Text="Загрузка" Style="{StaticResource Label}" FontSize="12"/></DockPanel>
-    <TextBlock Style="{StaticResource Val}"><Run x:Name="V3" Text="—"/><Run x:Name="U3" Style="{StaticResource Unit}"/></TextBlock><TextBlock x:Name="S3" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P3"/></StackPanel></Border>
+   <Border Style="{StaticResource CardBox}" Margin="5" Padding="12,10"><StackPanel><TextBlock Text="GPU / шина VRAM" Style="{StaticResource Label}" FontSize="12"/>
+    <TextBlock Style="{StaticResource Val}"><Run x:Name="V3" Text="—"/><Run x:Name="U3" Style="{StaticResource Unit}"/><Run x:Name="Bus" FontSize="14" FontWeight="Medium"/></TextBlock><TextBlock x:Name="S3" Text=" " Style="{StaticResource Small}" Margin="0,2,0,0"/><ProgressBar x:Name="P3"/></StackPanel></Border>
   </UniformGrid>
    <Border x:Name="Sleep" Style="{StaticResource CardBox}" Margin="0,14,0,0" Padding="16,0" Visibility="Collapsed"><DockPanel VerticalAlignment="Center">
     <Border Width="38" Height="38" CornerRadius="9" Background="{DynamicResource Muted}" Margin="0,0,14,0"><TextBlock Text="&#xE708;" Style="{StaticResource Ico}" FontSize="17"/></Border>
-    <StackPanel VerticalAlignment="Center"><TextBlock Text="Видеокарта в режиме ожидания" Style="{StaticResource Title}"/><TextBlock Text="Энергопотребление минимальное. Показатели отобразятся после перехода видеокарты в активный режим." Style="{StaticResource Sub}"/></StackPanel></DockPanel></Border></Grid>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="Видеокарта в режиме ожидания" Style="{StaticResource Title}"/><TextBlock Text="Показатели появятся, когда видеокарта проснётся" Style="{StaticResource Sub}"/><TextBlock x:Name="SleepMax" FontSize="12" Margin="0,5,0,0"/></StackPanel></DockPanel></Border></Grid>
   <Grid x:Name="Cards" Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="0"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <Border Style="{StaticResource CardBox}" Padding="16,13"><StackPanel x:Name="Controls">
    <DockPanel><TextBlock x:Name="State" DockPanel.Dock="Right" FontSize="12" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBlock x:Name="ClockTitle" Text="Максимальная частота ядра" Style="{StaticResource Title}"/></DockPanel>
@@ -96,103 +187,180 @@
     <RadioButton x:Name="Quiet" Style="{StaticResource Profile}" Padding="4" AutomationProperties.Name="Тихий"><StackPanel><TextBlock Text="Тихий" HorizontalAlignment="Center"/><TextBlock x:Name="QuietText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
     <RadioButton x:Name="Mid" Style="{StaticResource Profile}" Padding="4" AutomationProperties.Name="Средний"><StackPanel><TextBlock Text="Средний" HorizontalAlignment="Center"/><TextBlock x:Name="MidText" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton>
     <RadioButton x:Name="Full" Style="{StaticResource Profile}" Padding="4" AutomationProperties.Name="Без ограничений"><StackPanel><TextBlock Text="Стандартный" HorizontalAlignment="Center"/><TextBlock Text="без ограничений" FontSize="11" FontWeight="Normal" Margin="0,1,0,0" HorizontalAlignment="Center"/></StackPanel></RadioButton></UniformGrid></Border>
-   <Border x:Name="CustomCard" BorderThickness="1" CornerRadius="8" Padding="12,7" Margin="0,10,0,2"><DockPanel>
-    <Button x:Name="Apply" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Применить" Margin="14,0,0,0" VerticalAlignment="Center"/>
-    <StackPanel><DockPanel><TextBlock DockPanel.Dock="Right" UseLayoutRounding="False" Padding="0,0,1,0"><Run x:Name="CustomNum" FontWeight="SemiBold"/><Run x:Name="CustomUnit" Foreground="{DynamicResource Dim}"/></TextBlock><TextBlock x:Name="CoreLabel" Text="Другое значение" Style="{StaticResource Label}"/></DockPanel>
-     <Slider x:Name="Custom" Minimum="300" Maximum="2100" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" Margin="0,1,0,0" AutomationProperties.Name="Другое значение, МГц"/>
-     <StackPanel x:Name="MemoryRow" Visibility="Collapsed" Margin="0,5,0,0">
-      <DockPanel><TextBlock x:Name="MemoryValue" DockPanel.Dock="Right" FontWeight="SemiBold"/><TextBlock Text="Видеопамять" Style="{StaticResource Label}"/></DockPanel>
-      <Slider x:Name="Memory" Minimum="0" Maximum="1" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Видеопамять"/>
-     </StackPanel>
+   <Border x:Name="CustomCard" BorderThickness="1" CornerRadius="8" Padding="12,8,12,9" Margin="0,10,0,2"><StackPanel>
+    <DockPanel><TextBlock DockPanel.Dock="Right" UseLayoutRounding="False"><Run x:Name="CustomNum" FontWeight="SemiBold"/><Run x:Name="CustomUnit" Foreground="{DynamicResource Dim}"/></TextBlock><TextBlock Text="Ядро" Style="{StaticResource Label}"/></DockPanel>
+    <DockPanel Margin="0,3,0,0"><RepeatButton x:Name="CoreDn" Style="{StaticResource Spin}" Tag="M4,0L0,4 4,8" AutomationProperties.Name="Уменьшить предел ядра"/><RepeatButton x:Name="CoreUp" DockPanel.Dock="Right" Style="{StaticResource Spin}" Tag="M0,0L4,4 0,8" AutomationProperties.Name="Увеличить предел ядра"/>
+     <Slider x:Name="Custom" Minimum="300" Maximum="2100" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" Margin="9,0" AutomationProperties.Name="Ядро, МГц"/></DockPanel>
+    <StackPanel x:Name="MemoryRow" Visibility="Collapsed" Margin="0,8,0,0">
+     <DockPanel><TextBlock DockPanel.Dock="Right" UseLayoutRounding="False"><Run x:Name="MemoryNum" FontWeight="SemiBold"/><Run x:Name="MemoryUnit" Foreground="{DynamicResource Dim}"/></TextBlock><TextBlock Text="Видеопамять" Style="{StaticResource Label}"/></DockPanel>
+     <DockPanel Margin="0,3,0,0"><RepeatButton x:Name="MemDn" Style="{StaticResource Spin}" Tag="M4,0L0,4 4,8" AutomationProperties.Name="Уменьшить предел памяти"/><RepeatButton x:Name="MemUp" DockPanel.Dock="Right" Style="{StaticResource Spin}" Tag="M0,0L4,4 0,8" AutomationProperties.Name="Увеличить предел памяти"/>
+      <Slider x:Name="Memory" Minimum="0" Maximum="1" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight" Margin="9,0" AutomationProperties.Name="Видеопамять"/></DockPanel>
     </StackPanel>
-   </DockPanel></Border>
+   </StackPanel></Border>
   </StackPanel></Border>
   <Grid x:Name="Side" Grid.Row="1" Margin="0,10,0,0"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
   <Border x:Name="PowerCard" Style="{StaticResource CardBox}" Padding="16,11,16,10"><DockPanel VerticalAlignment="Top">
    <CheckBox x:Name="Boost" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="10,0,0,0" AutomationProperties.Name="Снижение предела мощности"/>
-   <StackPanel Margin="0,0,0,1"><TextBlock Text="Снижение предела мощности" Style="{StaticResource Title}" TextWrapping="Wrap"/><Grid><TextBlock Text="Отключает функцию Dynamic Boost, повышающую предел мощности видеокарты" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="BoostText" Style="{StaticResource Sub}" ToolTip="NVIDIA Platform Controllers and Framework"/></Grid></StackPanel></DockPanel></Border>
+   <Grid Margin="0,0,0,1"><StackPanel Visibility="Hidden"><TextBlock Text="Снижение предела мощности" Style="{StaticResource Title}" TextWrapping="Wrap"/><TextBlock Text="Отключает функцию Dynamic Boost, повышающую предел мощности видеокарты" Style="{StaticResource Sub}"/></StackPanel>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="Снижение предела мощности" Style="{StaticResource Title}" TextWrapping="Wrap"/><TextBlock x:Name="BoostText" Style="{StaticResource Sub}" ToolTip="NVIDIA Platform Controllers and Framework"/></StackPanel></Grid></DockPanel></Border>
   <Button x:Name="ProcCard" Grid.Row="1" Style="{StaticResource CardBtn}" Margin="0,10,0,0" AutomationProperties.Name="Процессы, использующие видеокарту"><StackPanel>
    <TextBlock Text="Процессы, использующие видеокарту" Style="{StaticResource Title}" TextWrapping="Wrap"/><TextBlock x:Name="ProcNames" Style="{StaticResource Sub}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></StackPanel></Button></Grid></Grid>
-  <Border x:Name="Note" Visibility="Collapsed" BorderBrush="{DynamicResource Bad}" BorderThickness="1" CornerRadius="10" Padding="16,9" Margin="0,10,0,0"><TextBlock x:Name="NoteText" Foreground="{DynamicResource Bad}" TextWrapping="Wrap" FontSize="12" LineHeight="17"/></Border>
+  <Border x:Name="Note" Visibility="Collapsed" BorderBrush="{DynamicResource Bad}" BorderThickness="1" CornerRadius="10" Padding="16,9" Margin="0,10,0,0"><DockPanel><Button x:Name="Retry" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Повторить" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/><TextBlock x:Name="NoteText" Foreground="{DynamicResource Bad}" TextWrapping="Wrap" FontSize="12" LineHeight="17" VerticalAlignment="Center"/></DockPanel></Border>
  </StackPanel>
+ <!-- Современная тема: настройки -->
  <Border x:Name="Page" Background="{DynamicResource Bg}" Visibility="Collapsed"><StackPanel Margin="18">
   <DockPanel><Button x:Name="Back" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
-   <StackPanel><TextBlock Text="Настройки" Style="{StaticResource H1}"/><TextBlock Text="Язык, оформление и автозапуск" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
-  <Border Style="{StaticResource CardBox}" Margin="0,14,0,0"><StackPanel>
-   <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="En" Style="{StaticResource Tab}" Content="English"/><RadioButton x:Name="Ru" Style="{StaticResource Tab}" Content="Русский"/><RadioButton x:Name="Uk" Style="{StaticResource Tab}" Content="Українська"/></StackPanel></Border>
+   <TextBlock Text="Настройки" Style="{StaticResource H1}" VerticalAlignment="Center"/></DockPanel>
+  <Border Style="{StaticResource CardBox}" Margin="0,14,0,0" Padding="11,12,11,14"><StackPanel>
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel Margin="5,0,5,8"><TextBlock Text="Современная тема" Style="{StaticResource Label}" TextWrapping="Wrap"/><TextBlock Text="Главные показатели крупно" Style="{StaticResource Sub}"/></StackPanel>
+    <StackPanel Grid.Column="1" Margin="5,0,0,8"><TextBlock Text="Классическая тема" Style="{StaticResource Label}" TextWrapping="Wrap"/><TextBlock Text="Все датчики и процессы" Style="{StaticResource Sub}"/></StackPanel></Grid>
+   <UniformGrid Columns="3"><RadioButton x:Name="Dark" Style="{StaticResource ThemeCard}" Content="Тёмная" Background="{StaticResource ArtDark}"/><RadioButton x:Name="Light" Style="{StaticResource ThemeCard}" Content="Светлая" Background="{StaticResource ArtLight}"/><RadioButton x:Name="Gray" Style="{StaticResource ThemeCard}" Content="Серая" Background="{StaticResource ArtGray}"/></UniformGrid>
+  </StackPanel></Border>
+  <Border Style="{StaticResource CardBox}" Margin="0,10,0,0"><StackPanel>
+   <DockPanel Margin="16,9"><Border x:Name="LangTabs" DockPanel.Dock="Right" HorizontalAlignment="Left" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="En" Style="{StaticResource Tab}" Content="English"/><RadioButton x:Name="Ru" Style="{StaticResource Tab}" Content="Русский"/><RadioButton x:Name="Uk" Style="{StaticResource Tab}" Content="Українська"/></StackPanel></Border>
     <TextBlock Text="Язык" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
    <Border Height="1" Background="{DynamicResource Line}"/>
-   <StackPanel Margin="16,9"><TextBlock Text="При работе от батареи" Style="{StaticResource Label}" Margin="0,0,0,6"/>
-    <Border Style="{StaticResource TabList}"><UniformGrid Columns="4">
-     <RadioButton x:Name="Battery0" Content="Как есть" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
-     <RadioButton x:Name="Battery1" Content="Тихий" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
-     <RadioButton x:Name="Battery2" Content="Средний" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
-     <RadioButton x:Name="Battery3" Content="Стандартный" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
-    </UniformGrid></Border></StackPanel>
+   <DockPanel Margin="16,10"><CheckBox x:Name="Compact" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Компактный режим"/>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="Компактный режим" Style="{StaticResource Label}" TextWrapping="Wrap"/><TextBlock Text="Узкое окно в один столбец" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
    <Border Height="1" Background="{DynamicResource Line}"/>
-   <StackPanel Margin="16,9"><TextBlock Text="Значок в трее" Style="{StaticResource Label}" Margin="0,0,0,6"/>
-    <Border Style="{StaticResource TabList}"><UniformGrid Columns="4">
-     <RadioButton x:Name="Tray0" Content="Значок" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
-     <RadioButton x:Name="Tray1" Content="°C" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
-     <RadioButton x:Name="Tray2" Content="Вт" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
-     <RadioButton x:Name="Tray3" Content="%" Style="{StaticResource Tab}" Padding="1,5" FontSize="11"/>
-    </UniformGrid></Border></StackPanel>
-   <Border Height="1" Background="{DynamicResource Line}"/>
-   <DockPanel Margin="16,9"><Border DockPanel.Dock="Right" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="Dark" Style="{StaticResource Tab}" Content="Тёмная"/><RadioButton x:Name="Light" Style="{StaticResource Tab}" Content="Светлая"/><RadioButton x:Name="Auto2" Style="{StaticResource Tab}" Content="Системная"/></StackPanel></Border>
-    <TextBlock Text="Тема" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
-   <Border Height="1" Background="{DynamicResource Line}"/>
-   <DockPanel Margin="16,11"><CheckBox x:Name="Compact" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Компактный режим"/>
-    <StackPanel><TextBlock Text="Компактный режим" Style="{StaticResource Label}"/><TextBlock Text="Узкое окно, показатели в два ряда" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
-   <Border Height="1" Background="{DynamicResource Line}"/>
-   <DockPanel Margin="16,11"><CheckBox x:Name="Auto" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Запуск при входе в Windows"/>
-    <StackPanel><TextBlock Text="Запуск при входе в Windows" Style="{StaticResource Label}"/><Grid><TextBlock Text="Отключено. После перезагрузки ограничение не сохраняется" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="AutoSize" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="AutoText" Style="{StaticResource Sub}"/></Grid></StackPanel></DockPanel>
+   <DockPanel Margin="16,9"><Border x:Name="TrayTabs" DockPanel.Dock="Right" HorizontalAlignment="Left" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="Tray0" Style="{StaticResource Tab}" Content="Значок"/><RadioButton x:Name="Tray1" Style="{StaticResource Tab}" Content="°C"/><RadioButton x:Name="Tray2" Style="{StaticResource Tab}" Content="Вт"/><RadioButton x:Name="Tray3" Style="{StaticResource Tab}" Content="%"/></StackPanel></Border>
+    <TextBlock Text="Значок в трее" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
   </StackPanel></Border>
-  <Border Style="{StaticResource CardBox}" Margin="0,10,0,0" Padding="16,10"><StackPanel>
-   <DockPanel>
-    <CheckBox x:Name="Restore" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="12,0,0,0" AutomationProperties.Name="Восстанавливать ограничения"/>
-    <StackPanel><TextBlock Text="Восстанавливать ограничения" Style="{StaticResource Label}" TextWrapping="Wrap"/>
-     <TextBlock Text="После сна Windows или сбоя связи с драйвером" Style="{StaticResource Sub}"/></StackPanel>
-   </DockPanel>
-   <Border Height="1" Background="{DynamicResource Line}" Margin="0,10"/>
-   <DockPanel>
-    <CheckBox x:Name="AutoUpdates" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="12,0,0,0" AutomationProperties.Name="Проверять обновления автоматически"/>
-    <StackPanel><TextBlock Text="Проверять обновления автоматически" Style="{StaticResource Label}" TextWrapping="Wrap"/>
-     <TextBlock Text="При запуске и затем раз в сутки" Style="{StaticResource Sub}"/></StackPanel>
-   </DockPanel>
-   <Border Height="1" Background="{DynamicResource Line}" Margin="0,10"/>
-   <DockPanel>
-    <Button x:Name="Updates" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Проверить" Margin="8,0,0,0"/>
-    <StackPanel><TextBlock Text="Обновления GitHub" Style="{StaticResource Label}"/>
-     <TextBlock x:Name="UpdateStatus" Style="{StaticResource Sub}"/></StackPanel>
-   </DockPanel>
-   <WrapPanel>
-    <Button x:Name="InstallUpdate" Content="Обновить и перезапустить" Style="{StaticResource Btn}" Visibility="Collapsed" Margin="0,8,8,0"/>
-    <Button x:Name="Release" Content="Открыть GitHub" Style="{StaticResource Btn}" Visibility="Collapsed" Margin="0,8,0,0"/>
-   </WrapPanel>
+  <Border Style="{StaticResource CardBox}" Margin="0,10,0,0"><StackPanel>
+   <DockPanel Margin="16,9"><Border x:Name="BatteryTabs" DockPanel.Dock="Right" HorizontalAlignment="Left" Style="{StaticResource TabList}"><StackPanel Orientation="Horizontal"><RadioButton x:Name="Battery0" Style="{StaticResource Tab}" Content="Как есть"/><RadioButton x:Name="Battery1" Style="{StaticResource Tab}" Content="Тихий"/><RadioButton x:Name="Battery2" Style="{StaticResource Tab}" Content="Средний"/><RadioButton x:Name="Battery3" Style="{StaticResource Tab}" Content="Стандартный"/></StackPanel></Border>
+    <TextBlock Text="При работе от батареи" Style="{StaticResource Label}" VerticalAlignment="Center"/></DockPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
+   <DockPanel Margin="16,10"><CheckBox x:Name="Auto" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Запуск при входе в Windows"/>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="Запуск при входе в Windows" Style="{StaticResource Label}" TextWrapping="Wrap"/><Grid><TextBlock Text="Отключено. После перезагрузки ограничение не сохраняется" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="AutoSize" Style="{StaticResource Sub}" Visibility="Hidden"/><TextBlock x:Name="AutoText" Style="{StaticResource Sub}"/></Grid></StackPanel></DockPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
+   <DockPanel Margin="16,10"><CheckBox x:Name="Restore" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Восстанавливать ограничения"/>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="Восстанавливать ограничения" Style="{StaticResource Label}" TextWrapping="Wrap"/><TextBlock Text="После сна Windows или сбоя связи с драйвером" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
+   <DockPanel Margin="16,10"><CheckBox x:Name="AutoUpdates" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Проверять обновления автоматически"/>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="Проверять обновления автоматически" Style="{StaticResource Label}" TextWrapping="Wrap"/><TextBlock Text="При запуске и затем раз в сутки" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
+   <Border Height="1" Background="{DynamicResource Line}"/>
+   <DockPanel Margin="16,10"><WrapPanel x:Name="UpdateButtons" DockPanel.Dock="Right" ItemHeight="36" VerticalAlignment="Center"><Button x:Name="Release" Content="Открыть GitHub" Style="{StaticResource Btn2}" Margin="0,0,8,0" VerticalAlignment="Center"/><Button x:Name="Updates" Style="{StaticResource Btn}" MinWidth="100" VerticalAlignment="Center"/></WrapPanel>
+    <StackPanel VerticalAlignment="Center"><TextBlock Text="Обновления GitHub" Style="{StaticResource Label}"/><TextBlock x:Name="UpdateStatus" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
   </StackPanel></Border>
   <Border x:Name="Note2" Visibility="Collapsed" BorderBrush="{DynamicResource Bad}" BorderThickness="1" CornerRadius="10" Padding="16,9" Margin="0,10,0,0"><TextBlock x:Name="NoteText2" Foreground="{DynamicResource Bad}" TextWrapping="Wrap" FontSize="12" LineHeight="17"/></Border>
  </StackPanel></Border>
+ <!-- Современная тема: о программе -->
  <Border x:Name="InfoPage" Background="{DynamicResource Bg}" Visibility="Collapsed"><StackPanel Margin="18">
   <DockPanel><Button x:Name="BackInfo" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
    <StackPanel><TextBlock Text="О программе" Style="{StaticResource H1}"/><TextBlock x:Name="Version" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
-  <Border Style="{StaticResource CardBox}" Margin="0,14,0,0" Padding="16,12"><StackPanel>
-   <TextBlock x:Name="InfoGpu" Style="{StaticResource Title}" TextWrapping="Wrap"/>
-   <TextBlock x:Name="InfoLaptop" Style="{StaticResource Sub}" Margin="0,2,0,10"/>
-   <ItemsControl x:Name="Details"><ItemsControl.ItemTemplate><DataTemplate>
-    <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,5"><DockPanel>
-     <TextBlock Text="{Binding Value}" Style="{StaticResource Label}" MaxWidth="190" TextWrapping="Wrap" TextAlignment="Right" DockPanel.Dock="Right"/>
-     <TextBlock Text="{Binding Key}" Style="{StaticResource Sub}" Margin="0,0,8,0"/>
-    </DockPanel></Border>
-   </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
-  </StackPanel></Border>
+  <Grid x:Name="InfoCards" Margin="0,14,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="6*"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Border Style="{StaticResource CardBox}" Padding="16,12"><StackPanel><TextBlock x:Name="InfoLaptop" Style="{StaticResource Title}" TextWrapping="Wrap" Margin="0,0,0,10"/><ItemsControl x:Name="Machine" Focusable="False" ItemTemplate="{StaticResource InfoRow}"/></StackPanel></Border>
+   <Border x:Name="InfoCard" Style="{StaticResource CardBox}" Padding="16,12"><StackPanel><TextBlock x:Name="InfoGpu" Style="{StaticResource Title}" TextWrapping="Wrap" Margin="0,0,0,10"/><ItemsControl x:Name="Details" Focusable="False" ItemTemplate="{StaticResource InfoRow}"/></StackPanel></Border></Grid>
   <Button x:Name="CopyInfo" Content="Скопировать информацию" Style="{StaticResource Btn}" HorizontalAlignment="Right" Margin="0,10,0,0"/>
  </StackPanel></Border>
+ <!-- Современная тема: процессы -->
  <Border x:Name="ProcPage" Background="{DynamicResource Bg}" Visibility="Collapsed"><StackPanel Margin="18">
   <DockPanel><Button x:Name="Back2" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
-   <StackPanel><TextBlock Text="Процессы" Style="{StaticResource H1}"/><TextBlock Text="Название процесса и путь к файлу" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
-  <Border Style="{StaticResource CardBox}" Margin="0,14,0,0"><Grid><TextBlock x:Name="ProcNone" Text="Нет активных процессов" Style="{StaticResource Sub}" Margin="16,12"/>
+   <StackPanel><TextBlock Text="Процессы" Style="{StaticResource H1}"/><TextBlock Text="Загрузка GPU, видеопамять и путь к файлу" Style="{StaticResource Sub}"/></StackPanel></DockPanel>
+  <Border Style="{StaticResource CardBox}" Margin="0,14,0,0"><StackPanel>
+   <Grid Margin="16,9"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="56"/><ColumnDefinition Width="58"/><ColumnDefinition Width="86"/></Grid.ColumnDefinitions><TextBlock Text="Процесс" Style="{StaticResource Small}"/><TextBlock Grid.Column="1" Text="PID" TextAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Small}"/><TextBlock Grid.Column="2" Text="GPU, %" TextAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Small}"/><TextBlock Grid.Column="3" Text="VRAM, МиБ" TextAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Small}"/></Grid>
+   <Border Height="1" Background="{DynamicResource Line}"/><TextBlock x:Name="ProcNone" Text="Нет активных процессов" Style="{StaticResource Sub}" Margin="16,12"/>
    <ItemsControl x:Name="ProcList" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
-    <Border x:Name="b" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0"><StackPanel Margin="16,9,16,10"><TextBlock Text="{Binding Key}" Style="{StaticResource Label}" TextWrapping="Wrap"/><TextBlock Text="{Binding Value}" Style="{StaticResource Sub}"/></StackPanel></Border>
-    <DataTemplate.Triggers><DataTrigger Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}"><Setter TargetName="b" Property="BorderThickness" Value="0"/></DataTrigger></DataTemplate.Triggers></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></Grid></Border>
- </StackPanel></Border></Grid></ScrollViewer>
+    <Border x:Name="b" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0"><Grid Margin="16,8"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="56"/><ColumnDefinition Width="58"/><ColumnDefinition Width="86"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="{Binding Name}" Style="{StaticResource Label}" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Path}" ToolTip="{Binding Path}" Style="{StaticResource Sub}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></StackPanel><TextBlock Grid.Column="1" Text="{Binding Id}" TextAlignment="Right" VerticalAlignment="Center"/><TextBlock Grid.Column="2" Text="{Binding Gpu}" TextAlignment="Right" VerticalAlignment="Center"/><TextBlock Grid.Column="3" Text="{Binding Vram}" TextAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
+    <DataTemplate.Triggers><DataTrigger Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}"><Setter TargetName="b" Property="BorderThickness" Value="0"/></DataTrigger></DataTemplate.Triggers></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border>
+ </StackPanel></Border>
+ <!-- Классическая тема: главная -->
+ <Grid x:Name="Classic" TextElement.FontFamily="Segoe UI" TextElement.FontSize="12" Visibility="Collapsed">
+  <Grid x:Name="cMain" Margin="12" VerticalAlignment="Top"><Grid.ColumnDefinitions><ColumnDefinition Width="270"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Grid x:Name="cLeft"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <StackPanel x:Name="cLogo" Orientation="Horizontal" HorizontalAlignment="Center" Height="86">
+     <Border Width="54" Height="54" Background="{StaticResource Logo}" Margin="0,0,13,0"/>
+     <TextBlock VerticalAlignment="Center" FontSize="24" FontWeight="Bold" LineHeight="28" LineStackingStrategy="BlockLineHeight"><Run Text="Dell Precision"/><LineBreak/><Run Text="GPU Control" Foreground="#2456D6"/></TextBlock>
+    </StackPanel>
+    <HeaderedContentControl Grid.Row="1" Header="Профиль" Style="{StaticResource cGroup}" Padding="4,10,4,6" IsEnabled="{Binding IsEnabled, ElementName=Controls}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="52*"/><ColumnDefinition Width="60*"/><ColumnDefinition Width="84*"/><ColumnDefinition Width="66*"/></Grid.ColumnDefinitions>
+     <RadioButton x:Name="cQuiet" GroupName="cProfile" Style="{StaticResource cTop}" Content="Тихий" AutomationProperties.Name="Тихий"/>
+     <RadioButton x:Name="cMid" GroupName="cProfile" Grid.Column="1" Style="{StaticResource cTop}" Content="Средний" AutomationProperties.Name="Средний"/>
+     <RadioButton x:Name="cFull" GroupName="cProfile" Grid.Column="2" Style="{StaticResource cTop}" Content="Стандартный" AutomationProperties.Name="Стандартный"/>
+     <RadioButton x:Name="cHand" GroupName="cProfile" Grid.Column="3" Style="{StaticResource cTop}" Content="Вручную" AutomationProperties.Name="Вручную"/>
+    </Grid></HeaderedContentControl>
+    <HeaderedContentControl Grid.Row="2" Header="Ограничения" Style="{StaticResource cGroup}" Padding="10,11,10,9" Margin="0,10,0,0"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+     <StackPanel IsEnabled="{Binding IsEnabled, ElementName=Controls}">
+      <DockPanel><TextBlock x:Name="cCore" DockPanel.Dock="Right"/><TextBlock Text="Ядро, МГц"/></DockPanel>
+      <DockPanel Margin="0,5,0,0"><RepeatButton x:Name="cCoreDn" Style="{StaticResource cSpin}" Tag="M4.5,0L0,4.5 4.5,9z" AutomationProperties.Name="Уменьшить предел ядра"/><RepeatButton x:Name="cCoreUp" DockPanel.Dock="Right" Style="{StaticResource cSpin}" Tag="M0,0L4.5,4.5 0,9z" AutomationProperties.Name="Увеличить предел ядра"/>
+       <Slider x:Name="cCustom" Style="{StaticResource cSlider}" Minimum="300" Maximum="{Binding Maximum, ElementName=Custom}" Value="{Binding Value, ElementName=Custom}" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" AutomationProperties.Name="Ядро, МГц"/></DockPanel>
+      <StackPanel Margin="0,13,0,0" Visibility="{Binding Visibility, ElementName=MemoryRow}">
+       <DockPanel><TextBlock x:Name="cMem" DockPanel.Dock="Right"/><TextBlock Text="Память, МГц"/></DockPanel>
+       <DockPanel Margin="0,5,0,0"><RepeatButton x:Name="cMemDn" Style="{StaticResource cSpin}" Tag="M4.5,0L0,4.5 4.5,9z" AutomationProperties.Name="Уменьшить предел памяти"/><RepeatButton x:Name="cMemUp" DockPanel.Dock="Right" Style="{StaticResource cSpin}" Tag="M0,0L4.5,4.5 0,9z" AutomationProperties.Name="Увеличить предел памяти"/>
+        <Slider x:Name="cMemory" Style="{StaticResource cSlider}" Maximum="{Binding Maximum, ElementName=Memory}" Value="{Binding Value, ElementName=Memory}" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight" AutomationProperties.Name="Память, МГц"/></DockPanel>
+      </StackPanel>
+     </StackPanel>
+     <CheckBox Grid.Row="1" Tag="Boost" Style="{StaticResource cCheck}" IsChecked="{Binding IsChecked, ElementName=Boost}" IsEnabled="{Binding IsEnabled, ElementName=Boost}" Margin="0,16,0,0" VerticalAlignment="Center"><StackPanel><TextBlock Text="Снижение предела мощности" TextWrapping="Wrap"/><TextBlock x:Name="cBoost" Foreground="{DynamicResource Dim}" TextWrapping="Wrap"/></StackPanel></CheckBox>
+    </Grid></HeaderedContentControl>
+   </Grid>
+   <StackPanel x:Name="cRight" Grid.Column="2">
+    <HeaderedContentControl x:Name="cGpu" Style="{StaticResource cGroup}" Padding="8,7,8,5"><StackPanel>
+     <TextBlock x:Name="cLive" TextAlignment="Center" Margin="0,2"/><TextBlock x:Name="cLimit" TextAlignment="Center" Margin="0,2"/><TextBlock x:Name="cState" TextAlignment="Center" Margin="0,2"/>
+    </StackPanel></HeaderedContentControl>
+    <Border Style="{StaticResource cList}" Margin="0,14,0,8"><Grid x:Name="cTable" Margin="0,0,0,3"/></Border>
+    <DockPanel Margin="8,3"><TextBlock x:Name="cCaps" DockPanel.Dock="Right"/><TextBlock Text="Причина ограничения"/></DockPanel>
+    <DockPanel Margin="8,3,8,0"><TextBlock x:Name="cWatts" DockPanel.Dock="Right"/><TextBlock Text="Предел мощности"/></DockPanel>
+   </StackPanel>
+   <Border Grid.Row="2" Grid.ColumnSpan="3" Background="White" BorderBrush="#C42B1C" BorderThickness="1" Padding="8,6" Margin="0,12,0,0" Visibility="{Binding Visibility, ElementName=Note}"><DockPanel>
+    <Button Tag="Retry" DockPanel.Dock="Right" Style="{StaticResource cBtn}" Content="Повторить" MinWidth="110" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="{Binding Visibility, ElementName=Retry}"/>
+    <TextBlock Text="{Binding Text, ElementName=NoteText}" Foreground="#A80000" TextWrapping="Wrap" VerticalAlignment="Center"/></DockPanel></Border>
+   <Border Grid.Row="3" Grid.ColumnSpan="3" Style="{StaticResource cList}" Margin="0,14,0,0"><DockPanel Height="142">
+    <Grid DockPanel.Dock="Top" Height="25"><Grid.ColumnDefinitions><ColumnDefinition Width="{DynamicResource cProcName}"/><ColumnDefinition Width="52"/><ColumnDefinition Width="58"/><ColumnDefinition Width="82"/><ColumnDefinition Width="{DynamicResource cProcDir}"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBlock Text="Процесс" Margin="8,0,0,0" VerticalAlignment="Center"/>
+     <Border Grid.Column="1" Style="{StaticResource cHead}"><TextBlock Text="PID" TextAlignment="Center" VerticalAlignment="Center"/></Border>
+     <Border Grid.Column="2" Style="{StaticResource cHead}"><TextBlock Text="GPU, %" TextAlignment="Center" VerticalAlignment="Center"/></Border>
+     <Border Grid.Column="3" Style="{StaticResource cHead}"><TextBlock Text="VRAM, МиБ" TextAlignment="Center" VerticalAlignment="Center"/></Border>
+     <Border Grid.Column="4" Style="{StaticResource cHead}"><TextBlock Text="Папка" Margin="8,0,0,0" VerticalAlignment="Center"/></Border>
+     <Border Grid.Column="5" Width="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" Visibility="{Binding ComputedVerticalScrollBarVisibility, ElementName=cProcScroll}"/></Grid>
+    <Grid><TextBlock Text="Нет активных процессов" Foreground="{DynamicResource Dim}" Margin="8,5" Visibility="{Binding Visibility, ElementName=ProcNone}"/>
+     <ScrollViewer x:Name="cProcScroll" VerticalScrollBarVisibility="Auto" Focusable="True" AutomationProperties.Name="Процессы, использующие видеокарту"><ItemsControl x:Name="cProcList" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+      <Border x:Name="b" Height="23" Padding="0,0,0,1.5" Background="Transparent" ToolTip="{Binding Path}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="{DynamicResource cProcName}"/><ColumnDefinition Width="52"/><ColumnDefinition Width="58"/><ColumnDefinition Width="82"/><ColumnDefinition Width="{DynamicResource cProcDir}"/></Grid.ColumnDefinitions>
+       <TextBlock Text="{Binding Name}" Margin="8,0,2,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="{Binding Id}" TextAlignment="Center" VerticalAlignment="Center"/><TextBlock Grid.Column="2" Text="{Binding Gpu}" TextAlignment="Center" VerticalAlignment="Center"/><TextBlock Grid.Column="3" Text="{Binding Vram}" TextAlignment="Center" VerticalAlignment="Center"/><TextBlock Grid.Column="4" Text="{Binding Dir}" Margin="9,0,2,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/></Grid></Border>
+      <DataTemplate.Triggers><Trigger SourceName="b" Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#E5F3FF"/></Trigger></DataTemplate.Triggers></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer></Grid></DockPanel></Border>
+   <UniformGrid Grid.Row="4" Grid.ColumnSpan="3" Columns="3" Margin="-3,10,-3,0"><Button x:Name="cGear" Tag="Gear" Style="{StaticResource cBtn}" Content="Настройки" Margin="3,0"/><Button x:Name="cInfoBtn" Tag="Info" Style="{StaticResource cBtn}" Content="О программе" Margin="3,0"/><Button Tag="Reset" Style="{StaticResource cBtn}" Content="Сбросить мин./макс." Padding="4,0" Margin="3,0" IsEnabled="{Binding IsEnabled, ElementName=Reset}" ToolTip="{Binding ToolTip, ElementName=Reset}"/></UniformGrid>
+  </Grid>
+  <!-- Классическая тема: настройки -->
+  <Grid x:Name="cPage" Margin="12" VerticalAlignment="Top" Visibility="Collapsed"><Grid.ColumnDefinitions><ColumnDefinition Width="270"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <HeaderedContentControl x:Name="cLook" Header="Внешний вид" Style="{StaticResource cGroup}" Padding="10,11,10,10"><StackPanel>
+    <TextBlock Text="Современная тема" FontWeight="SemiBold"/><TextBlock Text="Главные показатели крупно" Foreground="{DynamicResource Dim}" Margin="0,1,0,5"/>
+    <RadioButton Tag="Dark" Style="{StaticResource cTheme}" Content="Тёмная" Background="{StaticResource ArtDark}" IsChecked="{Binding IsChecked, ElementName=Dark}"/>
+    <RadioButton Tag="Light" Style="{StaticResource cTheme}" Content="Светлая" Background="{StaticResource ArtLight}" IsChecked="{Binding IsChecked, ElementName=Light}" Margin="0,5,0,0"/>
+    <Border Height="1" Background="#D0D0D0" Margin="0,10"/>
+    <TextBlock Text="Классическая тема" FontWeight="SemiBold"/><TextBlock Text="Все датчики и процессы" Foreground="{DynamicResource Dim}" Margin="0,1,0,5"/>
+    <RadioButton x:Name="cGray" Tag="Gray" Style="{StaticResource cTheme}" Content="Серая" Background="{StaticResource ArtGray}" IsChecked="{Binding IsChecked, ElementName=Gray}"/>
+   </StackPanel></HeaderedContentControl>
+   <Grid x:Name="cOptions" Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <HeaderedContentControl Header="Окно и язык" Style="{StaticResource cGroup}" Padding="10,11,10,9"><StackPanel>
+     <DockPanel><ComboBox x:Name="cLang" DockPanel.Dock="Right" Style="{StaticResource cCombo}" AutomationProperties.Name="Язык"/><TextBlock Text="Язык" Style="{StaticResource cLine}"/></DockPanel>
+     <DockPanel Margin="0,8,0,0"><ComboBox x:Name="cTray" DockPanel.Dock="Right" Style="{StaticResource cCombo}" AutomationProperties.Name="Значок в трее"/><TextBlock Text="Значок в трее" Style="{StaticResource cLine}"/></DockPanel>
+     <CheckBox Tag="Compact" Style="{StaticResource cCheck}" Content="Компактный режим" IsChecked="{Binding IsChecked, ElementName=Compact}"/></StackPanel></HeaderedContentControl>
+    <HeaderedContentControl Grid.Row="1" Header="Работа" Style="{StaticResource cGroup}" Padding="10,11,10,9" Margin="0,8,0,0"><StackPanel>
+     <DockPanel><ComboBox x:Name="cBattery" DockPanel.Dock="Right" Style="{StaticResource cCombo}" AutomationProperties.Name="При работе от батареи"/><TextBlock Text="При работе от батареи" Style="{StaticResource cLine}"/></DockPanel>
+     <CheckBox Tag="Auto" Style="{StaticResource cCheck}" Content="Запуск при входе в Windows" IsChecked="{Binding IsChecked, ElementName=Auto}" ToolTip="{Binding Text, ElementName=AutoText}"/>
+     <CheckBox x:Name="cRestore" Tag="Restore" Style="{StaticResource cCheck}" Content="Восстанавливать ограничения после сна" IsChecked="{Binding IsChecked, ElementName=Restore}"/></StackPanel></HeaderedContentControl>
+    <HeaderedContentControl Grid.Row="2" Header="Обновления" Style="{StaticResource cGroup}" Padding="10,11,10,10" Margin="0,8,0,0"><DockPanel LastChildFill="False">
+     <CheckBox x:Name="cUpdates" DockPanel.Dock="Top" Tag="AutoUpdates" Style="{StaticResource cCheck}" Content="Проверять автоматически" IsChecked="{Binding IsChecked, ElementName=AutoUpdates}" Margin="0"/>
+     <DockPanel DockPanel.Dock="Bottom"><Button Tag="Release" DockPanel.Dock="Right" Style="{StaticResource cBtn}" Content="GitHub" Margin="6,0,0,0"/><Button Tag="Updates" Style="{StaticResource cBtn}" Content="{Binding Content, ElementName=Updates}" IsEnabled="{Binding IsEnabled, ElementName=Updates}"/></DockPanel>
+     <TextBlock x:Name="cUpdate" DockPanel.Dock="Bottom" Text="{Binding Text, ElementName=UpdateStatus}" TextWrapping="Wrap" Margin="0,8,0,10"/></DockPanel></HeaderedContentControl>
+   </Grid>
+   <Border Grid.Row="2" Grid.ColumnSpan="3" Background="White" BorderBrush="#C42B1C" BorderThickness="1" Padding="8,6" Margin="0,12,0,0" Visibility="{Binding Visibility, ElementName=Note2}"><TextBlock Text="{Binding Text, ElementName=NoteText2}" Foreground="#A80000" TextWrapping="Wrap"/></Border>
+   <Button x:Name="cBack" Tag="Back" Grid.Row="3" Grid.ColumnSpan="3" Style="{StaticResource cBtn}" Content="Готово" Width="110" HorizontalAlignment="Right" Margin="0,12,0,0"/>
+  </Grid>
+  <!-- Классическая тема: о программе -->
+  <Grid x:Name="cInfo" Margin="12" VerticalAlignment="Top" Visibility="Collapsed"><Grid.ColumnDefinitions><ColumnDefinition Width="270"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel x:Name="cHost">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Height="86">
+     <Border Width="54" Height="54" Background="{StaticResource Logo}" Margin="0,0,13,0"/>
+     <TextBlock VerticalAlignment="Center" FontSize="24" FontWeight="Bold" LineHeight="28" LineStackingStrategy="BlockLineHeight"><Run Text="Dell Precision"/><LineBreak/><Run Text="GPU Control" Foreground="#2456D6"/></TextBlock>
+    </StackPanel>
+    <HeaderedContentControl Header="{Binding Text, ElementName=InfoLaptop}" Style="{StaticResource cGroup}" Padding="0,9,0,6"><ItemsControl ItemsSource="{Binding ItemsSource, ElementName=Machine}" Focusable="False" ItemTemplate="{StaticResource cRow}"/></HeaderedContentControl>
+    <HeaderedContentControl Header="Программа" Style="{StaticResource cGroup}" Padding="0,9,0,6" Margin="0,10,0,0"><ItemsControl x:Name="cApp" Focusable="False" ItemTemplate="{StaticResource cRow}"/></HeaderedContentControl>
+   </StackPanel>
+   <HeaderedContentControl x:Name="cCard" Grid.Column="2" Header="{Binding Text, ElementName=InfoGpu}" Style="{StaticResource cGroup}" Padding="0,9,0,6"><ItemsControl ItemsSource="{Binding ItemsSource, ElementName=Details}" Focusable="False" ItemTemplate="{StaticResource cRow}"/></HeaderedContentControl>
+   <UniformGrid Grid.Row="2" Grid.ColumnSpan="3" Columns="2" Margin="-3,12,-3,0"><Button Tag="CopyInfo" Style="{StaticResource cBtn}" Content="{Binding Content, ElementName=CopyInfo}" IsEnabled="{Binding IsEnabled, ElementName=CopyInfo}" Margin="3,0"/><Button x:Name="cBackInfo" Tag="BackInfo" Style="{StaticResource cBtn}" Content="Готово" Margin="3,0"/></UniformGrid>
+  </Grid>
+ </Grid>
+ </Grid></ScrollViewer></DockPanel>
 </Window>

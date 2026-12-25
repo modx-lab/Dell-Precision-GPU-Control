@@ -13,6 +13,7 @@ using System.Windows.Controls;
 using System.Windows.Threading;
 using WF = System.Windows.Forms;
 
+// Обновление через GitHub Releases
 static class Updater
 {
     public const string Releases = "https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/";
@@ -75,6 +76,7 @@ static class Updater
         }
     }
 
+    // Размер и SHA-256
     static void Verify(Stream stream, Asset asset)
     {
         if (stream.Length != asset.size) throw new InvalidDataException();
@@ -119,7 +121,7 @@ static class Updater
         throw new InvalidDataException();
     }
 
-    // Never take a destination or a download URL from command-line arguments.
+    // Адрес и путь не берутся из аргументов программы
     public static void Install(Release release)
     {
         var current = Assembly.GetExecutingAssembly().GetName();
@@ -144,7 +146,7 @@ static class Updater
                 if (candidate.Name != current.Name || candidate.Version.ToString(3) != release.Version.ToString())
                     throw new InvalidDataException();
             }
-            // Windows allows renaming a running image on the same volume.
+            // Windows разрешает переименовать запущенный файл
             File.Move(exe,backup);
             bool moved = false;
             try
@@ -175,6 +177,7 @@ static class Updater
         }
     }
 
+    // Ждёт завершения старой версии
     public static bool WaitForRestart(string[] args)
     {
         if (args.Length != 2 || args[0] != "--after-update") return true;
@@ -204,8 +207,7 @@ partial class Ui
             else { updateTimer.Stop(); checkGeneration++; }
         };
         updateTimer.Tick += async delegate { await CheckUpdates(true); };
-        F<Button>("Updates").Click += async delegate { await CheckUpdates(false); };
-        F<Button>("InstallUpdate").Click += async delegate { await InstallUpdate(); };
+        F<Button>("Updates").Click += async delegate { if (CanInstall) await InstallUpdate(); else await CheckUpdates(false); };
         F<Button>("Release").Click += delegate {
             try { Process.Start(Updater.Releases + "latest"); }
             catch (System.ComponentModel.Win32Exception e) { Say(e.Message); }
@@ -223,20 +225,20 @@ partial class Ui
         await CheckUpdates(true);
     }
 
+    bool CanInstall { get { return available != null && available.File != null; } }
+
     void DisplayUpdate()
     {
-        string text = "v" + CurrentVersion;
+        string text = L.T("Установлена версия ") + CurrentVersion;
         if (updateMessage != null) text = L.T(updateMessage);
         else if (available != null) text = L.T("Доступна версия ") + available.Version;
         F<TextBlock>("UpdateStatus").Text = text;
         F<Button>("Updates").IsEnabled = !checking && !installing;
-        F<Button>("Release").Visibility = available != null || updateMessage == "Не удалось проверить обновления"
-            ? Visibility.Visible : Visibility.Collapsed;
-        F<Button>("InstallUpdate").Visibility = available != null && available.File != null && !checking
-            ? Visibility.Visible : Visibility.Collapsed;
+        F<Button>("Updates").Content = L.T(CanInstall ? "Обновить и перезапустить" : "Проверить");
+        F<TextBlock>("cUpdate").SetResourceReference(TextBlock.ForegroundProperty,available != null && updateMessage == null ? "Accent" : "Fg");
         F<Button>("Gear").ToolTip = available == null ? L.T("Настройки") : L.T("Доступна версия ") + available.Version;
         F<Button>("Gear").SetResourceReference(Control.ForegroundProperty,available == null ? "Fg" : "Accent");
-        if (available != null && F<Border>("Page").IsVisible)
+        if (available != null && page == "Page" && !Classic)
             F<ScrollViewer>("Scroll").ScrollToBottom();
     }
 

@@ -1,12 +1,14 @@
-# Dell Precision GPU Control [v1.0.6](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.6)
+# Dell Precision GPU Control [v1.0.7](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.7)
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
-Limit NVIDIA GPU core and memory clocks on a Dell Precision laptop to reduce heat. Monitor power draw, GPU and Hot Spot temperatures, and throttling. Choose a separate profile for battery power.
+Limit NVIDIA GPU core and memory clocks on a Dell Precision laptop to reduce heat. Monitor power draw, GPU and Hot Spot temperatures, and the reason the driver limits the clock. Choose a separate profile for battery power.
 
 <img src="screenshots/main-en.png" width="600" alt="Main window">
 
 *The main window shows Balanced. The compact view shows Quiet. Readings and running processes are examples.*
+
+If you prefer all the numbers in one place, switch to the [classic theme](#classic-theme), styled after ThrottleStop.
 
 ## Requirements and first run
 
@@ -29,17 +31,17 @@ The table shows **upper limits**, not live readings, for a Precision 5560 with a
 | --- | ---: | ---: | --- |
 | **Quiet** | 1000 MHz | 5001 MHz | To reduce heat when you can trade some performance for a lower core clock. |
 | **Balanced** | 1200 MHz | 5001 MHz | For everyday work that benefits from a higher core clock. |
-| **Standard** | Auto | Auto | To remove both clock limits and let the driver manage them. |
+| **Standard** | Auto | Auto | To remove both limits and let the driver manage the clocks. |
 
 Limiting the clock speed can reduce performance in games and demanding applications.
 
 > Upgrading from **v1.0.3**? If you used **Quiet**, select it again to apply the new VRAM limit. The app keeps your saved clock limits after an update.
 
-On other GPUs, the limits depend on the clocks reported by the driver. Both presets choose a supported VRAM clock near 90% of the maximum. Only clocks at or above 80% and below 100% qualify. If none qualify, the driver manages VRAM automatically.
+On other GPUs, the limits depend on the clocks reported by the driver. **Quiet** and **Balanced** choose a supported VRAM clock near 90% of the maximum. Only clocks at or above 80% and below 100% qualify. If none qualify, the driver manages VRAM automatically.
 
 ### Manual settings and power limit
 
-**Manual settings.** Adjust the core slider and, if available, the VRAM slider. Select **Auto** to leave VRAM under driver control. Click **Apply** to save your selection.
+**Manual settings.** Drag the core slider or click the arrows beside it. Each step is 25 MHz. If your GPU supports it, a second slider sets the VRAM limit and moves through the available clocks. Select **Auto** to leave VRAM under driver control. A new limit applies on its own shortly after you release the slider or arrow. If the driver rejects the command, a **Retry** button appears.
 
 **Power limit.** The **Reduced power limit** switch disables Dynamic Boost independently of the selected mode. On the test GPU, the limit dropped from 45 W to 40 W. To remove both clock limits and restore Dynamic Boost, select **Standard** and turn the switch off.
 
@@ -53,50 +55,99 @@ On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/work
 
 ## Monitoring
 
-Hover over the cards for more readings. The status under the laptop name distinguishes standby, idle and active use, and shows thermal or power limits reported by the driver.
+Hover over the cards for minimum, average and maximum values. The GPU status under the laptop name is **Standby**, **Idle** or **Active**. In standby, the peak temperature and power draw replace the cards.
 
-**GPU / Hot Spot** shows the core temperature and the hottest point reported by the driver. A dash means the reading is unavailable. The maximum below is the highest core temperature sampled this session.
+The round arrow in the upper-right corner resets the minimum, average and maximum. In the classic theme, these values are always in the table, and the **Reset min/max** button is at the bottom.
 
-**Utilization** shows the percentage of the last NVIDIA sampling interval during which the GPU ran at least one kernel. VRAM usage appears below it.
+**GPU / Hot Spot** shows the core temperature and the hottest point reported by the driver. A dash means the reading is unavailable. The maximum below is the highest core temperature sampled since the app started or the last reset.
 
-### GPU information
+**GPU / VRAM bus** shows the share of time the GPU was running at least one task and, after the slash, the share of time video memory was being read or written. The NVIDIA driver measures both over its last sampling interval. VRAM usage appears below them.
 
-Open **ⓘ** for the app version, laptop BIOS, NVIDIA driver, VBIOS, VRAM type, current power limit and Dynamic Boost status. **Copy information** copies the displayed details to the clipboard. Review them before sharing.
+### PerfCap Reason
 
-<img src="screenshots/info-en.png" width="600" alt="GPU information">
+Codes next to the GPU status show what is limiting the clock right now. In the classic theme they are in the **PerfCap Reason** row. Hover over them to see what they mean.
+
+| Code | Reason |
+| --- | --- |
+| `Pwr` | Power limit |
+| `Thrm` | Thermal limit |
+| `VRel` | Reliability voltage limit |
+| `VOp` | Operating voltage limit |
+| `HW` | Hardware slowdown |
+| `Idle` | Low load (classic theme only) |
+
+The driver can report `Thrm` even on a cool GPU, so the status turns red only when the temperature is close to the slowdown threshold.
+
+### Laptop and GPU information
+
+Click **ⓘ** in the upper-right corner or, in the classic theme, **About** at the bottom of the window. The page shows the laptop's processor, RAM, Windows edition and build, BIOS version and power source. For the GPU, it shows the NVIDIA driver, VBIOS, VRAM type, current power limit, Dynamic Boost status and more. The app version and license are there too.
+
+**Copy information** copies the app name and version and the laptop and GPU details to the clipboard. Review the text before sharing it.
+
+<img src="screenshots/info-en.png" width="600" alt="Laptop and GPU information">
 
 ### GPU processes
 
-Click the processes card to see executable names and paths.
+Click the processes card to see the PID, GPU load, video memory and file path of each program. Programs using the most video memory come first. The load and memory figures come from Windows performance counters and cover the NVIDIA GPU only. In the classic theme, the list is always visible in the main window.
 
 <img src="screenshots/processes-en.png" width="600" alt="GPU processes">
 
 ## Settings
 
-Click the gear in the upper-right corner to choose English, Russian or Ukrainian, switch between dark, light and system themes, or change compact mode and startup preferences.
+Click the gear in the upper-right corner or, in the classic theme, **Settings** at the bottom. Here you can choose English, Russian or Ukrainian, pick a theme, turn on compact mode and change startup preferences.
 
-**On battery** temporarily switches profiles. Reconnecting AC restores your previous settings. **Tray icon** can show temperature, power draw or utilization.
+**Modern theme** comes in dark and light and shows the key readings in large type. **Classic theme** is gray and shows all sensors and processes at once. Both have the same functions.
 
-**Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off leaves startup and battery profiles unchanged.
+**On battery** temporarily switches profiles. Reconnecting AC restores your previous clock limits. **Tray icon** can show temperature, power draw or utilization as green digits, in the style of ThrottleStop. The normal icon returns when the GPU sleeps.
+
+**Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off does not affect startup or the battery profile.
 
 <img src="screenshots/settings-en.png" width="600" alt="Settings">
 
 ### Compact mode · Light theme
 
+A narrow single-column window, shown here in the modern theme. The classic theme has [its own compact view](#classic-theme).
+
 <img src="screenshots/compact-en.png" width="400" alt="Compact mode · Light theme">
+
+### Classic theme
+
+A gray window in the style of ThrottleStop. To turn it on, select **Gray** under **Classic theme** in Settings.
+
+The table lists eight sensors with current, minimum, average and maximum values. Profiles and limits are on the left. **PerfCap Reason** and the power limit are below the table, followed by running processes.
+
+The bar along the bottom edge stays on every page and in compact mode. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
+
+<img src="screenshots/classic-en.png" width="620" alt="Classic theme">
+
+All settings fit on one page.
+
+<img src="screenshots/classic-settings-en.png" width="620" alt="Classic theme settings">
+
+The **About** page shows the same details as in the modern theme.
+
+<img src="screenshots/classic-info-en.png" width="620" alt="About page in the classic theme">
+
+In compact mode, everything is in a single column. The main page has no logo, and the process list has no **Folder** column.
+
+<img src="screenshots/classic-compact-en.png" width="420" alt="Compact mode in the classic theme">
 
 ## Updates
 
-**Check for updates automatically** is on by default. The app checks GitHub at startup and every 24 hours while running. Turn it off to use only **Check**. Click the tray notification to open Settings.
+**Check for updates automatically** is on by default. The app checks GitHub at startup and every 24 hours while running. If you turn it off, you can still check manually with **Check**. Click the tray notification to open Settings.
 
-**Update and restart** asks for confirmation before downloading the EXE. The app checks its size, SHA-256 digest and version, keeps the previous file alongside it as a `.bak` and restarts from the same path. If the new process cannot start, the app attempts to restore the backup. If the release has no verifiable EXE, use **Open GitHub**.
+When the app finds a new version, **Check** turns into **Update and restart**. Click it and confirm the EXE download. The app checks the file's size, SHA-256 digest and version, keeps the previous file alongside it as a `.bak` and restarts from the same path. If the new process cannot start, the app attempts to restore the backup. If the release has no verifiable EXE, use **Open GitHub** (**GitHub** in the classic theme). This button is always visible.
 
 <details>
 <summary>Show an example of an available update</summary>
 
-Version 1.0.6 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
+Version 1.0.8 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
-<img src="screenshots/update-en.png" width="600" alt="Show an example of an available update">
+<img src="screenshots/update-en.png" width="600" alt="Available update">
+
+The same page in the classic theme.
+
+<img src="screenshots/classic-update-en.png" width="620" alt="Available update in the classic theme">
 
 </details>
 
@@ -169,3 +220,5 @@ If you run into a problem, you can [ask me directly on GitHub](https://github.co
 ---
 
 This independent project is unaffiliated with Dell or NVIDIA.
+
+Licensed under [GPL-3.0](LICENSE). The bundled Inter fonts use the [SIL Open Font License 1.1](src/fonts/LICENSE.txt).

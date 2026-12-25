@@ -1,4 +1,4 @@
-# Builds the program with the C# compiler that ships with Windows. No other tools are needed.
+# Uses the C# compiler included in Windows
 $ErrorActionPreference = 'Stop'
 $fx = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $src = "$PSScriptRoot\src"
@@ -12,7 +12,7 @@ $binary = Join-Path $work 'PrecisionGpuControl.exe'
 New-Item -ItemType Directory -Path $work | Out-Null
 
 try {
-    # WPF looks up embedded fonts by assembly name.
+    # WPF finds embedded fonts by assembly name
     $writer = [System.Resources.ResourceWriter]::new($resources)
     try {
         foreach ($font in 'Inter-Regular.ttf', 'Inter-Medium.ttf', 'Inter-SemiBold.ttf', 'InterDisplay-Bold.ttf', 'LICENSE.txt') {
@@ -28,7 +28,7 @@ try {
         "-resource:$src\ui.xaml,ui.xaml", "-resource:$resources,PrecisionGpuControl.g.resources",
         "-win32icon:$src\icons\app.ico", "-win32manifest:$src\app.manifest", "-out:$binary")
     foreach ($i in 'app', 'on', 'off', 'on-sleep', 'off-sleep') { $opt += "-resource:$src\icons\$i.ico,$i.ico" }
-    & "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs" "$src\Monitor.cs" "$src\Updates.cs"
+    & "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs" "$src\Monitor.cs" "$src\Classic.cs" "$src\Usage.cs" "$src\Updates.cs"
     if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 
     Move-Item -LiteralPath $binary -Force -Destination $target
