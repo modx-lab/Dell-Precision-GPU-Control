@@ -4,7 +4,7 @@
 
 Make your Dell Precision laptop run cooler by capping its NVIDIA GPU clock speeds. Pick a ready-made mode or set your own core and memory limits. The app can switch to another mode on battery power. It also shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU.
 
-<img src="screenshots/main-en.png" width="600" alt="Main window">
+<img src="screenshots/main-en-1.0.8.png" width="600" alt="Main window">
 
 *The main window shows Balanced. The compact view shows Quiet. Readings and running processes are examples.*
 
@@ -92,7 +92,7 @@ Click **About** at the bottom of the window. The page shows the laptop's process
 
 **Copy information** copies the app name and version and the laptop and GPU details to the clipboard. Review the text before sharing it.
 
-<img src="screenshots/info-en.png" width="600" alt="Laptop and GPU information">
+<img src="screenshots/info-en-1.0.8.png" width="600" alt="Laptop and GPU information">
 
 ### GPU processes
 
@@ -108,23 +108,23 @@ Click **Settings** at the bottom of the window. Here you can choose English, Rus
 
 **Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off does not affect startup or the battery profile.
 
-<img src="screenshots/settings-en.png" width="600" alt="Settings">
+<img src="screenshots/settings-en-1.0.8.png" width="600" alt="Settings">
 
 ### Themes
 
 **Modern dark** is shown at the top of this page. **Modern light** has the same layout on a white background.
 
-<img src="screenshots/main-light-en.png" width="600" alt="Modern light theme">
+<img src="screenshots/main-light-en-1.0.8.png" width="600" alt="Modern light theme">
 
 #### Classic theme
 
 A gray window in the style of ThrottleStop, with standard Windows buttons and check boxes.
 
-<img src="screenshots/classic-en.png" width="600" alt="Classic theme">
+<img src="screenshots/classic-en-1.0.8.png" width="600" alt="Classic theme">
 
 The **Settings** and **About** pages are laid out the same way in every theme.
 
-<img src="screenshots/classic-settings-en.png" width="600" alt="Classic theme settings">
+<img src="screenshots/classic-settings-en-1.0.8.png" width="600" alt="Classic theme settings">
 
 The bar along the bottom edge stays on every page. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
 
@@ -132,7 +132,7 @@ The bar along the bottom edge stays on every page. It shows the laptop model, RA
 
 A narrow single-column window, available in every theme. The main page has no logo, and the process list has no **Folder** column.
 
-<img src="screenshots/compact-en.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en.png" width="380" alt="Compact mode, classic theme">
+<img src="screenshots/compact-en-1.0.8.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.8.png" width="380" alt="Compact mode, classic theme">
 
 ## Updates
 
@@ -145,7 +145,7 @@ When the app finds a new version, **Check** turns into **Update and restart**. C
 
 Version 1.0.9 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
-<img src="screenshots/update-en.png" width="600" alt="Available update">
+<img src="screenshots/update-en-1.0.8.png" width="600" alt="Available update">
 
 </details>
 
