@@ -1,10 +1,10 @@
-# Dell Precision GPU Control [v1.0.8](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.8)
+# Dell Precision GPU Control [v1.0.9](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.9)
 
 **Русский** · [English](README.md) · [Українська](README.uk.md) · [Скачать для Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
-Программа ограничивает частоты видеокарты NVIDIA, чтобы ноутбук Dell Precision меньше грелся. Выберите готовый режим или задайте свои пределы для ядра и видеопамяти. При работе от батареи программа может сама включать другой режим. В окне видны температуры, потребляемая мощность, причина ограничения частоты и программы, которые используют видеокарту.
+Программа ограничивает частоты видеокарты NVIDIA, чтобы ноутбук Dell Precision меньше грелся. Выберите готовый режим или задайте свои пределы для ядра и видеопамяти. На [Dell XPS](#модели-dell-xps-варианты-видеокарт-и-руководства) она тоже может работать. При работе от батареи программа может сама включать другой режим. В окне видны температуры, потребляемая мощность, причина ограничения частоты и программы, которые используют видеокарту.
 
-<img src="screenshots/main-ru-1.0.8.png" width="600" alt="Главное окно">
+<img src="screenshots/main-ru-1.0.9.png" width="600" alt="Главное окно">
 
 *В главном окне выбран режим «Средний», в компактном «Тихий». Показания датчиков и процессы приведены для примера.*
 
@@ -92,7 +92,7 @@
 
 Кнопка **«Скопировать информацию»** копирует в буфер обмена название и версию программы, сведения о ноутбуке и видеокарте. Проверьте текст, прежде чем кому-то его отправлять.
 
-<img src="screenshots/info-ru-1.0.8.png" width="600" alt="Сведения о ноутбуке и видеокарте">
+<img src="screenshots/info-ru-1.0.9.png" width="600" alt="Сведения о ноутбуке и видеокарте">
 
 ### Процессы на видеокарте
 
@@ -108,23 +108,23 @@
 
 **«Восстанавливать ограничения»** включено по умолчанию. После сна Windows или восстановления связи с драйвером программа ждёт пробуждения видеокарты и повторно применяет пределы частот. Отключение этой функции не влияет на автозапуск и профиль батареи.
 
-<img src="screenshots/settings-ru-1.0.8.png" width="600" alt="Настройки">
+<img src="screenshots/settings-ru-1.0.9.png" width="600" alt="Настройки">
 
 ### Темы
 
 **«Модерн тёмная»** показана в начале страницы. **«Модерн светлая»** устроена так же, но на белом фоне.
 
-<img src="screenshots/main-light-ru-1.0.8.png" width="600" alt="Тема «Модерн светлая»">
+<img src="screenshots/main-light-ru-1.0.9.png" width="600" alt="Тема «Модерн светлая»">
 
 #### Классическая тема
 
 Серое окно в духе ThrottleStop с обычными кнопками и флажками Windows.
 
-<img src="screenshots/classic-ru-1.0.8.png" width="600" alt="Классическая тема">
+<img src="screenshots/classic-ru-1.0.9.png" width="600" alt="Классическая тема">
 
 Страницы **«Настройки»** и **«О программе»** устроены одинаково во всех темах.
 
-<img src="screenshots/classic-settings-ru-1.0.8.png" width="600" alt="Настройки в классической теме">
+<img src="screenshots/classic-settings-ru-1.0.9.png" width="600" alt="Настройки в классической теме">
 
 Полоска у нижнего края окна есть на всех страницах. В ней видны модель ноутбука, объём ОЗУ, видеокарта с объёмом её памяти и питание: от сети или от батареи с уровнем заряда.
 
@@ -132,7 +132,7 @@
 
 Узкое окно в один столбец, доступно во всех темах. На главной нет логотипа, а в таблице процессов нет столбца с папкой.
 
-<img src="screenshots/compact-ru-1.0.8.png" width="380" alt="Компактный режим, тема «Модерн светлая»"> <img src="screenshots/classic-compact-ru-1.0.8.png" width="380" alt="Компактный режим, классическая тема">
+<img src="screenshots/compact-ru-1.0.9.png" width="380" alt="Компактный режим, тема «Модерн светлая»"> <img src="screenshots/classic-compact-ru-1.0.9.png" width="380" alt="Компактный режим, классическая тема">
 
 ## Обновления
 
@@ -143,9 +143,9 @@
 <details>
 <summary>Показать пример доступного обновления</summary>
 
-Версия 1.0.9 на снимке приведена для примера. Перед заменой программа покажет путь к EXE и запросит подтверждение.
+Версия 1.0.10 на снимке приведена для примера. Перед заменой программа покажет путь к EXE и запросит подтверждение.
 
-<img src="screenshots/update-ru-1.0.8.png" width="600" alt="Доступное обновление">
+<img src="screenshots/update-ru-1.0.9.png" width="600" alt="Доступное обновление">
 
 </details>
 
@@ -193,6 +193,26 @@
 | [7760](https://www.dell.com/support/product-details/en-us/product/precision-17-7760-laptop/resources/manuals) | T1200, RTX A3000, RTX A4000, RTX A5000 |
 | [7770](https://www.dell.com/support/product-details/en-us/product/precision-17-7770-laptop/resources/manuals) | RTX A1000, RTX A3000, RTX A4500, RTX A5500, GeForce RTX 3080 Ti |
 | [7780](https://www.dell.com/support/product-details/en-us/product/precision-17-7780-laptop/resources/manuals) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada |
+
+### Модели Dell XPS, варианты видеокарт и руководства
+
+На XPS программа не проверялась. В ней нет привязки к модели ноутбука, поэтому она может работать, если драйвер NVIDIA принимает нужные команды. На XPS 15 9560 и 9570 с архитектурой Pascal ограничение частоты может быть недоступно. Версии без видеокарты NVIDIA не подходят.
+
+| Dell XPS | Варианты видеокарт NVIDIA |
+| --- | --- |
+| [14 9440](https://www.dell.com/support/product-details/en-us/product/xps-14-9440-laptop/resources/manuals) | GeForce RTX 4050 |
+| [15 7590](https://www.dell.com/support/product-details/en-us/product/xps-15-7590-laptop/resources/manuals) | GeForce GTX 1650 |
+| [15 9500](https://www.dell.com/support/product-details/en-us/product/xps-15-9500-laptop/resources/manuals) | GeForce GTX 1650 Ti |
+| [15 9510](https://www.dell.com/support/product-details/en-us/product/xps-15-9510-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3050 Ti |
+| [15 9520](https://www.dell.com/support/product-details/en-us/product/xps-15-9520-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3050 Ti |
+| [15 9530](https://www.dell.com/support/product-details/en-us/product/xps-15-9530-laptop/resources/manuals) | GeForce RTX 4050, GeForce RTX 4060, GeForce RTX 4070 |
+| [15 9560](https://www.dell.com/support/product-details/en-us/product/xps-15-9560-laptop/resources/manuals) | GeForce GTX 1050 |
+| [15 9570](https://www.dell.com/support/product-details/en-us/product/xps-15-9570-laptop/resources/manuals) | GeForce GTX 1050, GeForce GTX 1050 Ti |
+| [16 9640](https://www.dell.com/support/product-details/en-us/product/xps-16-9640-laptop/resources/manuals) | GeForce RTX 4050, GeForce RTX 4060, GeForce RTX 4070 |
+| [17 9700](https://www.dell.com/support/product-details/en-us/product/xps-17-9700-laptop/resources/manuals) | GeForce GTX 1650 Ti, GeForce RTX 2060 |
+| [17 9710](https://www.dell.com/support/product-details/en-us/product/xps-17-9710-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3060 |
+| [17 9720](https://www.dell.com/support/product-details/en-us/product/xps-17-9720-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3060 |
+| [17 9730](https://www.dell.com/support/product-details/en-us/product/xps-17-9730-laptop/resources/manuals) | GeForce RTX 4050, GeForce RTX 4060, GeForce RTX 4070, GeForce RTX 4080 |
 
 ## Удаление
 

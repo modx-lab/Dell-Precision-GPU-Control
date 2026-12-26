@@ -1,10 +1,10 @@
-# Dell Precision GPU Control [v1.0.8](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.8)
+# Dell Precision GPU Control [v1.0.9](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.9)
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
-Make your Dell Precision laptop run cooler by capping its NVIDIA GPU clock speeds. Pick a ready-made mode or set your own core and memory limits. The app can switch to another mode on battery power. It also shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU.
+Make your Dell Precision laptop run cooler by capping its NVIDIA GPU clock speeds. Pick a ready-made mode or set your own core and memory limits. It may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops. The app can switch to another mode on battery power. It also shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU.
 
-<img src="screenshots/main-en-1.0.8.png" width="600" alt="Main window">
+<img src="screenshots/main-en-1.0.9.png" width="600" alt="Main window">
 
 *The main window shows Balanced. The compact view shows Quiet. Readings and running processes are examples.*
 
@@ -92,7 +92,7 @@ Click **About** at the bottom of the window. The page shows the laptop's process
 
 **Copy information** copies the app name and version and the laptop and GPU details to the clipboard. Review the text before sharing it.
 
-<img src="screenshots/info-en-1.0.8.png" width="600" alt="Laptop and GPU information">
+<img src="screenshots/info-en-1.0.9.png" width="600" alt="Laptop and GPU information">
 
 ### GPU processes
 
@@ -108,23 +108,23 @@ Click **Settings** at the bottom of the window. Here you can choose English, Rus
 
 **Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off does not affect startup or the battery profile.
 
-<img src="screenshots/settings-en-1.0.8.png" width="600" alt="Settings">
+<img src="screenshots/settings-en-1.0.9.png" width="600" alt="Settings">
 
 ### Themes
 
 **Modern dark** is shown at the top of this page. **Modern light** has the same layout on a white background.
 
-<img src="screenshots/main-light-en-1.0.8.png" width="600" alt="Modern light theme">
+<img src="screenshots/main-light-en-1.0.9.png" width="600" alt="Modern light theme">
 
 #### Classic theme
 
 A gray window in the style of ThrottleStop, with standard Windows buttons and check boxes.
 
-<img src="screenshots/classic-en-1.0.8.png" width="600" alt="Classic theme">
+<img src="screenshots/classic-en-1.0.9.png" width="600" alt="Classic theme">
 
 The **Settings** and **About** pages are laid out the same way in every theme.
 
-<img src="screenshots/classic-settings-en-1.0.8.png" width="600" alt="Classic theme settings">
+<img src="screenshots/classic-settings-en-1.0.9.png" width="600" alt="Classic theme settings">
 
 The bar along the bottom edge stays on every page. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
 
@@ -132,7 +132,7 @@ The bar along the bottom edge stays on every page. It shows the laptop model, RA
 
 A narrow single-column window, available in every theme. The main page has no logo, and the process list has no **Folder** column.
 
-<img src="screenshots/compact-en-1.0.8.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.8.png" width="380" alt="Compact mode, classic theme">
+<img src="screenshots/compact-en-1.0.9.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.9.png" width="380" alt="Compact mode, classic theme">
 
 ## Updates
 
@@ -143,9 +143,9 @@ When the app finds a new version, **Check** turns into **Update and restart**. C
 <details>
 <summary>Show an example of an available update</summary>
 
-Version 1.0.9 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
+Version 1.0.10 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
-<img src="screenshots/update-en-1.0.8.png" width="600" alt="Available update">
+<img src="screenshots/update-en-1.0.9.png" width="600" alt="Available update">
 
 </details>
 
@@ -193,6 +193,26 @@ Only the Precision 5560 with RTX A2000 has been tested. Select a model number to
 | [7760](https://www.dell.com/support/product-details/en-us/product/precision-17-7760-laptop/resources/manuals) | T1200, RTX A3000, RTX A4000, RTX A5000 |
 | [7770](https://www.dell.com/support/product-details/en-us/product/precision-17-7770-laptop/resources/manuals) | RTX A1000, RTX A3000, RTX A4500, RTX A5500, GeForce RTX 3080 Ti |
 | [7780](https://www.dell.com/support/product-details/en-us/product/precision-17-7780-laptop/resources/manuals) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada |
+
+### Dell XPS models, GPU options and manuals
+
+The app has not been tested on XPS laptops. It is not tied to a laptop model, so it may work if the NVIDIA driver accepts the required commands. Clock limits may be unavailable on the Pascal-based XPS 15 9560 and 9570. Configurations without an NVIDIA GPU are not supported.
+
+| Dell XPS | NVIDIA GPU options |
+| --- | --- |
+| [14 9440](https://www.dell.com/support/product-details/en-us/product/xps-14-9440-laptop/resources/manuals) | GeForce RTX 4050 |
+| [15 7590](https://www.dell.com/support/product-details/en-us/product/xps-15-7590-laptop/resources/manuals) | GeForce GTX 1650 |
+| [15 9500](https://www.dell.com/support/product-details/en-us/product/xps-15-9500-laptop/resources/manuals) | GeForce GTX 1650 Ti |
+| [15 9510](https://www.dell.com/support/product-details/en-us/product/xps-15-9510-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3050 Ti |
+| [15 9520](https://www.dell.com/support/product-details/en-us/product/xps-15-9520-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3050 Ti |
+| [15 9530](https://www.dell.com/support/product-details/en-us/product/xps-15-9530-laptop/resources/manuals) | GeForce RTX 4050, GeForce RTX 4060, GeForce RTX 4070 |
+| [15 9560](https://www.dell.com/support/product-details/en-us/product/xps-15-9560-laptop/resources/manuals) | GeForce GTX 1050 |
+| [15 9570](https://www.dell.com/support/product-details/en-us/product/xps-15-9570-laptop/resources/manuals) | GeForce GTX 1050, GeForce GTX 1050 Ti |
+| [16 9640](https://www.dell.com/support/product-details/en-us/product/xps-16-9640-laptop/resources/manuals) | GeForce RTX 4050, GeForce RTX 4060, GeForce RTX 4070 |
+| [17 9700](https://www.dell.com/support/product-details/en-us/product/xps-17-9700-laptop/resources/manuals) | GeForce GTX 1650 Ti, GeForce RTX 2060 |
+| [17 9710](https://www.dell.com/support/product-details/en-us/product/xps-17-9710-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3060 |
+| [17 9720](https://www.dell.com/support/product-details/en-us/product/xps-17-9720-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3060 |
+| [17 9730](https://www.dell.com/support/product-details/en-us/product/xps-17-9730-laptop/resources/manuals) | GeForce RTX 4050, GeForce RTX 4060, GeForce RTX 4070, GeForce RTX 4080 |
 
 ## Uninstall
 

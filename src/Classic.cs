@@ -49,10 +49,10 @@ partial class Ui
         Profiles("c", narrow);
         // Высота окна как в теме «Модерн»
         F<RowDefinition>("cTop").MinHeight = narrow ? 0 : F<StackPanel>("MemoryRow").Visibility == Visibility.Visible ? 433.7 : 390;
-        F<DockPanel>("cProcBox").Height = narrow ? 175 : 160;
-        F<Grid>("cRight").MinHeight = narrow ? 386 : 0;
+        F<DockPanel>("cProcBox").Height = 29 + 25 * 3;
+        F<Grid>("cRight").MinHeight = narrow ? 420 : 0;
         F<StackPanel>("cLogo").Visibility = Show(!narrow);
-        win.Resources["cProcName"] = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(126);
+        win.Resources["cProcName"] = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(106);
         win.Resources["cProcDir"] = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
     }
 }

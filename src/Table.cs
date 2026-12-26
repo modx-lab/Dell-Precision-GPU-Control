@@ -15,7 +15,7 @@ partial class Ui
     void SetupTable(int kind, Grid table)
     {
         bool modern = kind == 0;
-        for (int i = 0; i < 5; i++) table.ColumnDefinitions.Add(new ColumnDefinition { Width = i == 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(modern ? i == 1 ? 52 : i == 4 ? 60 : 46 : i == 1 ? 50 : 44) });
+        for (int i = 0; i < 5; i++) table.ColumnDefinitions.Add(new ColumnDefinition { Width = i == 0 ? new GridLength(modern ? 124 : 112) : new GridLength(modern ? i == 1 ? 52 : i == 4 ? 60 : 46 : i == 1 ? 50 : 44, GridUnitType.Star) });
         for (int r = 0; r < 9; r++)
         {
             table.RowDefinitions.Add(r == 0 ? new RowDefinition { Height = modern ? GridLength.Auto : new GridLength(25) } : new RowDefinition { MinHeight = modern ? 24 : 23 });

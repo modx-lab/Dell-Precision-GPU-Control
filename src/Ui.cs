@@ -120,7 +120,7 @@ partial class Ui
     }
 
     // Раскладки: 0 обычная, 1 узкая
-    static readonly double[] Widths = { 662, 418 };
+    static readonly double[] Widths = { 638, 418 };
     Grid Home { get { return F<Grid>(Classic ? "cMain" : "Main"); } }
     readonly double[] heights = new double[2];
     WindowState last = WindowState.Normal;
@@ -145,9 +145,9 @@ partial class Ui
         Place("Left", narrow ? 1 : 0, 0, narrow ? 12 : 0); Place("Right", 0, narrow ? 0 : 2, 0);
         F<StackPanel>("LogoBox").Visibility = Show(!narrow);
         Profiles("", narrow);
-        win.Resources["ProcName"] = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(126);
+        win.Resources["ProcName"] = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(106);
         win.Resources["ProcDir"] = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
-        F<DockPanel>("ProcBox").Height = 30 + 26 * (narrow ? 4 : 5);
+        F<DockPanel>("ProcBox").Height = 32 + 24 * 3;
         foreach (string name in new[] { "Gear", "Info", "Reset" }) F<Button>(name).FontSize = narrow ? 11 : 13;
     }
 
@@ -170,7 +170,7 @@ partial class Ui
     void Columns(string name, bool narrow, double left, double gap, bool share = false)
     {
         var columns = F<Grid>(name).ColumnDefinitions;
-        columns[0].Width = narrow ? new GridLength(1, GridUnitType.Star) : share ? new GridLength(0.88, GridUnitType.Star) : new GridLength(left);
+        columns[0].Width = narrow ? new GridLength(1, GridUnitType.Star) : share ? new GridLength(0.82, GridUnitType.Star) : new GridLength(left);
         columns[1].Width = new GridLength(narrow ? 0 : gap);
         columns[2].Width = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
     }
@@ -237,7 +237,6 @@ partial class Ui
     readonly StackPanel controls;
     readonly DispatcherTimer timer = new DispatcherTimer();
     readonly WF.NotifyIcon tray = new WF.NotifyIcon();
-    readonly WF.ToolStripItem mQuiet, mMid;
     readonly System.Drawing.Icon iconOn = Tray("on.ico"), iconOff = Tray("off.ico"), iconOnSleep = Tray("on-sleep.ico"), iconOffSleep = Tray("off-sleep.ico");
     // Выполняется команда
     bool working, boosting, starting;
@@ -293,6 +292,8 @@ partial class Ui
         }
         CheckBox small = F<CheckBox>("Compact");
         small.IsChecked = compact = Sys.Read("Compact", 0) == 1;
+        // Высота окна сразу как после опроса карты
+        F<StackPanel>("MemoryRow").Visibility = Show(Sys.Read("MemoryRow", 1) == 1);
         Resize();
         small.Click += delegate { compact = small.IsChecked == true; Resize(); try { Sys.Write("Compact", compact ? 1 : 0); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
         Options();
@@ -342,12 +343,8 @@ partial class Ui
         WF.ContextMenuStrip m = new WF.ContextMenuStrip();
         WF.ToolStripItem mOpen = m.Items.Add("", null, delegate { Open(); });
         m.Items.Add(new WF.ToolStripSeparator());
-        mQuiet = m.Items.Add("", null, delegate { SetLimit(fQuiet); });
-        mMid = m.Items.Add("", null, delegate { SetLimit(fMid); });
-        WF.ToolStripItem mFull = m.Items.Add("", null, delegate { SetLimit(0); });
-        m.Items.Add(new WF.ToolStripSeparator());
         WF.ToolStripItem mExit = m.Items.Add("", null, delegate { Quit(); });
-        texts.Add(delegate { mOpen.Text = L.T("Открыть"); mFull.Text = L.T("Стандартный, без ограничений"); mExit.Text = L.T("Выход"); });
+        texts.Add(delegate { mOpen.Text = L.T("Показать"); mExit.Text = L.T("Выход"); });
         tray.ContextMenuStrip = m;
         tray.MouseClick += delegate(object s, WF.MouseEventArgs e) { if (e.Button == WF.MouseButtons.Left) Open(); };
 
@@ -423,14 +420,6 @@ partial class Ui
         F<Button>("Reset").ToolTip = L.T("Сбросить мин., сред. и макс.");
         Pages();
         F<TextBlock>("QuietText").Text = fQuiet.ToString(); F<TextBlock>("MidText").Text = fMid.ToString(); F<TextBlock>("FullText").Text = L.T("без предела");
-        mQuiet.Text = L.T("Тихий, до ") + fQuiet + L.T(" МГц"); mMid.Text = L.T("Средний, до ") + fMid + L.T(" МГц");
-        if (steps.Length > 1)
-        {
-            string value = presetMemory == 0 ? L.T("Авто") : presetMemory.ToString();
-            string suffix = " · VRAM " + value + (presetMemory == 0 ? "" : L.T(" МГц"));
-            mQuiet.Text += suffix;
-            mMid.Text += suffix;
-        }
         F<TextBlock>("AutoSize").Text = L.T("В области уведомлений, с пределом частоты ") + "0000" + L.T(" МГц");
         if (Sys.Laptop.Length > 0) { laptop.Text = Sys.Laptop; gpu.Text = found ? Sys.Gpu : L.T("Видеокарта NVIDIA не обнаружена"); }
         UpdateBoost(); ShowStats(); UpdateStatus(); ShowPrograms(programs); Fit(true);
@@ -477,13 +466,17 @@ partial class Ui
         {
             presetMemory = Sys.PresetMemory(steps);
             memory.Maximum = steps.Length - 1;
-            F<StackPanel>("MemoryRow").Visibility = Visibility.Visible;
         }
         syncing = true; custom.Maximum = Sys.MaxClock; syncing = false;
         SetSliders((fQuiet + fMid) / 2 / 25 * 25, 0);
         F<Button>("Reset").IsEnabled = found;
         Relabel();
-        if (compact || (steps.Length > 1 && win.IsVisible)) Resize();
+        if ((F<StackPanel>("MemoryRow").Visibility == Visibility.Visible) != (steps.Length > 1))
+        {
+            F<StackPanel>("MemoryRow").Visibility = Show(steps.Length > 1);
+            if (found) SaveOption("MemoryRow", steps.Length > 1 ? 1 : 0);
+            Resize();
+        }
         bool want = Sys.Read("Autostart", 1) != 0;
         auto.IsChecked = want; UpdateStatus();
         if (want) await SetAuto(true);
@@ -532,7 +525,7 @@ partial class Ui
     {
         if (working) { queued = mhz; queuedMemory = mem; return; }
         if (!automatic) { restorePending = false; resumeAttempts = 0; }
-        working = true; Hold(true); tray.ContextMenuStrip.Enabled = false;
+        working = true; Hold(true);
         lastClock = mhz; lastMemory = mem;
         int applied = 0;
         bool success = false;
@@ -571,7 +564,7 @@ partial class Ui
         }
         catch (Exception e) { msg = L.T("Не удалось сохранить параметр: ") + e.Message; }
         Say(msg);
-        working = false; Hold(false); tray.ContextMenuStrip.Enabled = true;
+        working = false; Hold(false);
         if (queued >= 0) { int q = queued; queued = -1; await Apply(q, queuedMemory); return; }
         UpdateStatus();
     }
