@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 // Таблица датчиков и строки, общие для всех тем
 partial class Ui
@@ -18,7 +19,7 @@ partial class Ui
         for (int i = 0; i < 5; i++) table.ColumnDefinitions.Add(new ColumnDefinition { Width = i == 0 ? new GridLength(modern ? 124 : 112) : new GridLength(modern ? i == 1 ? 52 : i == 4 ? 60 : 46 : i == 1 ? 50 : 44, GridUnitType.Star) });
         for (int r = 0; r < 9; r++)
         {
-            table.RowDefinitions.Add(r == 0 ? new RowDefinition { Height = modern ? GridLength.Auto : new GridLength(25) } : new RowDefinition { MinHeight = modern ? 24 : 23 });
+            table.RowDefinitions.Add(r == 0 ? new RowDefinition { Height = modern ? GridLength.Auto : new GridLength(25) } : new RowDefinition { MinHeight = modern ? 21.25 : 23 });
             if (modern)
             {
                 Border line = new Border { BorderThickness = new Thickness(0, 1, 0, 0) };
@@ -59,12 +60,38 @@ partial class Ui
             }
             table[Array.IndexOf(Rows, iTemp) + 1, 1].SetResourceReference(TextBlock.ForegroundProperty, !asleep && now[iTemp] >= HotLine ? "Bad" : "Fg");
         }
-        string name = Sys.Gpu.Replace(" Laptop GPU", ""), mhz = asleep || double.IsNaN(now[iCore]) ? "" : L.T(" МГц");
-        F<HeaderedContentControl>("cGpu").Header = found ? name : "NVIDIA";
-        F<TextBlock>("GpuName").Text = found ? name : initialized ? L.T("Видеокарта NVIDIA не обнаружена") : "NVIDIA";
-        F<TextBlock>("Live").Text = mhz.Length == 0 ? "—" : Now(iCore) + " / " + Now(iMemory) + mhz;
-        ClassicSummary();
+        ShowSummary(); ShowState();
         F<TextBlock>("Watts").Text = F<TextBlock>("cWatts").Text = !asleep && watts > 0 ? Fmt(watts, L.T("Вт")) : "—";
+    }
+    // Блок видеокарты, одинаковый во всех темах
+    void ShowSummary()
+    {
+        bool live = found && Source != "—";
+        foreach (string prefix in new[] { "", "c" })
+        {
+            F<HeaderedContentControl>(prefix + "Gpu").Header = found ? Sys.Gpu.Replace(" Laptop GPU", "") : "NVIDIA";
+            F<TextBlock>(prefix + "Temp").Text = live ? Fmt(currentTemp, "°C") : "—";
+            F<TextBlock>(prefix + "HotSpot").Text = live ? Fmt(hotSpot, "°C") : "—";
+            F<TextBlock>(prefix + "Live").Text = live ? Fmt(currentPower, L.T("Вт")) : "—";
+            F<TextBlock>(prefix + "CoreNow").Text = live ? Fmt(now[iCore], L.T("МГц")) : "—";
+            F<TextBlock>(prefix + "MemoryNow").Text = live ? Fmt(now[iMemory], L.T("МГц")) : "—";
+        }
+    }
+    // Состояние видеокарты во всех темах
+    void ShowState()
+    {
+        bool known = found && (asleep || Source != "—"), lost = !found && initialized;
+        bool hot = !asleep && activity == "Перегрев", rest = asleep || activity == "Простой";
+        string text = known ? L.T(asleep ? "Режим ожидания" : activity) : lost ? L.T("Не обнаружена") : "—";
+        string color = lost || known && hot ? "Bad" : !known || rest ? "Dim" : "Fg";
+        foreach (string prefix in new[] { "", "c" })
+        {
+            TextBlock ico = F<TextBlock>(prefix + "PowerIco"), label = F<TextBlock>(prefix + "PowerText");
+            ico.Visibility = Show(known); ico.Text = asleep ? "\uE708" : "\uEA3B"; ico.FontSize = asleep ? 11 : 7;
+            label.Text = text;
+            label.SetResourceReference(TextBlock.ForegroundProperty, color);
+            if (color == "Fg") ico.Foreground = Brushes.MediumSeaGreen; else ico.SetResourceReference(TextBlock.ForegroundProperty, color);
+        }
     }
     string Now(int i) { return Cell(asleep ? double.NaN : now[i], i); }
 

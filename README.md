@@ -1,10 +1,10 @@
-# Dell Precision GPU Control v1.0.11
+# Dell Precision GPU Control v1.0.12
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
 Make your Dell Precision laptop run cooler by capping its NVIDIA GPU clock speeds. Pick a ready-made mode or set your own core and memory limits. It may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops. The app can switch to another mode on battery power. It also shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU.
 
-<img src="screenshots/main-en-1.0.11.png" width="600" alt="Main window">
+<img src="screenshots/main-en-1.0.12.png" width="600" alt="Main window">
 
 *The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.*
 
@@ -43,7 +43,7 @@ On other GPUs, the limits depend on the clocks reported by the driver. **Quiet**
 
 **Base and Boost** mark reference core clocks for the matched laptop and GPU. Hover over the slider if only ticks are visible. Missing or out-of-range values are omitted. The markers do not change your limits.
 
-Base and Boost come from the driver via NVAPI when available. The offline database provides fallback values. In the classic theme, the top panel shows GPU and Hot Spot temperatures, power draw and current core and memory clocks.
+Base and Boost come from the driver via NVAPI when available. The offline database provides fallback values.
 
 **Power limit.** The **Reduced power limit** switch disables Dynamic Boost independently of the selected mode. On the test GPU, the limit dropped from 45 W to 40 W. To remove both clock limits and restore Dynamic Boost, select **Standard** and turn the switch off.
 
@@ -57,11 +57,13 @@ On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/work
 
 ## Monitoring
 
+The GPU panel at the top looks the same in every theme. It shows GPU and Hot Spot temperatures, power draw and the current core and VRAM clocks.
+
 On supported systems, the app reads GPU sensors directly through the NVIDIA Management Library (NVML). After the first reading, refreshing the tray icon no longer starts `nvidia-smi`. With the main window open, the app still uses `nvidia-smi` for the process list and power limit. If NVML cannot provide the required readings, the app automatically falls back to `nvidia-smi` and retries NVML after one minute.
 
 Invalid sensor readings are excluded from the minimum, average and maximum. A power limit such as 5001 W appears as a dash. The app never substitutes a reference rating for the current driver limit.
 
-The table lists eight sensors with current, minimum, average and maximum values. The GPU status at the top is **Standby**, **Idle** or **Active**. In standby, the **Now** column shows dashes, and the minimum, average and maximum stay visible.
+The table lists eight sensors with current, minimum, average and maximum values. The **Status** row below the table shows **Standby**, **Idle**, **Active** or **Thermal throttling**. In standby, the **Now** column shows dashes, and the minimum, average and maximum stay visible.
 
 **Reset min/max** at the bottom of the window clears the minimum, average and maximum.
 
@@ -100,7 +102,7 @@ The [offline database](src/data/models.md) covers 118 configurations across 41 D
 
 **Copy diagnostics** puts an English report on the clipboard, including GPU and driver details, power limits and rejected values. The report excludes service tags, usernames, paths and running processes. Nothing is sent automatically. Review the report before sharing it.
 
-<img src="screenshots/info-en-1.0.11.png" width="600" alt="Laptop and GPU information">
+<img src="screenshots/info-en-1.0.12.png" width="600" alt="Laptop and GPU information">
 
 ### GPU processes
 
@@ -116,23 +118,23 @@ Click **Settings** at the bottom of the window. Here you can choose English, Rus
 
 **Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off does not affect startup or the battery profile.
 
-<img src="screenshots/settings-en-1.0.11.png" width="600" alt="Settings">
+<img src="screenshots/settings-en-1.0.12.png" width="600" alt="Settings">
 
 ### Themes
 
 **Modern dark** is shown at the top of this page. **Modern light** has the same layout on a white background.
 
-<img src="screenshots/main-light-en-1.0.11.png" width="600" alt="Modern light theme">
+<img src="screenshots/main-light-en-1.0.12.png" width="600" alt="Modern light theme">
 
 #### Classic theme
 
 A gray window in the style of ThrottleStop, with standard Windows buttons and check boxes.
 
-<img src="screenshots/classic-en-1.0.11.png" width="600" alt="Classic theme">
+<img src="screenshots/classic-en-1.0.12.png" width="600" alt="Classic theme">
 
 The **Settings** and **About** pages are laid out the same way in every theme.
 
-<img src="screenshots/classic-settings-en-1.0.11.png" width="600" alt="Classic theme settings">
+<img src="screenshots/classic-settings-en-1.0.12.png" width="600" alt="Classic theme settings">
 
 The bar along the bottom edge stays on every page. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
 
@@ -140,7 +142,7 @@ The bar along the bottom edge stays on every page. It shows the laptop model, RA
 
 A narrow single-column window, available in every theme. The main page has no logo, and the process list has no **Folder** column.
 
-<img src="screenshots/compact-en-1.0.11.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.11.png" width="380" alt="Compact mode, classic theme">
+<img src="screenshots/compact-en-1.0.12.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.12.png" width="380" alt="Compact mode, classic theme">
 
 ## Updates
 
@@ -151,9 +153,9 @@ When the app finds a new version, **Check** turns into **Update and restart**. C
 <details>
 <summary>Show an example of an available update</summary>
 
-Version 1.0.12 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
+Version 1.0.13 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
-<img src="screenshots/update-en-1.0.11.png" width="600" alt="Available update">
+<img src="screenshots/update-en-1.0.12.png" width="600" alt="Available update">
 
 </details>
 

@@ -6,6 +6,10 @@
   <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate>
    <Rectangle Margin="-3" RadiusX="10" RadiusY="10" Stroke="{DynamicResource FocusLine}" StrokeThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
   <Style x:Key="CardBox" TargetType="Border"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="{DynamicResource RCard}"/></Style>
+  <Style x:Key="Group" TargetType="HeaderedContentControl"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="HeaderedContentControl">
+   <Grid><Border Style="{StaticResource CardBox}" Margin="0,8,0,0" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+    <Grid Margin="14,0" HorizontalAlignment="Center" VerticalAlignment="Top"><Border Height="1" Margin="0,8,0,0" VerticalAlignment="Top" Background="{DynamicResource Card}"/>
+     <TextBlock Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" LineHeight="16" LineStackingStrategy="BlockLineHeight" FontWeight="SemiBold" Margin="6,0" TextTrimming="CharacterEllipsis"/></Grid></Grid></ControlTemplate></Setter.Value></Setter></Style>
   <Style x:Key="H1" TargetType="TextBlock"><Setter Property="LineHeight" Value="24"/><Setter Property="LineStackingStrategy" Value="BlockLineHeight"/><Setter Property="FontFamily" Value="{DynamicResource Display}"/><Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="Bold"/></Style>
   <Style x:Key="Title" TargetType="TextBlock"><Setter Property="LineHeight" Value="16"/><Setter Property="LineStackingStrategy" Value="BlockLineHeight"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
   <Style x:Key="Label" TargetType="TextBlock"><Setter Property="LineHeight" Value="16"/><Setter Property="LineStackingStrategy" Value="BlockLineHeight"/><Setter Property="FontWeight" Value="Medium"/></Style>
@@ -129,24 +133,28 @@
     <GeometryDrawing Brush="#2F63E8" Geometry="F1M11,8h6a3,3 0 0 1 3,3v6a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-6a3,3 0 0 1 3,-3z"/>
     <GeometryDrawing Brush="#E2E8F0" Geometry="F1M24,9h23a1,1 0 0 1 1,1v2a1,1 0 0 1 -1,1h-23a1,1 0 0 1 -1,-1v-2a1,1 0 0 1 1,-1z"/>
     <GeometryDrawing Brush="#5B8CFF" Geometry="F1M24,15h18a1,1 0 0 1 1,1v2a1,1 0 0 1 -1,1h-18a1,1 0 0 1 -1,-1v-2a1,1 0 0 1 1,-1z"/>
-    <GeometryDrawing Geometry="F1M9,26.5h45a2.5,2.5 0 0 1 2.5,2.5v10a2.5,2.5 0 0 1 -2.5,2.5h-45a2.5,2.5 0 0 1 -2.5,-2.5v-10a2.5,2.5 0 0 1 2.5,-2.5zM9,45.5h45a2.5,2.5 0 0 1 2.5,2.5v12a2.5,2.5 0 0 1 -2.5,2.5h-45a2.5,2.5 0 0 1 -2.5,-2.5v-12a2.5,2.5 0 0 1 2.5,-2.5zM63,8.5h52a2.5,2.5 0 0 1 2.5,2.5v7a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-7a2.5,2.5 0 0 1 2.5,-2.5zM63,24.5h52a2.5,2.5 0 0 1 2.5,2.5v33a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-33a2.5,2.5 0 0 1 2.5,-2.5zM8.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2zM47.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2zM85.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2z"><GeometryDrawing.Pen><Pen Brush="#33415C" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Geometry="F1M9,26.5h45a2.5,2.5 0 0 1 2.5,2.5v10a2.5,2.5 0 0 1 -2.5,2.5h-45a2.5,2.5 0 0 1 -2.5,-2.5v-10a2.5,2.5 0 0 1 2.5,-2.5zM9,45.5h45a2.5,2.5 0 0 1 2.5,2.5v12a2.5,2.5 0 0 1 -2.5,2.5h-45a2.5,2.5 0 0 1 -2.5,-2.5v-12a2.5,2.5 0 0 1 2.5,-2.5zM63,8.5h52a2.5,2.5 0 0 1 2.5,2.5v9a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-9a2.5,2.5 0 0 1 2.5,-2.5zM63,26.5h52a2.5,2.5 0 0 1 2.5,2.5v20a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-20a2.5,2.5 0 0 1 2.5,-2.5zM63,55.5h52a2.5,2.5 0 0 1 2.5,2.5v2a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-2a2.5,2.5 0 0 1 2.5,-2.5zM8.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2zM47.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2zM85.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2z"><GeometryDrawing.Pen><Pen Brush="#33415C" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#020618" Geometry="F1M74,6h30v4h-30z"/>
+    <GeometryDrawing Brush="#62748E" Geometry="F1M64,58.5h22v1h-22z"/>
     <GeometryDrawing Brush="#1D293D" Geometry="F1M12,30h39a2,2 0 0 1 2,2v4a2,2 0 0 1 -2,2h-39a2,2 0 0 1 -2,-2v-4a2,2 0 0 1 2,-2zM11,50h41a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-41a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM11,56h41a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-41a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1z"/>
     <GeometryDrawing Brush="#93C5FD" Geometry="F1M33.5,31h17a1.5,1.5 0 0 1 1.5,1.5v3a1.5,1.5 0 0 1 -1.5,1.5h-17a1.5,1.5 0 0 1 -1.5,-1.5v-3a1.5,1.5 0 0 1 1.5,-1.5z"/>
-    <GeometryDrawing Brush="#E2E8F0" Geometry="F1M11,50h20a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-20a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM11,56h30a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-30a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM65,13h24a1,1 0 0 1 1,1v1a1,1 0 0 1 -1,1h-24a1,1 0 0 1 -1,-1v-1a1,1 0 0 1 1,-1z"/>
-    <GeometryDrawing Brush="#3FB56F" Geometry="F1M111.5,13h0a1.5,1.5 0 0 1 1.5,1.5v0a1.5,1.5 0 0 1 -1.5,1.5h-0a1.5,1.5 0 0 1 -1.5,-1.5v-0a1.5,1.5 0 0 1 1.5,-1.5z"/>
-    <GeometryDrawing Geometry="F1M64 30h50M64 36h50M64 42h50M64 48h50M64 54h50"><GeometryDrawing.Pen><Pen Brush="#62748E" Thickness="1" DashCap="Flat"><Pen.DashStyle><DashStyle Dashes="13 5 6 5 6 5 6 5"/></Pen.DashStyle></Pen></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#E2E8F0" Geometry="F1M11,50h20a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-20a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM11,56h30a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-30a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM76,7h26v2.5h-26zM74,13h30v2h-30zM79,17h20v2h-20z"/>
+    <GeometryDrawing Brush="#3FB56F" Geometry="F1M111.5,57.5h0a1.5,1.5 0 0 1 1.5,1.5v0a1.5,1.5 0 0 1 -1.5,1.5h-0a1.5,1.5 0 0 1 -1.5,-1.5v-0a1.5,1.5 0 0 1 1.5,-1.5z"/>
+    <GeometryDrawing Geometry="F1M64 31h50M64 35h50M64 39h50M64 43h50M64 47h50"><GeometryDrawing.Pen><Pen Brush="#62748E" Thickness="1" DashCap="Flat"><Pen.DashStyle><DashStyle Dashes="13 5 6 5 6 5 6 5"/></Pen.DashStyle></Pen></GeometryDrawing.Pen></GeometryDrawing>
   </DrawingGroup></DrawingBrush.Drawing></DrawingBrush>
   <DrawingBrush x:Key="ArtLight"><DrawingBrush.Drawing><DrawingGroup>
     <GeometryDrawing Brush="#FFFFFF" Geometry="F1M0,0h124v76h-124z"/>
     <GeometryDrawing Brush="#2F63E8" Geometry="F1M11,8h6a3,3 0 0 1 3,3v6a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-6a3,3 0 0 1 3,-3z"/>
     <GeometryDrawing Brush="#0F172B" Geometry="F1M24,9h23a1,1 0 0 1 1,1v2a1,1 0 0 1 -1,1h-23a1,1 0 0 1 -1,-1v-2a1,1 0 0 1 1,-1z"/>
     <GeometryDrawing Brush="#2456D6" Geometry="F1M24,15h18a1,1 0 0 1 1,1v2a1,1 0 0 1 -1,1h-18a1,1 0 0 1 -1,-1v-2a1,1 0 0 1 1,-1z"/>
-    <GeometryDrawing Geometry="F1M9,26.5h45a2.5,2.5 0 0 1 2.5,2.5v10a2.5,2.5 0 0 1 -2.5,2.5h-45a2.5,2.5 0 0 1 -2.5,-2.5v-10a2.5,2.5 0 0 1 2.5,-2.5zM9,45.5h45a2.5,2.5 0 0 1 2.5,2.5v12a2.5,2.5 0 0 1 -2.5,2.5h-45a2.5,2.5 0 0 1 -2.5,-2.5v-12a2.5,2.5 0 0 1 2.5,-2.5zM63,8.5h52a2.5,2.5 0 0 1 2.5,2.5v7a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-7a2.5,2.5 0 0 1 2.5,-2.5zM63,24.5h52a2.5,2.5 0 0 1 2.5,2.5v33a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-33a2.5,2.5 0 0 1 2.5,-2.5zM8.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2zM47.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2zM85.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2z"><GeometryDrawing.Pen><Pen Brush="#CBD5E1" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Geometry="F1M9,26.5h45a2.5,2.5 0 0 1 2.5,2.5v10a2.5,2.5 0 0 1 -2.5,2.5h-45a2.5,2.5 0 0 1 -2.5,-2.5v-10a2.5,2.5 0 0 1 2.5,-2.5zM9,45.5h45a2.5,2.5 0 0 1 2.5,2.5v12a2.5,2.5 0 0 1 -2.5,2.5h-45a2.5,2.5 0 0 1 -2.5,-2.5v-12a2.5,2.5 0 0 1 2.5,-2.5zM63,8.5h52a2.5,2.5 0 0 1 2.5,2.5v9a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-9a2.5,2.5 0 0 1 2.5,-2.5zM63,26.5h52a2.5,2.5 0 0 1 2.5,2.5v20a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-20a2.5,2.5 0 0 1 2.5,-2.5zM63,55.5h52a2.5,2.5 0 0 1 2.5,2.5v2a2.5,2.5 0 0 1 -2.5,2.5h-52a2.5,2.5 0 0 1 -2.5,-2.5v-2a2.5,2.5 0 0 1 2.5,-2.5zM8.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2zM47.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2zM85.5,66.5h30a2,2 0 0 1 2,2v2a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-2a2,2 0 0 1 2,-2z"><GeometryDrawing.Pen><Pen Brush="#CBD5E1" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#FFFFFF" Geometry="F1M74,6h30v4h-30z"/>
+    <GeometryDrawing Brush="#90A1B9" Geometry="F1M64,58.5h22v1h-22z"/>
     <GeometryDrawing Brush="#E2E8F0" Geometry="F1M12,30h39a2,2 0 0 1 2,2v4a2,2 0 0 1 -2,2h-39a2,2 0 0 1 -2,-2v-4a2,2 0 0 1 2,-2zM11,50h41a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-41a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM11,56h41a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-41a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1z"/>
     <GeometryDrawing Brush="#1D4ED8" Geometry="F1M33.5,31h17a1.5,1.5 0 0 1 1.5,1.5v3a1.5,1.5 0 0 1 -1.5,1.5h-17a1.5,1.5 0 0 1 -1.5,-1.5v-3a1.5,1.5 0 0 1 1.5,-1.5z"/>
-    <GeometryDrawing Brush="#0F172B" Geometry="F1M11,50h20a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-20a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM11,56h30a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-30a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM65,13h24a1,1 0 0 1 1,1v1a1,1 0 0 1 -1,1h-24a1,1 0 0 1 -1,-1v-1a1,1 0 0 1 1,-1z"/>
-    <GeometryDrawing Brush="#3FB56F" Geometry="F1M111.5,13h0a1.5,1.5 0 0 1 1.5,1.5v0a1.5,1.5 0 0 1 -1.5,1.5h-0a1.5,1.5 0 0 1 -1.5,-1.5v-0a1.5,1.5 0 0 1 1.5,-1.5z"/>
-    <GeometryDrawing Geometry="F1M64 30h50M64 36h50M64 42h50M64 48h50M64 54h50"><GeometryDrawing.Pen><Pen Brush="#90A1B9" Thickness="1" DashCap="Flat"><Pen.DashStyle><DashStyle Dashes="13 5 6 5 6 5 6 5"/></Pen.DashStyle></Pen></GeometryDrawing.Pen></GeometryDrawing>
+    <GeometryDrawing Brush="#0F172B" Geometry="F1M11,50h20a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-20a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM11,56h30a1,1 0 0 1 1,1v0a1,1 0 0 1 -1,1h-30a1,1 0 0 1 -1,-1v-0a1,1 0 0 1 1,-1zM76,7h26v2.5h-26zM74,13h30v2h-30zM79,17h20v2h-20z"/>
+    <GeometryDrawing Brush="#3FB56F" Geometry="F1M111.5,57.5h0a1.5,1.5 0 0 1 1.5,1.5v0a1.5,1.5 0 0 1 -1.5,1.5h-0a1.5,1.5 0 0 1 -1.5,-1.5v-0a1.5,1.5 0 0 1 1.5,-1.5z"/>
+    <GeometryDrawing Geometry="F1M64 31h50M64 35h50M64 39h50M64 43h50M64 47h50"><GeometryDrawing.Pen><Pen Brush="#90A1B9" Thickness="1" DashCap="Flat"><Pen.DashStyle><DashStyle Dashes="13 5 6 5 6 5 6 5"/></Pen.DashStyle></Pen></GeometryDrawing.Pen></GeometryDrawing>
   </DrawingGroup></DrawingBrush.Drawing></DrawingBrush>
   <DrawingBrush x:Key="ArtGray"><DrawingBrush.Drawing><DrawingGroup>
     <GeometryDrawing Brush="#F0F0F0" Geometry="F1M0,0h124v76h-124z"/>
@@ -189,7 +197,7 @@
      <RadioButton x:Name="Hand" Style="{StaticResource Profile}" Padding="0,4" AutomationProperties.Name="Вручную"><StackPanel><TextBlock Text="Вручную" HorizontalAlignment="Center"/><TextBlock x:Name="HandText" FontSize="11" FontWeight="Normal" Opacity="0.75" HorizontalAlignment="Center"/></StackPanel></RadioButton></Grid></Border></StackPanel></Border>
    </StackPanel>
    <Border Grid.Row="1" Style="{StaticResource CardBox}" Margin="0,12,0,0" Padding="14,11,14,11"><DockPanel LastChildFill="False">
-    <StackPanel x:Name="Controls" DockPanel.Dock="Top"><TextBlock Text="Ограничения" Style="{StaticResource Title}" Margin="0,0,0,9"/>
+    <StackPanel x:Name="Controls" DockPanel.Dock="Top"><DockPanel Margin="0,0,0,9"><TextBlock x:Name="Limit" DockPanel.Dock="Right" Style="{StaticResource Title}"/><TextBlock Text="Ограничения" Style="{StaticResource Title}"/></DockPanel>
      <DockPanel><TextBlock x:Name="CustomNum" DockPanel.Dock="Right" FontWeight="SemiBold"/><TextBlock Text="Ядро, МГц"/></DockPanel>
       <DockPanel Margin="0,0,0,4"><RepeatButton x:Name="CoreDn" Style="{StaticResource Spin}" Tag="M4,0L0,4 4,8" AutomationProperties.Name="Уменьшить предел ядра"/><RepeatButton x:Name="CoreUp" DockPanel.Dock="Right" Style="{StaticResource Spin}" Tag="M0,0L4,4 0,8" AutomationProperties.Name="Увеличить предел ядра"/>
        <Grid><Slider x:Name="Custom" Minimum="300" Maximum="2100" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" Margin="6,0" AutomationProperties.Name="Ядро, МГц"/><Canvas x:Name="Markers" Height="0" VerticalAlignment="Bottom" IsHitTestVisible="False"/></Grid></DockPanel>
@@ -205,13 +213,23 @@
    </DockPanel></Border>
   </Grid>
   <Grid x:Name="Right" Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-   <Border Style="{StaticResource CardBox}" Padding="14,11,14,9"><StackPanel>
-    <DockPanel Margin="0,0,0,4"><StackPanel x:Name="Power" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed" Margin="8,0,0,0"><TextBlock x:Name="PowerIco" Style="{StaticResource Ico}" Margin="0,0,6,0"/><TextBlock x:Name="PowerText" FontWeight="Medium"/></StackPanel>
-     <TextBlock x:Name="GpuName" Style="{StaticResource Title}" TextTrimming="CharacterEllipsis"/></DockPanel>
-    <DockPanel Margin="0,2"><TextBlock x:Name="Live" DockPanel.Dock="Right" Style="{StaticResource Title}"/><TextBlock Text="Ядро / память" Foreground="{DynamicResource Dim}"/></DockPanel>
-    <DockPanel Margin="0,2"><TextBlock x:Name="Limit" DockPanel.Dock="Right" Style="{StaticResource Title}"/><TextBlock Text="Предел" Foreground="{DynamicResource Dim}"/></DockPanel></StackPanel></Border>
+   <HeaderedContentControl x:Name="Gpu" Style="{StaticResource Group}" Padding="8,9,8,7"><StackPanel>
+     <UniformGrid Columns="3" TextElement.Foreground="{DynamicResource Dim}" TextElement.FontSize="12">
+      <TextBlock Text="GPU" TextAlignment="Center"/><TextBlock Text="Hot Spot" TextAlignment="Center"/><TextBlock Text="Потребление" TextAlignment="Center"/>
+     </UniformGrid>
+     <UniformGrid Columns="3" TextElement.FontWeight="SemiBold" TextElement.FontSize="15">
+      <TextBlock x:Name="Temp" TextAlignment="Center"/><TextBlock x:Name="HotSpot" TextAlignment="Center"/><TextBlock x:Name="Live" TextAlignment="Center"/>
+     </UniformGrid>
+     <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Margin="6,4,6,0" Padding="0,4,0,0">
+      <UniformGrid Columns="2">
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"><TextBlock Text="Ядро" Foreground="{DynamicResource Dim}" Margin="0,0,6,0"/><TextBlock x:Name="CoreNow" FontWeight="SemiBold"/></StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"><TextBlock Text="VRAM" Foreground="{DynamicResource Dim}" Margin="0,0,6,0"/><TextBlock x:Name="MemoryNow" FontWeight="SemiBold"/></StackPanel>
+      </UniformGrid>
+     </Border>
+    </StackPanel></HeaderedContentControl>
    <Border Grid.Row="1" Style="{StaticResource CardBox}" Margin="0,12"><Grid x:Name="Table"/></Border>
    <Border Grid.Row="2" Style="{StaticResource CardBox}" Padding="14,7"><StackPanel>
+    <DockPanel Margin="0,2"><StackPanel x:Name="Power" DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0"><TextBlock x:Name="PowerIco" Style="{StaticResource Ico}" Margin="0,0,6,0"/><TextBlock x:Name="PowerText" Style="{StaticResource Title}"/></StackPanel><TextBlock Text="Состояние" Foreground="{DynamicResource Dim}"/></DockPanel>
     <DockPanel Margin="0,2"><StackPanel x:Name="Caps" DockPanel.Dock="Right" Orientation="Horizontal" Height="20" Margin="8,-2,0,-2" Background="Transparent" TextElement.FontWeight="SemiBold"/><TextBlock Text="Причина ограничения" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Dim}"/></DockPanel>
     <DockPanel Margin="0,2"><TextBlock x:Name="Watts" DockPanel.Dock="Right" Style="{StaticResource Title}"/><TextBlock Text="Предел мощности" Foreground="{DynamicResource Dim}"/></DockPanel></StackPanel></Border>
   </Grid>
@@ -307,7 +325,7 @@
      <Border Grid.Row="1" VerticalAlignment="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,13,0,0"><CheckBox Tag="Boost" Style="{StaticResource cCheck}" IsChecked="{Binding IsChecked, ElementName=Boost}" IsEnabled="{Binding IsEnabled, ElementName=Boost}" Margin="0"><StackPanel><TextBlock Text="Снижение предела мощности" TextWrapping="Wrap"/><TextBlock x:Name="cBoost" Foreground="{DynamicResource Dim}" TextWrapping="Wrap"/></StackPanel></CheckBox></Border>
     </Grid></HeaderedContentControl>
    </Grid>
-   <Grid x:Name="cRight" Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Grid x:Name="cRight" Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <HeaderedContentControl x:Name="cGpu" Style="{StaticResource cGroup}" Padding="8,7,8,5"><StackPanel>
      <UniformGrid Columns="3" TextElement.Foreground="#505050">
       <TextBlock Text="GPU" TextAlignment="Center"/><TextBlock Text="Hot Spot" TextAlignment="Center"/><TextBlock Text="Потребление" TextAlignment="Center"/>
@@ -323,8 +341,9 @@
      </Border>
     </StackPanel></HeaderedContentControl>
     <Border Grid.Row="1" Style="{StaticResource cList}" Margin="0,12,0,8"><Grid x:Name="cTable" Margin="0,0,0,3"/></Border>
-    <DockPanel Grid.Row="2" Margin="8,3"><StackPanel x:Name="cCaps" DockPanel.Dock="Right" Orientation="Horizontal" Height="20" Margin="8,-2,0,-2" Background="Transparent" TextElement.FontWeight="Bold"/><TextBlock Text="Причина ограничения" TextTrimming="CharacterEllipsis"/></DockPanel>
-    <DockPanel Grid.Row="3" Margin="8,3,8,0"><TextBlock x:Name="cWatts" FontWeight="Bold" DockPanel.Dock="Right"/><TextBlock Text="Предел мощности"/></DockPanel>
+    <DockPanel Grid.Row="2" Margin="8,3"><StackPanel x:Name="cPower" DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0"><TextBlock x:Name="cPowerIco" Style="{StaticResource Ico}" Margin="0,0,6,0"/><TextBlock x:Name="cPowerText" FontWeight="Bold"/></StackPanel><TextBlock Text="Состояние"/></DockPanel>
+    <DockPanel Grid.Row="3" Margin="8,3"><StackPanel x:Name="cCaps" DockPanel.Dock="Right" Orientation="Horizontal" Height="20" Margin="8,-2,0,-2" Background="Transparent" TextElement.FontWeight="Bold"/><TextBlock Text="Причина ограничения" TextTrimming="CharacterEllipsis"/></DockPanel>
+    <DockPanel Grid.Row="4" Margin="8,3,8,0"><TextBlock x:Name="cWatts" FontWeight="Bold" DockPanel.Dock="Right"/><TextBlock Text="Предел мощности"/></DockPanel>
    </Grid>
    <Border Grid.Row="2" Grid.ColumnSpan="3" Background="White" BorderBrush="#C42B1C" BorderThickness="1" Padding="8,6" Margin="0,12,0,0" Visibility="{Binding Visibility, ElementName=Note}"><DockPanel>
     <Button Tag="Retry" DockPanel.Dock="Right" Style="{StaticResource cBtn}" Content="Повторить" MinWidth="110" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="{Binding Visibility, ElementName=Retry}"/>

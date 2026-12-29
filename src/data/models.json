@@ -775,49 +775,55 @@
           "gpu": "Quadro T1000",
           "vram_gb": 4,
           "memory": "GDDR5",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
-          "vram_clock_mhz": null,
-          "power_source": null,
+          "tgp_w": 50,
+          "base_mhz": 1440,
+          "boost_mhz": 1770,
+          "vram_clock_mhz": 4001,
+          "power_source": "https://compbest.com.ua/content/files/dell-precision-7540-26994765.pdf#page=25",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://compbest.com.ua/content/files/dell-precision-7540-26994765.pdf#page=25",
+          "clock_evidence": "guidebook"
         },
         {
           "gpu": "Quadro T2000",
           "vram_gb": 4,
           "memory": "GDDR5",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
-          "vram_clock_mhz": null,
-          "power_source": null,
+          "tgp_w": 60,
+          "base_mhz": 1605,
+          "boost_mhz": 1785,
+          "vram_clock_mhz": 4001,
+          "power_source": "https://compbest.com.ua/content/files/dell-precision-7540-26994765.pdf#page=26",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://compbest.com.ua/content/files/dell-precision-7540-26994765.pdf#page=26",
+          "clock_evidence": "guidebook"
         },
         {
           "gpu": "Quadro RTX 3000",
           "vram_gb": 6,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
-          "vram_clock_mhz": null,
-          "power_source": null,
+          "tgp_w": 80,
+          "base_mhz": 945,
+          "boost_mhz": 1380,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://compbest.com.ua/content/files/dell-precision-7540-26994765.pdf#page=27",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://compbest.com.ua/content/files/dell-precision-7540-26994765.pdf#page=27",
+          "clock_evidence": "guidebook"
         }
       ]
     },
@@ -830,75 +836,83 @@
           "gpu": "Quadro T1000",
           "vram_gb": 4,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
+          "tgp_w": 50,
+          "base_mhz": 1395,
+          "boost_mhz": 1455,
           "vram_clock_mhz": null,
-          "power_source": null,
+          "power_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-t1000?guid=guid-15d5647d-f108-45f3-a7bf-feb7a8d61a80&lang=en-us",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-t1000?guid=guid-15d5647d-f108-45f3-a7bf-feb7a8d61a80&lang=en-us",
+          "clock_evidence": "indexed"
         },
         {
           "gpu": "Quadro T2000",
           "vram_gb": 4,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
+          "tgp_w": 60,
+          "base_mhz": 1575,
+          "boost_mhz": 1785,
           "vram_clock_mhz": null,
-          "power_source": null,
+          "power_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-t2000?guid=guid-c82f2ac2-8799-44f4-ac33-f1b17284a021&lang=en-us",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-t2000?guid=guid-c82f2ac2-8799-44f4-ac33-f1b17284a021&lang=en-us",
+          "clock_evidence": "indexed"
         },
         {
           "gpu": "Quadro RTX 3000",
           "vram_gb": 6,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
+          "tgp_w": 80,
+          "base_mhz": 945,
+          "boost_mhz": 1380,
           "vram_clock_mhz": null,
-          "power_source": null,
+          "power_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-rtx3000?guid=guid-2ee1c7f8-16ac-4301-8f56-61f4bd084e95&lang=en-us",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-rtx3000?guid=guid-2ee1c7f8-16ac-4301-8f56-61f4bd084e95&lang=en-us",
+          "clock_evidence": "indexed"
         },
         {
           "gpu": "Quadro RTX 4000",
           "vram_gb": 8,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
+          "tgp_w": 80,
+          "base_mhz": 1110,
+          "boost_mhz": 1560,
           "vram_clock_mhz": null,
-          "power_source": null,
+          "power_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-rtx4000?guid=guid-08316ad3-3a19-4c1b-8000-a6cee879d473&lang=en-us",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-rtx4000?guid=guid-08316ad3-3a19-4c1b-8000-a6cee879d473&lang=en-us",
+          "clock_evidence": "indexed"
         },
         {
           "gpu": "Quadro RTX 5000",
           "vram_gb": 16,
           "memory": "GDDR6",
-          "tgp_w": null,
+          "tgp_w": 80,
           "base_mhz": null,
           "boost_mhz": null,
           "vram_clock_mhz": null,
-          "power_source": null,
+          "power_source": "https://www.dell.com/support/manuals/en-us/precision-15-7550-laptop/precision7550_sm/nvidia-quadro-rtx5000?guid=guid-a13060dc-6a74-4c1f-818a-1f8d28e12b6a&lang=en-us",
           "review": {
             "url": "https://www.notebookcheck.net/Dell-Precision-7550-Mobile-Workstation-Review-The-Antithesis-To-The-Precision-5550.489357.0.html",
             "gpu": "Quadro RTX 5000 Max-Q",
@@ -1421,49 +1435,55 @@
           "gpu": "Quadro RTX 3000",
           "vram_gb": 6,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
-          "vram_clock_mhz": null,
-          "power_source": null,
+          "tgp_w": 80,
+          "base_mhz": 945,
+          "boost_mhz": 1380,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.dokmeha.com/wp-content/uploads/2021/05/Dell-Precision-7740-Mobile-Workstation-Technical-Guidebook-DOKMEHA.pdf#page=25",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://www.dokmeha.com/wp-content/uploads/2021/05/Dell-Precision-7740-Mobile-Workstation-Technical-Guidebook-DOKMEHA.pdf#page=25",
+          "clock_evidence": "guidebook"
         },
         {
           "gpu": "Quadro RTX 4000",
           "vram_gb": 8,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
-          "vram_clock_mhz": null,
-          "power_source": null,
+          "tgp_w": 110,
+          "base_mhz": 1110,
+          "boost_mhz": 1560,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.dokmeha.com/wp-content/uploads/2021/05/Dell-Precision-7740-Mobile-Workstation-Technical-Guidebook-DOKMEHA.pdf#page=26",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://www.dokmeha.com/wp-content/uploads/2021/05/Dell-Precision-7740-Mobile-Workstation-Technical-Guidebook-DOKMEHA.pdf#page=26",
+          "clock_evidence": "guidebook"
         },
         {
           "gpu": "Quadro RTX 5000",
           "vram_gb": 16,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
-          "vram_clock_mhz": null,
-          "power_source": null,
+          "tgp_w": 110,
+          "base_mhz": 1035,
+          "boost_mhz": 1530,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.dokmeha.com/wp-content/uploads/2021/05/Dell-Precision-7740-Mobile-Workstation-Technical-Guidebook-DOKMEHA.pdf#page=27",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://www.dokmeha.com/wp-content/uploads/2021/05/Dell-Precision-7740-Mobile-Workstation-Technical-Guidebook-DOKMEHA.pdf#page=27",
+          "clock_evidence": "guidebook"
         }
       ]
     },
@@ -1492,27 +1512,29 @@
           "gpu": "Quadro RTX 3000",
           "vram_gb": 6,
           "memory": "GDDR6",
-          "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
+          "tgp_w": 80,
+          "base_mhz": 945,
+          "boost_mhz": 1380,
           "vram_clock_mhz": null,
-          "power_source": null,
+          "power_source": "https://www.dell.com/support/manuals/en-us/precision-17-7750-laptop/precision7750_sm/nvidia-quadro-rtx3000?guid=guid-2ee1c7f8-16ac-4301-8f56-61f4bd084e95&lang=en-us",
           "review": null,
           "driver_limits_w": {
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://www.dell.com/support/manuals/en-us/precision-17-7750-laptop/precision7750_sm/nvidia-quadro-rtx3000?guid=guid-2ee1c7f8-16ac-4301-8f56-61f4bd084e95&lang=en-us",
+          "clock_evidence": "indexed"
         },
         {
           "gpu": "Quadro RTX 4000",
           "vram_gb": 8,
           "memory": "GDDR6",
-          "tgp_w": null,
+          "tgp_w": 100,
           "base_mhz": null,
           "boost_mhz": null,
           "vram_clock_mhz": null,
-          "power_source": null,
+          "power_source": "https://www.dell.com/support/manuals/en-us/precision-17-7750-laptop/precision7750_sm/nvidia-quadro-rtx4000?guid=guid-08316ad3-3a19-4c1b-8000-a6cee879d473&lang=en-us",
           "review": null,
           "driver_limits_w": {
             "min": null,
@@ -1524,11 +1546,11 @@
           "gpu": "Quadro RTX 5000",
           "vram_gb": 16,
           "memory": "GDDR6",
-          "tgp_w": null,
+          "tgp_w": 110,
           "base_mhz": null,
           "boost_mhz": null,
           "vram_clock_mhz": null,
-          "power_source": null,
+          "power_source": "https://www.dell.com/support/manuals/en-us/precision-17-7750-laptop/precision7750_sm/nvidia-quadro-rtx5000?guid=guid-a13060dc-6a74-4c1f-818a-1f8d28e12b6a&lang=en-us",
           "review": null,
           "driver_limits_w": {
             "min": null,
@@ -2180,8 +2202,8 @@
           "vram_gb": 4,
           "memory": "GDDR6",
           "tgp_w": null,
-          "base_mhz": null,
-          "boost_mhz": null,
+          "base_mhz": 1350,
+          "boost_mhz": 1485,
           "vram_clock_mhz": null,
           "power_source": null,
           "review": null,
@@ -2189,7 +2211,9 @@
             "min": null,
             "default": null,
             "max": null
-          }
+          },
+          "clock_source": "https://nanoreview.net/en/laptop/dell-xps-17-9700",
+          "clock_evidence": "secondary"
         },
         {
           "gpu": "GeForce RTX 2060",
@@ -2235,8 +2259,8 @@
           "vram_gb": 6,
           "memory": "GDDR6",
           "tgp_w": 60,
-          "base_mhz": null,
-          "boost_mhz": null,
+          "base_mhz": 817,
+          "boost_mhz": 1282,
           "vram_clock_mhz": null,
           "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
           "review": {
@@ -2251,7 +2275,9 @@
             "default": null,
             "max": null
           },
-          "warning": "Review power differs from specification. Check configuration and power mode."
+          "warning": "Review power differs from specification. Check configuration and power mode.",
+          "clock_source": "https://www.itechguides.com/product-specs/dell-xps-17-9710-specs/",
+          "clock_evidence": "secondary"
         }
       ]
     },
@@ -2288,8 +2314,8 @@
           "vram_gb": 6,
           "memory": "GDDR6",
           "tgp_w": 60,
-          "base_mhz": null,
-          "boost_mhz": null,
+          "base_mhz": 817,
+          "boost_mhz": 1282,
           "vram_clock_mhz": null,
           "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
           "review": {
@@ -2304,7 +2330,9 @@
             "default": null,
             "max": null
           },
-          "warning": "Review power differs from specification. Check configuration and power mode."
+          "warning": "Review power differs from specification. Check configuration and power mode.",
+          "clock_source": "https://teamice.msblab.com/dell-xps-17-9720-2022/",
+          "clock_evidence": "secondary"
         }
       ]
     },

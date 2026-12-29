@@ -602,14 +602,6 @@ partial class Ui
         ShowLimits(); ShowBar();
         bool ok = limit > 0 && !refused && above < 3;
         bool broken = !ok && (limit > 0 || refused);
-        F<StackPanel>("Power").Visibility = Show(found);
-        F<TextBlock>("PowerIco").Text = asleep ? "\uE708" : "\uEA3B"; F<TextBlock>("PowerIco").FontSize = asleep ? 11 : 7;
-        string status = asleep ? "Режим ожидания" : activity;
-        bool hot = status == "Перегрев", rest = asleep || status == "Простой";
-        F<TextBlock>("PowerText").Text = L.T(status);
-        foreach (string name in new[] { "PowerIco", "PowerText" })
-            F<TextBlock>(name).SetResourceReference(TextBlock.ForegroundProperty, hot ? "Bad" : rest ? "Dim" : "Fg");
-        if (!hot && !rest) F<TextBlock>("PowerIco").Foreground = Brushes.MediumSeaGreen;
         ShowCaps();
         if (page == "InfoPage") ShowInfo();
         ShowTable();
@@ -618,7 +610,7 @@ partial class Ui
         bool isMid = requested == fMid && memoryLimit == presetMemory;
         string mode = broken ? L.T("Не действует") : !ok ? L.T("Стандартный") :
             isQuiet ? L.T("Тихий") : isMid ? L.T("Средний") : limit + L.T(" МГц");
-        string tip = asleep || !found ? "GPU · " + mode + "\n" + (asleep ? L.T(status) : gpu.Text) :
+        string tip = asleep || !found ? "GPU · " + mode + "\n" + (asleep ? L.T("Режим ожидания") : gpu.Text) :
             mode + " · " + Fmt(Math.Round(currentTemp),"°C") + " · " + Fmt(Math.Round(currentPower),L.T("Вт")) +
             "\n" + Fmt(clock,L.T("МГц")) + " / " + Fmt(currentMemory,L.T("МГц")) +
             "\n" + Fmt(load,"%") + " · " + vram;
