@@ -229,14 +229,14 @@ partial class Ui
 
     void DisplayUpdate()
     {
-        string text = L.T("Установлена версия ") + CurrentVersion;
+        string text = L.T("Installed version: ") + CurrentVersion;
         if (updateMessage != null) text = L.T(updateMessage);
-        else if (available != null) text = L.T("Доступна версия ") + available.Version;
+        else if (available != null) text = L.T("Version available: ") + available.Version;
         F<TextBlock>("UpdateStatus").Text = text;
         F<Button>("Updates").IsEnabled = !checking && !installing;
-        F<Button>("Updates").Content = L.T(CanInstall ? "Обновить и перезапустить" : "Проверить");
+        F<Button>("Updates").Content = L.T(CanInstall ? "Update and restart" : "Check");
         F<TextBlock>("UpdateStatus").SetResourceReference(TextBlock.ForegroundProperty,available != null && updateMessage == null ? "Accent" : "Dim");
-        F<Button>("Gear").ToolTip = available == null ? L.T("Настройки") : L.T("Доступна версия ") + available.Version;
+        F<Button>("Gear").ToolTip = available == null ? L.T("Settings") : L.T("Version available: ") + available.Version;
         F<Button>("Gear").SetResourceReference(Control.ForegroundProperty,available == null ? "Fg" : "Accent");
         if (available != null && page == "Page")
             F<ScrollViewer>("Scroll").ScrollToBottom();
@@ -247,7 +247,7 @@ partial class Ui
         if (checking || installing) return;
         int generation = checkGeneration;
         checking = true;
-        if (!automatic) updateMessage = "Проверка…";
+        if (!automatic) updateMessage = "Checking…";
         DisplayUpdate();
         try
         {
@@ -255,14 +255,14 @@ partial class Ui
             if (automatic && generation != checkGeneration) return;
             bool notify = available == null || latest.Version > available.Version;
             available = latest.Version > CurrentVersion ? latest : null;
-            updateMessage = available == null && !automatic ? "Обновлений нет" : null;
+            updateMessage = available == null && !automatic ? "Up to date" : null;
             if (automatic && available != null && notify)
                 tray.ShowBalloonTip(5000,"Dell Precision GPU Control",
-                    L.T("Доступна версия ") + available.Version,WF.ToolTipIcon.Info);
+                    L.T("Version available: ") + available.Version,WF.ToolTipIcon.Info);
         }
         catch (Exception)
         {
-            if (!automatic) { available = null; updateMessage = "Не удалось проверить обновления"; }
+            if (!automatic) { available = null; updateMessage = "Update check failed"; }
         }
         finally { checking = false; DisplayUpdate(); }
     }
@@ -272,18 +272,18 @@ partial class Ui
         if (installing || checking || available == null || available.File == null) return;
         if (working || boosting || starting || !initialized)
         {
-            updateMessage = "Дождитесь завершения текущей операции";
+            updateMessage = "Wait for the current operation to finish";
             DisplayUpdate();
             return;
         }
         var selected = available;
-        if (MessageBox.Show(win,L.T("Скачать обновление, заменить файл и перезапустить программу?") +
+        if (MessageBox.Show(win,L.T("Download the update, replace the file and restart the app?") +
             "\n\nv" + CurrentVersion + " → v" + selected.Version + "\n" + Assembly.GetExecutingAssembly().Location,
             "Dell Precision GPU Control",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)
             != MessageBoxResult.Yes) return;
         if (working || boosting || starting || available != selected) return;
         installing = true;
-        updateMessage = "Загрузка и проверка…";
+        updateMessage = "Downloading and verifying…";
         timer.Stop();
         win.IsEnabled = false;
         tray.ContextMenuStrip.Enabled = false;
@@ -295,7 +295,7 @@ partial class Ui
             win.IsEnabled = true;
             tray.ContextMenuStrip.Enabled = true;
             if (ready) timer.Start();
-            updateMessage = "Не удалось установить обновление";
+            updateMessage = "Update installation failed";
             DisplayUpdate();
             Say(L.T(updateMessage) + ". " + e.Message);
             return;

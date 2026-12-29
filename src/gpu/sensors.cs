@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
 
 [Flags]
@@ -10,6 +11,8 @@ enum ClockEvents : ulong
 sealed class GpuMetrics
 {
     public double Watts, Temperature, Load, Core, Memory, UsedMiB, TotalMiB, Bus, Encoder, Decoder;
+    public double Limit = double.NaN;
+    public HashSet<int> Processes;
     public ClockEvents Events;
     public string Source = "nvidia-smi";
 
@@ -46,12 +49,12 @@ sealed class SensorReader
         retry = DateTime.MinValue;
     }
 
-    public GpuMetrics Read(string pci, out string error)
+    public GpuMetrics Read(string pci, bool details, out string error)
     {
         error = "";
         if (!string.IsNullOrEmpty(pci) && DateTime.UtcNow >= retry)
         {
-            var metrics = Nvml.Read(pci);
+            var metrics = Nvml.Read(pci, details);
             if (metrics != null) { metrics.Source = "NVML"; return metrics; }
             retry = DateTime.UtcNow.AddMinutes(1);
         }

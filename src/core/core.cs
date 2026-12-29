@@ -18,8 +18,8 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: System.Reflection.AssemblyTitle("Dell Precision GPU Control")]
 [assembly: System.Reflection.AssemblyProduct("Dell Precision GPU Control")]
-[assembly: System.Reflection.AssemblyVersion("1.0.12.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.12")]
+[assembly: System.Reflection.AssemblyVersion("1.0.13.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.13")]
 // Точное округление размеров в WPF
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
@@ -120,8 +120,8 @@ static class Sys
     {
         string o;
         int c = Exec("pnputil.exe", (on ? "/enable-device" : "/disable-device") + " \"" + boostId + "\"", out o);
-        if (c == 3010) return L.T("для завершения требуется перезагрузка");
-        return BoostState() == (on ? 1 : 0) ? null : L.T("код ") + c + " " + o.Replace("\r\n", " ");
+        if (c == 3010) return L.T("a restart is required to complete the operation");
+        return BoostState() == (on ? 1 : 0) ? null : L.T("code ") + c + " " + o.Replace("\r\n", " ");
     }
 
     static string SmiPath()
@@ -157,7 +157,7 @@ static class Sys
         if (!Gpu.StartsWith("NVIDIA", StringComparison.OrdinalIgnoreCase)) Gpu = "NVIDIA " + Gpu;
         int m, mem;
         if (f.Length < 2 || !int.TryParse(f[1].Trim(), out m) || m < 600)
-            m = SelectClock(Smi(ClockQuery), int.MaxValue, out mem);
+            m = SelectClock(SupportedClocks(), int.MaxValue, out mem);
         HasMaxClock = m >= 600;
         MaxClock = HasMaxClock ? m : 2100;
         return true;
@@ -188,36 +188,46 @@ static class Sys
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageNameW(IntPtr p, int flags, StringBuilder path, ref int size);
 
-    // Процессы из ответа nvidia-smi
-    public static List<Proc> Programs(string q, Dictionary<int, Usage.Load> loads)
+    // Процессы из ответа nvidia-smi: номер и имя
+    public static Dictionary<int, string> ParsePrograms(string report)
     {
-        var r = new List<Proc>(); var seen = new HashSet<int>();
+        var r = new Dictionary<int, string>();
         int pid = 0;
-        foreach (string l in q.Split((char)10))
+        foreach (string l in report.Split('\n'))
         {
-            int i = l.IndexOf((char)58); if (i < 0) continue;
+            int i = l.IndexOf(':'); if (i < 0) continue;
             string k = l.Substring(0, i).Trim(), v = l.Substring(i + 1).Trim();
             if (k == "Process ID") int.TryParse(v, out pid);
             if (k != "Name" || pid == 0) continue;
+            if (!r.ContainsKey(pid)) r.Add(pid, v);
+            pid = 0;
+        }
+        return r;
+    }
+
+    public static List<Proc> Programs(Dictionary<int, string> found, Dictionary<int, Usage.Load> loads)
+    {
+        var r = new List<Proc>();
+        foreach (var item in found)
+        {
+            int pid = item.Key;
+            string v = item.Value;
             StringBuilder b = new StringBuilder(1024); int size = b.Capacity;
             // Путь от Windows: nvidia-smi искажает кириллицу
             IntPtr h = OpenProcess(0x1000, false, pid);
             if (h != IntPtr.Zero) { if (QueryFullProcessImageNameW(h, 0, b, ref size)) v = b.ToString(); CloseHandle(h); }
-            string name = v.Substring(v.LastIndexOf((char)92) + 1), dir = v.Contains("\\") ? v.Substring(0, v.LastIndexOf((char)92)) : null;
-            if (!v.Contains("\\"))
+            int slash = v.LastIndexOf('\\');
+            string name = v.Substring(slash + 1), dir = slash < 0 ? null : v.Substring(0, slash);
+            if (slash < 0)
             {
                 try { using (Process p = Process.GetProcessById(pid)) name = p.ProcessName; } catch (Exception) { continue; }
-                v = dir = L.T("Путь недоступен");
+                v = dir = L.T("Path not available");
             }
-            if (seen.Add(pid))
-            {
-                Usage.Load load;
-                if (!loads.TryGetValue(pid, out load)) load = new Usage.Load();
-                var p = new Proc { Name = name, Path = v, Dir = dir.EndsWith(":") ? dir + "\\" : dir, Id = pid };
-                p.Set(load.Gpu, load.Vram);
-                r.Add(p);
-            }
-            pid = 0;
+            Usage.Load load;
+            if (!loads.TryGetValue(pid, out load)) load = new Usage.Load();
+            var row = new Proc { Name = name, Path = v, Dir = dir.EndsWith(":") ? dir + "\\" : dir, Id = pid };
+            row.Set(load.Gpu, load.Vram);
+            r.Add(row);
         }
         return r;
     }
@@ -243,18 +253,21 @@ static class Sys
     {
         string o;
         int c = Exec("nvidia-smi.exe", "-i 0 " + args, out o);
-        return o.Length > 0 ? o : L.T("код ") + c;
+        return o.Length > 0 ? o : L.T("code ") + c;
     }
 
     const string ClockQuery = "--query-supported-clocks=mem,gr --format=csv,noheader,nounits";
 
+    static string SupportedClocks() { return Nvml.SupportedClocks() ?? Smi(ClockQuery); }
+
     // Доступные частоты памяти, 0 = авто
     public static int[] MemorySteps()
     {
-        string info, rows;
+        string info;
+        // В NVML такого запроса нет
         if (Exec("nvidia-smi.exe", "-i 0 -lmci", out info) != 0 ||
-            info.IndexOf(": Runtime", StringComparison.OrdinalIgnoreCase) < 0 ||
-            Exec("nvidia-smi.exe", "-i 0 " + ClockQuery, out rows) != 0) return new int[] { 0 };
+            info.IndexOf(": Runtime", StringComparison.OrdinalIgnoreCase) < 0) return new int[] { 0 };
+        string rows = SupportedClocks();
         var values = new SortedSet<int> { 0 };
         foreach (string row in rows.Split('\n'))
         {
@@ -284,9 +297,13 @@ static class Sys
 
     public static bool SetMemory(int min, int max, out string response)
     {
+        response = "";
+        int direct = Nvml.LockMemory(min, max);
+        if (direct == Nvml.Ok) return true;
+        if (direct == Nvml.NotSupported) { response = "Not supported"; return false; }
         string args = max == 0 ? "-rmc" : "-lmc " + min + "," + max;
         int code = Exec("nvidia-smi.exe", "-i 0 " + args, out response);
-        if (code != 0 && response.Length == 0) response = L.T("код ") + code;
+        if (code != 0 && response.Length == 0) response = L.T("code ") + code;
         return code == 0 && response.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) < 0;
     }
 
@@ -305,22 +322,28 @@ static class Sys
         return clock;
     }
 
+    // Сначала NVML, при сбое та же команда через nvidia-smi
     public static string SetClock(int mhz, out int applied, out bool success)
     {
         applied = mhz;
-        string r;
-        int code = Exec("nvidia-smi.exe", "-i 0 " + (mhz > 0 ? "-lgc 210," + mhz : "-rgc"), out r);
+        string r = "";
+        int code = Nvml.LockCore(210, mhz);
+        if (code != Nvml.Ok && code != Nvml.NotSupported) code = Exec("nvidia-smi.exe", "-i 0 " + (mhz > 0 ? "-lgc 210," + mhz : "-rgc"), out r);
         // Maxwell и Pascal: частоты приложений
         if (code == 3 || r.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) >= 0)
         {
             int mem = 0;
-            if (mhz > 0) applied = SelectClock(Smi(ClockQuery), mhz, out mem);
+            if (mhz > 0) applied = SelectClock(SupportedClocks(), mhz, out mem);
             if (mhz == 0 || applied > 0)
-                code = Exec("nvidia-smi.exe", "-i 0 " + (mhz == 0 ? "-rac" : "-ac " + mem + "," + applied), out r);
+            {
+                r = "";
+                code = Nvml.SetApplications(mem, applied);
+                if (code != Nvml.Ok && code != Nvml.NotSupported) code = Exec("nvidia-smi.exe", "-i 0 " + (mhz == 0 ? "-rac" : "-ac " + mem + "," + applied), out r);
+            }
         }
         success = code == 0 && (mhz == 0 || applied > 0);
         if (code == 3) return "not supported";
-        return r.Length > 0 ? r : L.T("код ") + code;
+        return r.Length > 0 ? r : L.T("code ") + code;
     }
 
     public static int Read(string name, int def)
@@ -357,7 +380,7 @@ static class Sys
             File.WriteAllText(tmp, xml, Encoding.Unicode);
             int c = Exec("schtasks.exe", "/create /f /tn " + Name + " /xml \"" + tmp + "\"", out o);
             File.Delete(tmp);
-            if (c != 0) return L.T("код ") + c + " " + o;
+            if (c != 0) return L.T("code ") + c + " " + o;
             Write("Autostart", 1);
             return null;
         }

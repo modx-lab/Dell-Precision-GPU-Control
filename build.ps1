@@ -9,6 +9,7 @@ $target = Join-Path $out 'Dell Precision GPU Control.exe'
 $work = Join-Path $out ('.build-' + [guid]::NewGuid().ToString('N'))
 $resources = Join-Path $work 'fonts.resources'
 $binary = Join-Path $work 'PrecisionGpuControl.exe'
+$texts = Join-Path $work 'lang.tsv'
 New-Item -ItemType Directory -Path $work | Out-Null
 
 try {
@@ -29,6 +30,20 @@ try {
     }
     if (!$records) { throw 'Empty GPU database' }
     $records | Set-Content $catalog -Encoding UTF8
+    # ConvertFrom-Json rejects keys that differ only in case
+    Add-Type -AssemblyName System.Web.Extensions
+    $json = [System.Web.Script.Serialization.JavaScriptSerializer]::new()
+    $ru = $json.DeserializeObject([System.IO.File]::ReadAllText("$src\lang\ru.json"))
+    $uk = $json.DeserializeObject([System.IO.File]::ReadAllText("$src\lang\uk.json"))
+    $extra = Compare-Object @($ru.Keys) @($uk.Keys) -CaseSensitive
+    if ($extra) { throw "Translation keys differ: $($extra.InputObject -join '; ')" }
+    $lines = foreach ($key in $ru.Keys) {
+        $fields = @($key,$ru[$key],$uk[$key])
+        if ([string]::IsNullOrWhiteSpace($key) -or !$ru[$key] -or !$uk[$key] -or $fields -match '[\t\r\n]') { throw "Invalid translation: $key" }
+        $fields -join "`t"
+    }
+    if (!$lines) { throw 'Empty translations' }
+    $lines | Set-Content $texts -Encoding UTF8
     # WPF finds embedded fonts by assembly name
     $writer = [System.Resources.ResourceWriter]::new($resources)
     try {
@@ -42,7 +57,7 @@ try {
 
     $opt = @('-nologo', '-nowarn:618', '-codepage:65001', '-target:winexe', '-platform:x64', '-optimize', "-lib:$fx\WPF",
         '-r:PresentationCore.dll', '-r:PresentationFramework.dll', '-r:WindowsBase.dll', '-r:System.Xaml.dll', '-r:System.Runtime.Serialization.dll',
-        "-resource:$catalog,models.tsv", "-resource:$src\ui\main.xaml,ui.xaml", "-resource:$resources,PrecisionGpuControl.g.resources",
+        "-resource:$catalog,models.tsv", "-resource:$texts,lang.tsv", "-resource:$src\ui\main.xaml,ui.xaml", "-resource:$resources,PrecisionGpuControl.g.resources",
         "-win32icon:$src\icons\app.ico", "-win32manifest:$src\app.manifest", "-out:$binary")
     foreach ($i in 'app', 'on', 'off', 'on-sleep', 'off-sleep') { $opt += "-resource:$src\icons\$i.ico,$i.ico" }
     $sources = Get-ChildItem -LiteralPath $src -Filter *.cs -File -Recurse | Sort-Object FullName | Select-Object -ExpandProperty FullName
@@ -51,7 +66,7 @@ try {
 
     Move-Item -LiteralPath $binary -Force -Destination $target
 } finally {
-    foreach ($path in $binary, $resources, $catalog) {
+    foreach ($path in $binary, $resources, $catalog, $texts) {
         if (Test-Path -LiteralPath $path -PathType Leaf) { Remove-Item -LiteralPath $path }
     }
     [System.IO.Directory]::Delete($work)

@@ -38,8 +38,8 @@ static class Machine
     public static string Supply()
     {
         var s = WF.SystemInformation.PowerStatus;
-        if (s.PowerLineStatus == WF.PowerLineStatus.Online) return L.T("От сети");
+        if (s.PowerLineStatus == WF.PowerLineStatus.Online) return L.T("AC power");
         if (s.PowerLineStatus != WF.PowerLineStatus.Offline) return "—";
-        return L.T("Батарея") + (s.BatteryLifePercent <= 1 ? " " + Math.Round(s.BatteryLifePercent * 100) + " %" : "");
+        return L.T("Battery") + (s.BatteryLifePercent <= 1 ? " " + Math.Round(s.BatteryLifePercent * 100) + " %" : "");
     }
 }

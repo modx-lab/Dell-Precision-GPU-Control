@@ -138,8 +138,8 @@ partial class Ui
         }
         foreach (string name in new[] { "En", "Ru", "Uk", "Tray0", "Tray1", "Tray2", "Tray3", "Battery0", "Battery1", "Battery2", "Battery3" })
             F<RadioButton>(name).Padding = narrow ? new Thickness(7, 4, 7, 4) : new Thickness(11, 4, 11, 4);
-        Columns("InfoCards", narrow, 292, 12, true);
-        Place("InfoCard", narrow ? 1 : 0, narrow ? 0 : 2, narrow ? 12 : 0);
+        if (cards.Narrow != narrow) { cards.Narrow = narrow; cards.InvalidateMeasure(); }
+        win.Resources["InfoPad"] = new Thickness(0, narrow ? 3 : 5, 0, narrow ? 3 : 5);
         if (Classic) { ClassicForm(narrow); return; }
         Columns("Main", narrow, 292, 12, true);
         Place("Left", narrow ? 1 : 0, 0, narrow ? 12 : 0); Place("Right", 0, narrow ? 0 : 2, 0);
@@ -224,6 +224,17 @@ partial class Ui
         Form(best);
         root.LayoutTransform = F<Border>("cBar").LayoutTransform = new ScaleTransform(scale, scale);
         root.InvalidateMeasure();
+        InfoHeight(view.ActualHeight / scale);
+    }
+
+    // Прокручиваются только карточки, 1 запас на округление
+    void InfoHeight(double height) { F<Border>("InfoPage").Height = Math.Max(0, Math.Floor(height) - 1); }
+    readonly Cards cards = new Cards { VerticalAlignment = VerticalAlignment.Top };
+    void SetupCards()
+    {
+        Grid box = F<Grid>("InfoCards");
+        foreach (UIElement card in box.Children.Cast<UIElement>().ToArray()) { box.Children.Remove(card); cards.Children.Add(card); }
+        box.Children.Add(cards);
     }
     [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, IntPtr l);
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int n);
@@ -271,13 +282,14 @@ partial class Ui
         custom.SizeChanged += delegate { DrawMarks(""); };
         F<Slider>("cCustom").SizeChanged += delegate { DrawMarks("c"); };
         boost = F<CheckBox>("Boost"); auto = F<CheckBox>("Auto"); note = F<Border>("Note"); controls = F<StackPanel>("Controls");
+        SetupCards();
         Collect(win);
         RadioButton[] lang = { F<RadioButton>("Ru"), F<RadioButton>("Uk"), F<RadioButton>("En") };
         for (int i = 0; i < 3; i++)
         {
             int n = i;
             lang[i].IsChecked = i == L.Cur;
-            lang[i].Click += delegate { L.Cur = n; Relabel(); try { Sys.Write("Language", n); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
+            lang[i].Click += delegate { L.Cur = n; Relabel(); try { Sys.Write("Language", n); } catch (Exception e) { Say(L.T("Failed to save the setting: ") + e.Message); } };
         }
         win.Icon = BitmapFrame.Create(Res("app.ico"), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
         win.MaxHeight = SystemParameters.WorkArea.Height;
@@ -290,14 +302,14 @@ partial class Ui
         {
             int n = item.Value; RadioButton choice = F<RadioButton>(item.Key);
             choice.IsChecked = n == theme;
-            choice.Click += delegate { SetTheme(n); UpdateStatus(); choice.Focus(); try { Sys.Write("Theme", n); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
+            choice.Click += delegate { SetTheme(n); UpdateStatus(); choice.Focus(); try { Sys.Write("Theme", n); } catch (Exception e) { Say(L.T("Failed to save the setting: ") + e.Message); } };
         }
         CheckBox small = F<CheckBox>("Compact");
         small.IsChecked = compact = Sys.Read("Compact", 0) == 1;
         // Высота окна сразу как после опроса карты
         F<StackPanel>("MemoryRow").Visibility = Show(Sys.Read("MemoryRow", 1) == 1);
         Resize();
-        small.Click += delegate { compact = small.IsChecked == true; Resize(); try { Sys.Write("Compact", compact ? 1 : 0); } catch (Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); } };
+        small.Click += delegate { compact = small.IsChecked == true; Resize(); try { Sys.Write("Compact", compact ? 1 : 0); } catch (Exception e) { Say(L.T("Failed to save the setting: ") + e.Message); } };
         Options();
         SetupTable(0, F<Grid>("Table")); SetupTable(1, F<Grid>("cTable"));
         SetupClassic();
@@ -346,7 +358,7 @@ partial class Ui
         WF.ToolStripItem mOpen = m.Items.Add("", null, delegate { Open(); });
         m.Items.Add(new WF.ToolStripSeparator());
         WF.ToolStripItem mExit = m.Items.Add("", null, delegate { Quit(); });
-        texts.Add(delegate { mOpen.Text = L.T("Показать"); mExit.Text = L.T("Выход"); });
+        texts.Add(delegate { mOpen.Text = L.T("Show"); mExit.Text = L.T("Exit"); });
         tray.ContextMenuStrip = m;
         tray.MouseClick += delegate(object s, WF.MouseEventArgs e) { if (e.Button == WF.MouseButtons.Left) Open(); };
 
@@ -354,6 +366,7 @@ partial class Ui
         Slow(hidden);
         controls.IsEnabled = false;
         Relabel();
+        tray.MouseMove += delegate { if (ready && !asleep && DateTime.Now > lastRead.AddSeconds(3)) next = DateTime.Now; };
         tray.Visible = true;
         StartUpdateChecks();
         if (!hidden) win.Show();
@@ -381,7 +394,7 @@ partial class Ui
     void ShowValues()
     {
         int mem = steps[(int)memory.Value]; bool number = controls.IsEnabled && (!Free || picked || working);
-        string mhz = !controls.IsEnabled ? "—" : number ? custom.Value.ToString("0") : L.T("без предела"), vram = !controls.IsEnabled ? "—" : mem == 0 ? L.T("Авто") : mem.ToString();
+        string mhz = !controls.IsEnabled ? "—" : number ? custom.Value.ToString("0") : L.T("no limit"), vram = !controls.IsEnabled ? "—" : mem == 0 ? L.T("Auto") : mem.ToString();
         F<TextBlock>("CustomNum").Text = F<TextBlock>("cCore").Text = mhz;
         F<TextBlock>("MemoryNum").Text = F<TextBlock>("cMem").Text = vram;
     }
@@ -418,12 +431,12 @@ partial class Ui
     {
         foreach (Action a in texts) a();
         DisplayUpdate();
-        F<DockPanel>("BoostRow").ToolTip = L.T("Отключает функцию Dynamic Boost, повышающую предел мощности видеокарты");
-        F<Button>("Reset").ToolTip = L.T("Сбросить мин., сред. и макс.");
+        F<DockPanel>("BoostRow").ToolTip = L.T("Disables Dynamic Boost, which raises the graphics card power limit");
+        F<Button>("Reset").ToolTip = L.T("Reset min, avg and max");
         Pages();
-        F<TextBlock>("QuietText").Text = fQuiet.ToString(); F<TextBlock>("MidText").Text = fMid.ToString(); F<TextBlock>("FullText").Text = L.T("без предела");
-        F<TextBlock>("AutoSize").Text = L.T("В области уведомлений, с пределом частоты ") + "0000" + L.T(" МГц");
-        if (Sys.Laptop.Length > 0) { laptop.Text = Sys.Laptop; gpu.Text = found ? Sys.Gpu : L.T("Видеокарта NVIDIA не обнаружена"); }
+        F<TextBlock>("QuietText").Text = fQuiet.ToString(); F<TextBlock>("MidText").Text = fMid.ToString(); F<TextBlock>("FullText").Text = L.T("no limit");
+        F<TextBlock>("AutoSize").Text = L.T("In the notification area, with the clock limited to ") + "0000" + L.T(" MHz");
+        if (Sys.Laptop.Length > 0) { laptop.Text = Sys.Laptop; gpu.Text = found ? Sys.Gpu : L.T("No NVIDIA graphics card detected"); }
         UpdateBoost(); ShowStats(); UpdateStatus(); ShowPrograms(programs); Fit(true);
         if (ready) { var t = Poll(); }
     }
@@ -482,7 +495,7 @@ partial class Ui
         bool want = Sys.Read("Autostart", 1) != 0;
         auto.IsChecked = want; UpdateStatus();
         if (want) await SetAuto(true);
-        if (!found) { initialized = true; UpdateStatus(); Say(L.T("Убедитесь, что видеокарта включена и драйвер NVIDIA установлен, затем перезапустите программу.")); return; }
+        if (!found) { initialized = true; UpdateStatus(); Say(L.T("Make sure that the graphics card is enabled and the NVIDIA driver is installed, then restart the application.")); return; }
 
         int saved = Sys.Read("LimitMHz", 0); bool limited = saved >= 300 && saved <= Sys.MaxClock;
         int savedMemory = Sys.Read("MemoryMHz", 0);
@@ -538,7 +551,7 @@ partial class Ui
         above = 0;
         if (!refused) { requested = mhz; limit = applied; }
         else if (mhz > 0) limit = mhz;
-        string msg = unsupported ? L.T("Ограничение частоты не поддерживается этой видеокартой.") : refused ? L.T("Команда отклонена драйвером: ") + r.Replace("\r\n", " ") : null;
+        string msg = unsupported ? L.T("Clock limits are not supported by this graphics card.") : refused ? L.T("Command rejected by the driver: ") + r.Replace("\r\n", " ") : null;
         bool coreOk = !refused;
         if (unsupported) features.Core = false;
         else if (coreOk && mhz > 0) features.Core = true;
@@ -554,7 +567,7 @@ partial class Ui
             }
             else
             {
-                msg = (msg == null ? "" : msg + " ") + L.T("Не удалось изменить предел видеопамяти. ") + error;
+                msg = (msg == null ? "" : msg + " ") + L.T("Could not change the VRAM limit. ") + error;
                 if (error.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) >= 0) features.Memory = false;
                 if (mem == 0) refused = true;
                 if (queued < 0) SetSliders(0, memoryLimit);
@@ -568,7 +581,7 @@ partial class Ui
                 if (memoryOk || (coreOk && mem == 0)) { acMemory = memoryLimit; Sys.Write("MemoryMHz", memoryLimit); }
             }
         }
-        catch (Exception e) { msg = L.T("Не удалось сохранить параметр: ") + e.Message; }
+        catch (Exception e) { msg = L.T("Failed to save the setting: ") + e.Message; }
         Say(msg);
         working = false; Hold(false);
         if (queued >= 0) { int q = queued; queued = -1; await Apply(q, queuedMemory); return; }
@@ -582,17 +595,17 @@ partial class Ui
         bool isQuiet = ok && requested == fQuiet && memoryLimit == presetMemory;
         bool isMid = ok && requested == fMid && memoryLimit == presetMemory;
         bool manual = ok && !isQuiet && !isMid;
-        string at = limit + (memoryLimit > 0 ? " / " + memoryLimit : "") + L.T(" МГц");
-        string tip = ok ? L.T("Ограничение применено драйвером") : refused ? L.T("Ограничение отклонено драйвером") :
-            limit > 0 ? L.T("Установлен предел ") + limit + L.T(" МГц, фактическая частота ядра ") + clock.ToString("0") + L.T(" МГц") : L.T("Ограничение частоты не установлено");
-        if (memoryLimit > 0) tip += "\nVRAM: " + memoryLimit + L.T(" МГц");
+        string at = limit + (memoryLimit > 0 ? " / " + memoryLimit : "") + L.T(" MHz");
+        string tip = ok ? L.T("The limit has been applied by the driver") : refused ? L.T("The limit was rejected by the driver") :
+            limit > 0 ? L.T("Limit set to ") + limit + L.T(" MHz, actual core clock ") + clock.ToString("0") + L.T(" MHz") : L.T("No clock limit is set");
+        if (memoryLimit > 0) tip += "\nVRAM: " + memoryLimit + L.T(" MHz");
         F<Border>("Presets").ToolTip = F<TextBlock>("Limit").ToolTip = tip;
-        F<TextBlock>("Limit").Text = !found ? "—" : ok ? at : L.T(broken ? "Не действует" : "Без ограничений");
+        F<TextBlock>("Limit").Text = !found ? "—" : ok ? at : L.T(broken ? "Not in effect" : "No limit");
         F<TextBlock>("Limit").SetResourceReference(TextBlock.ForegroundProperty, bad ? "Bad" : "Fg");
         ShowValues();
         if (working || !controls.IsEnabled) return;
 
-        F<RadioButton>("cHand").Tag = F<TextBlock>("HandText").Text = picked || manual ? custom.Value.ToString("0") : L.T("свой предел");
+        F<RadioButton>("cHand").Tag = F<TextBlock>("HandText").Text = picked || manual ? custom.Value.ToString("0") : L.T("custom");
         string profile = picked || broken || manual || !isQuiet && !isMid && !free ? "Hand" : isQuiet ? "Quiet" : isMid ? "Mid" : "Full";
         F<RadioButton>(profile).IsChecked = F<RadioButton>("c" + profile).IsChecked = true;
     }
@@ -608,28 +621,24 @@ partial class Ui
         SetTray(asleep ? ok ? iconOnSleep : iconOffSleep : ok ? iconOn : iconOff);
         bool isQuiet = requested == fQuiet && memoryLimit == presetMemory;
         bool isMid = requested == fMid && memoryLimit == presetMemory;
-        string mode = broken ? L.T("Не действует") : !ok ? L.T("Стандартный") :
-            isQuiet ? L.T("Тихий") : isMid ? L.T("Средний") : limit + L.T(" МГц");
-        string tip = asleep || !found ? "GPU · " + mode + "\n" + (asleep ? L.T("Режим ожидания") : gpu.Text) :
-            mode + " · " + Fmt(Math.Round(currentTemp),"°C") + " · " + Fmt(Math.Round(currentPower),L.T("Вт")) +
-            "\n" + Fmt(clock,L.T("МГц")) + " / " + Fmt(currentMemory,L.T("МГц")) +
-            "\n" + Fmt(load,"%") + " · " + vram;
-        tray.Text = tip.Length > 63 ? tip.Substring(0,63) : tip;
-        autoText.Text = auto.IsChecked != true ? L.T("Отключено. После перезагрузки ограничение не сохраняется") :
-            limit > 0 && !refused ? L.T("В области уведомлений, с пределом частоты ") + limit + L.T(" МГц") : L.T("В области уведомлений");
+        string mode = broken ? L.T("Not in effect") : !ok ? L.T("Standard") :
+            (isQuiet ? L.T("Quiet") : isMid ? L.T("Balanced") : L.T("Manual")) + ": " + limit + (memoryLimit > 0 ? " / " + memoryLimit : "") + L.T(" MHz");
+        SetTrayTip(TrayTip(mode));
+        autoText.Text = auto.IsChecked != true ? L.T("Disabled. The limit is not retained after a restart") :
+            limit > 0 && !refused ? L.T("In the notification area, with the clock limited to ") + limit + L.T(" MHz") : L.T("In the notification area");
     }
 
     void UpdateBoost()
     {
         int st = Sys.BoostState();
         boost.IsChecked = st == 0; boost.IsEnabled = st >= 0;
-        boostText.Text = F<TextBlock>("cBoost").Text = L.T(st < 0 ? "Dynamic Boost не обнаружен" : st == 0 ? "Dynamic Boost отключён" : "Dynamic Boost включён");
+        boostText.Text = F<TextBlock>("cBoost").Text = L.T(st < 0 ? "Dynamic Boost not detected" : st == 0 ? "Dynamic Boost is disabled" : "Dynamic Boost is enabled");
     }
 
     async Task SetBoost(bool disable)
     {
         boosting = true; Hold(true);
-        boostText.Text = F<TextBlock>("cBoost").Text = disable ? L.T("Отключение Dynamic Boost…") : L.T("Включение Dynamic Boost…");
+        boostText.Text = F<TextBlock>("cBoost").Text = disable ? L.T("Disabling Dynamic Boost…") : L.T("Enabling Dynamic Boost…");
         string err = await Task.Run(() => Sys.SetBoost(!disable));
         if (err == null) try { Sys.Write("NoBoost", disable ? 1 : 0); } catch (Exception e) { err = e.Message; }
         boosting = false; Hold(false);
@@ -644,7 +653,7 @@ partial class Ui
         starting = true;
         string err = await Task.Run(() => Sys.SetAutostart(on));
         starting = false;
-        if (err != null) { auto.IsChecked = !on; Say(L.T("Не удалось настроить автозапуск: ") + err); }
+        if (err != null) { auto.IsChecked = !on; Say(L.T("Failed to configure startup: ") + err); }
         UpdateStatus();
     }
 
@@ -714,10 +723,10 @@ partial class Ui
         bool shown = win.IsVisible;
         string error = "";
         string device = adapter.Length == 0 ? "" : pci;
-        var q = Task.Run(() => sensors.Read(device, out error));
+        var q = Task.Run(() => sensors.Read(device, shown, out error));
         var loads = shown ? Task.Run(() => Usage.Read()) : null;
         bool needInfo = adapter.Length == 0;
-        string pow = shown || needInfo ? await Task.Run(() => Sys.Smi(needInfo ? "-q" : "-q -d POWER,PIDS")) : "";
+        string pow = needInfo ? await Task.Run(() => Sys.Smi("-q")) : "";
         if (needInfo && Field(pow,"Bus Id") != "—")
         {
             adapter = pow;
@@ -725,6 +734,9 @@ partial class Ui
             slowdown = Num(Field(pow,"GPU Slowdown Temp").Replace(" C",""));
         }
         GpuMetrics metrics = await q;
+        // Отчёт nvidia-smi нужен, только если NVML не дал процессы
+        bool direct = metrics != null && metrics.Processes != null;
+        if (shown && !needInfo && !direct) pow = await Task.Run(() => Sys.Smi("-q -d POWER,PIDS"));
         // У Blackwell этот датчик показывает температуру ядра
         string architecture = Field(adapter, "Product Architecture");
         bool canReadHot = architecture == "Pascal" || architecture == "Turing" ||
@@ -737,7 +749,7 @@ partial class Ui
             if (type != "—") memoryType = type;
         }
         else hotSpot = double.NaN;
-        List<Proc> list = shown ? Sys.Programs(pow, await loads) : null;
+        List<Proc> list = shown ? Sys.Programs(direct ? metrics.Processes.ToDictionary(id => id, id => "") : Sys.ParsePrograms(pow), await loads) : null;
         if (metrics == null)
         {
             features.Source = "—"; watts = hotSpot = double.NaN;
@@ -745,22 +757,23 @@ partial class Ui
             if (page == "InfoPage") ShowInfo();
             refreshAfterFailure = true;
             next = DateTime.Now.AddSeconds(5);
-            Say(L.T("Не удалось получить данные видеокарты: ") + error);
+            Say(L.T("Failed to read data from the graphics card: ") + error);
             return;
         }
         if (refreshAfterFailure)
         {
             refreshAfterFailure = false;
             if (autoRestore && !refused && requested > 0) restorePending = true;
-            if (noteText.Text.StartsWith(L.T("Не удалось получить данные видеокарты: "))) Say(null);
+            if (noteText.Text.StartsWith(L.T("Failed to read data from the graphics card: "))) Say(null);
         }
+        lastRead = DateTime.Now;
         ReadTelemetry(metrics, pow, shown);
         double c = metrics.Core;
         asleep = false;
         currentMemory = metrics.Memory;
         DisplayMetrics(metrics,perf);
         if (shown) ShowPrograms(list);
-        pause = activity == "Простой" ? Math.Min(30, Math.Max(4, pause * 2)) : 1.5;
+        pause = activity == "Idle" ? Math.Min(30, Math.Max(4, pause * 2)) : 1.5;
         next = DateTime.Now.AddSeconds(shown ? Math.Min(4, pause) : win.IsVisible ? 0 : trayMode == 0 ? 60 : Math.Max(5,pause));
         if (!double.IsNaN(c)) { clock = c; above = limit > 0 && c > limit + 20 ? above + 1 : 0; }
         UpdateStatus();
@@ -783,7 +796,7 @@ static class Program
         if (Mutex.TryOpenExisting("GPU-A2000-app", out old))
         {
             old.Dispose();
-            MessageBox.Show(L.T("Завершите работу предыдущей версии: щёлкните её значок в области уведомлений правой кнопкой мыши и выберите «Выход»."), "Dell Precision GPU Control");
+            MessageBox.Show(L.T("Close the previous version: right-click its icon in the notification area and select “Выход” (Exit)."), "Dell Precision GPU Control");
             return;
         }
         bool first;

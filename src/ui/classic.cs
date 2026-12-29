@@ -33,8 +33,8 @@ partial class Ui
 
         texts.Add(delegate
         {
-            F<RadioButton>("cFull").Tag = L.T("без предела");
-            F<RadioButton>("cHand").Tag = L.T("свой предел");
+            F<RadioButton>("cFull").Tag = L.T("no limit");
+            F<RadioButton>("cHand").Tag = L.T("custom");
             F<RadioButton>("cQuiet").Tag = fQuiet.ToString(); F<RadioButton>("cMid").Tag = fMid.ToString();
         });
     }

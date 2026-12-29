@@ -24,7 +24,7 @@ partial class Ui
         hotSpot = checks.Check("Hot Spot C", hotSpot, -40, 160);
         slowdown = checks.Check("Slowdown C", slowdown, 1, 150);
         features.Source = m.Source;
-        watts = shown ? checks.Limit(report, "Current Power Limit") : double.NaN;
+        watts = !shown ? double.NaN : report.Length > 0 ? checks.Limit(report, "Current Power Limit") : checks.Check("Current Power Limit (W)", m.Limit, 0.001, 1000);
         if (lastAdapter != adapter || adapterChecks == null)
         {
             lastAdapter = adapter;
@@ -43,7 +43,7 @@ partial class Ui
 
     static string Capability(bool? value)
     {
-        return value.HasValue ? L.T(value.Value ? "Поддерживается" : "Не поддерживается") : "—";
+        return value.HasValue ? L.T(value.Value ? "Supported" : "Unsupported") : "—";
     }
 
     string Reference(int value, string unit)
@@ -54,17 +54,11 @@ partial class Ui
     void DatabaseInfo()
     {
         var rows = new Dictionary<string,string> {
-            { L.T("База моделей"), L.T(model == null ? "Нет совпадения" : "Совпадение") },
-            { L.T("Источник данных"), Source },
-            { L.T("Лимит ядра"), Capability(features.Core) },
-            { L.T("Лимит памяти"), Capability(features.Memory) }
+            { L.T("Model database"), L.T(model == null ? "No match" : "Matched") },
+            { L.T("Sensor source"), Source },
+            { L.T("Core control"), Capability(features.Core) },
+            { L.T("VRAM control"), Capability(features.Memory) }
         };
-        if (model != null)
-        {
-            rows.Add(L.T("Справочный TGP"), Reference(model.Tgp, "Вт"));
-        }
-        if (model != null || DriverClocks)
-            rows.Add("Base / Boost", Reference(BaseClock,"МГц") + " / " + Reference(BoostClock,"МГц"));
         F<ItemsControl>("Database").ItemsSource = rows;
     }
 

@@ -41,15 +41,15 @@ partial class Ui
         }
         texts.Add(delegate
         {
-            string[] head = { "Датчик", "Сейчас", "Мин.", "Сред.", "Макс." };
+            string[] head = { "Sensor", "Now", "Min", "Avg", "Max" };
             for (int i = 0; i < 5; i++) cells[kind][0, i].Text = L.T(head[i]);
         });
     }
 
     void ShowTable()
     {
-        string gib = L.T("ГиБ");
-        string[] names = { L.T("Ядро, МГц"), L.T("Память, МГц"), L.T("Загрузка GPU, %"), L.T("Шина VRAM, %"), double.IsNaN(total) ? "VRAM, " + gib : L.T("VRAM из ") + (total / 1024).ToString("0.#") + " " + gib, "GPU, °C", "Hot Spot, °C", L.T("Мощность, Вт") };
+        string gib = L.T("GiB");
+        string[] names = { L.T("Core, MHz"), L.T("Memory, MHz"), L.T("GPU load, %"), L.T("VRAM bus, %"), double.IsNaN(total) ? "VRAM, " + gib : L.T("VRAM of ") + (total / 1024).ToString("0.#") + " " + gib, "GPU, °C", "Hot Spot, °C", L.T("Power draw, W") };
         foreach (TextBlock[,] table in cells)
         {
             for (int r = 0; r < Rows.Length; r++)
@@ -61,7 +61,7 @@ partial class Ui
             table[Array.IndexOf(Rows, iTemp) + 1, 1].SetResourceReference(TextBlock.ForegroundProperty, !asleep && now[iTemp] >= HotLine ? "Bad" : "Fg");
         }
         ShowSummary(); ShowState();
-        F<TextBlock>("Watts").Text = F<TextBlock>("cWatts").Text = !asleep && watts > 0 ? Fmt(watts, L.T("Вт")) : "—";
+        F<TextBlock>("Watts").Text = F<TextBlock>("cWatts").Text = !asleep && watts > 0 ? Fmt(watts, L.T("W")) : "—";
     }
     // Блок видеокарты, одинаковый во всех темах
     void ShowSummary()
@@ -72,23 +72,26 @@ partial class Ui
             F<HeaderedContentControl>(prefix + "Gpu").Header = found ? Sys.Gpu.Replace(" Laptop GPU", "") : "NVIDIA";
             F<TextBlock>(prefix + "Temp").Text = live ? Fmt(currentTemp, "°C") : "—";
             F<TextBlock>(prefix + "HotSpot").Text = live ? Fmt(hotSpot, "°C") : "—";
-            F<TextBlock>(prefix + "Live").Text = live ? Fmt(currentPower, L.T("Вт")) : "—";
-            F<TextBlock>(prefix + "CoreNow").Text = live ? Fmt(now[iCore], L.T("МГц")) : "—";
-            F<TextBlock>(prefix + "MemoryNow").Text = live ? Fmt(now[iMemory], L.T("МГц")) : "—";
+            F<TextBlock>(prefix + "Live").Text = live ? Fmt(currentPower, L.T("W")) : "—";
+            F<TextBlock>(prefix + "CoreNow").Text = live ? Fmt(now[iCore], L.T("MHz")) : "—";
+            F<TextBlock>(prefix + "MemoryNow").Text = live ? Fmt(now[iMemory], L.T("MHz")) : "—";
         }
     }
+    bool Known { get { return found && (asleep || Source != "—"); } }
+    string State { get { return Known ? L.T(asleep ? "Standby" : activity) : !found && initialized ? L.T("Not detected") : "—"; } }
+    string GpuName { get { return found ? Sys.Gpu.Replace("NVIDIA ", "").Replace(" Laptop GPU", "").Replace(" with Max-Q Design", "").Replace(" Generation", "") : "—"; } }
+
     // Состояние видеокарты во всех темах
     void ShowState()
     {
-        bool known = found && (asleep || Source != "—"), lost = !found && initialized;
-        bool hot = !asleep && activity == "Перегрев", rest = asleep || activity == "Простой";
-        string text = known ? L.T(asleep ? "Режим ожидания" : activity) : lost ? L.T("Не обнаружена") : "—";
+        bool known = Known, lost = !found && initialized;
+        bool hot = !asleep && activity == "Thermal throttling", rest = asleep || activity == "Idle";
         string color = lost || known && hot ? "Bad" : !known || rest ? "Dim" : "Fg";
         foreach (string prefix in new[] { "", "c" })
         {
             TextBlock ico = F<TextBlock>(prefix + "PowerIco"), label = F<TextBlock>(prefix + "PowerText");
             ico.Visibility = Show(known); ico.Text = asleep ? "\uE708" : "\uEA3B"; ico.FontSize = asleep ? 11 : 7;
-            label.Text = text;
+            label.Text = State;
             label.SetResourceReference(TextBlock.ForegroundProperty, color);
             if (color == "Fg") ico.Foreground = Brushes.MediumSeaGreen; else ico.SetResourceReference(TextBlock.ForegroundProperty, color);
         }
@@ -98,9 +101,8 @@ partial class Ui
     // Полоска внизу окна
     void ShowBar()
     {
-        string name = found ? Sys.Gpu.Replace("NVIDIA ", "").Replace(" Laptop GPU", "").Replace(" with Max-Q Design", "").Replace(" Generation", "") : "—";
-        F<TextBlock>("BarRam").Text = L.T("ОЗУ") + " " + Fmt(Machine.Ram, L.T("ГБ"));
-        F<TextBlock>("BarGpu").Text = name + (found && !double.IsNaN(total) ? " · " + Fmt(total / 1024, L.T("ГБ")) : "");
+        F<TextBlock>("BarRam").Text = L.T("RAM") + " " + Fmt(Machine.Ram, L.T("GB"));
+        F<TextBlock>("BarGpu").Text = GpuName + (found && !double.IsNaN(total) ? " · " + Fmt(total / 1024, L.T("GB")) : "");
         F<TextBlock>("BarPower").Text = Machine.Supply();
     }
 }

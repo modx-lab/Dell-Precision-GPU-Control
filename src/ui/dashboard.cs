@@ -28,7 +28,7 @@ partial class Ui
     }
     double total = double.NaN, currentTemp = double.NaN, currentPower = double.NaN, load = double.NaN;
     double hotSpot = double.NaN, slowdown = double.NaN, encoder = double.NaN, decoder = double.NaN;
-    string vram = "—", activity = "Активна";
+    string vram = "—", activity = "Active";
     int caps;
     // Биты причин ограничения
     const int Pwr = 1, Thrm = 2, Idle = 16, Hardware = 32, Clock = 64;
@@ -61,7 +61,7 @@ partial class Ui
     }
 
     static readonly string[] CapCodes = { "Pwr", "Thrm", "VRel", "VOp", "Idle", "HW", "Clk" };
-    static readonly string[] CapNames = { "Предел мощности", "Ограничение по температуре", "Ограничение по надёжному напряжению", "Ограничение по рабочему напряжению", "Низкая нагрузка", "Аппаратное ограничение", "Частота достигла установленного предела" };
+    static readonly string[] CapNames = { "Power limit", "Thermal limit", "Reliability voltage limit", "Operating voltage limit", "Low load", "Hardware slowdown", "The clock has reached the limit you set" };
     string shownCaps;
     // Метки: зелёная норма, жёлтая внимание, красная проблема, серая простой
     internal static string CapColor(int bit, bool overheat)
@@ -70,7 +70,7 @@ partial class Ui
     }
     void ShowCaps()
     {
-        int mask = asleep ? 0 : caps; bool hot = activity == "Перегрев";
+        int mask = asleep ? 0 : caps; bool hot = activity == "Thermal throttling";
         string tip = CapTip(), state = mask + "|" + hot + "|" + tip;
         if (state == shownCaps) return;
         shownCaps = state;
@@ -120,40 +120,42 @@ partial class Ui
         string driver = Field(adapter, "KMD Version");
         int boostStatus = Sys.BoostState();
         var system = new Dictionary<string,string> {
-            { L.T("Процессор"), Machine.Cpu },
-            { L.T("ОЗУ"), Fmt(Machine.Ram,L.T("ГБ")) },
+            { L.T("Processor"), Machine.Cpu },
+            { L.T("RAM"), Fmt(Machine.Ram,L.T("GB")) },
             { "Windows", Machine.Windows },
-            { L.T("Сборка Windows"), Machine.Build },
+            { L.T("Windows build"), Machine.Build },
             { "BIOS", Machine.Bios },
-            { L.T("Питание"), Machine.Supply() }
+            { L.T("Power source"), Machine.Supply() }
         };
         var rows = new Dictionary<string,string> {
-            { L.T("Архитектура"), Architecture() },
-            { L.T("Драйвер NVIDIA"), driver == "—" ? Field(adapter,"Driver Version") : driver },
+            { L.T("Architecture"), Architecture() },
+            { L.T("NVIDIA driver"), driver == "—" ? Field(adapter,"Driver Version") : driver },
             { "VBIOS", Field(adapter,"VBIOS Version") },
             { "PCI", pci.Length == 0 ? "—" : pci },
-            { L.T("Видеопамять"), Fmt(total, L.T("МиБ")) },
-            { L.T("Тип видеопамяти"), MemoryKind() },
-            { L.T("Максимальная частота ядра"), Sys.HasMaxClock ? Fmt(Sys.MaxClock,L.T("МГц")) : "—" },
-            { L.T("Частоты памяти"), steps.Length < 2 ? "—" : string.Join(" / ", steps.Skip(1)) + L.T(" МГц") },
-            { L.T("Порог троттлинга"), Fmt(slowdown,"°C") },
-            { L.T("Макс. мощность"), Fmt(maxPower, L.T("Вт")) },
-            { L.T("Текущий предел мощности"), !asleep && watts > 0 ? Fmt(watts,L.T("Вт")) : "—" },
-            { "Dynamic Boost", boostStatus < 0 ? "—" : L.T(boostStatus == 0 ? "Отключён" : "Включён") },
+            { L.T("Video memory"), Fmt(total, L.T("MiB")) },
+            { L.T("VRAM type"), MemoryKind() },
+            { L.T("Maximum core clock"), Sys.HasMaxClock ? Fmt(Sys.MaxClock,L.T("MHz")) : "—" },
+            { L.T("Memory clocks"), steps.Length < 2 ? "—" : string.Join(" / ", steps.Skip(1)) + L.T(" MHz") },
+            { L.T("Thermal slowdown"), Fmt(slowdown,"°C") },
+            { L.T("Max power"), Fmt(maxPower, L.T("W")) },
+            { L.T("Current power limit"), !asleep && watts > 0 ? Fmt(watts,L.T("W")) : "—" },
+            { "Dynamic Boost", boostStatus < 0 ? "—" : L.T(boostStatus == 0 ? "Disabled" : "Enabled") },
             { "Hot Spot", asleep ? "—" : Fmt(hotSpot,"°C") }
         };
+        if (model != null) rows.Add(L.T("Reference TGP"), Reference(model.Tgp, "W"));
+        if (model != null || DriverClocks) rows.Add("Base / Boost", Reference(BaseClock,"MHz") + " / " + Reference(BoostClock,"MHz"));
         F<ItemsControl>("Machine").ItemsSource = system;
         F<ItemsControl>("Details").ItemsSource = rows;
-        F<ItemsControl>("AppInfo").ItemsSource = new Dictionary<string,string> { { L.T("Версия"), CurrentVersion.ToString() }, { L.T("Лицензия"), "GPL-3.0" } };
+        F<ItemsControl>("AppInfo").ItemsSource = new Dictionary<string,string> { { L.T("Version"), CurrentVersion.ToString() }, { L.T("License"), "GPL-3.0" } };
         infoText = Diagnostics(driver == "—" ? Field(adapter,"Driver Version") : driver, boostStatus);
     }
 
     internal static string Activity(GpuMetrics m, bool overheat)
     {
-        if (overheat) return "Перегрев";
+        if (overheat) return "Thermal throttling";
         if (m.Load > 0 || m.Bus > 0 || m.Encoder > 0 || m.Decoder > 0 ||
-            (m.Watts >= 15 && m.Core >= 800)) return "Активна";
-        return m.Load == 0 || (m.Events & ClockEvents.Idle) != 0 ? "Простой" : "Активна";
+            (m.Watts >= 15 && m.Core >= 800)) return "Active";
+        return m.Load == 0 || (m.Events & ClockEvents.Idle) != 0 ? "Idle" : "Active";
     }
 
     void DisplayMetrics(GpuMetrics m, int perf)
@@ -161,7 +163,7 @@ partial class Ui
         currentTemp = m.Temperature; currentPower = m.Watts; load = m.Load;
         int reported = ReasonMask(m.Events);
         activity = Activity(m, ((Math.Max(perf,0) | reported) & Thrm) != 0 && m.Temperature >= HotLine);
-        caps = CapMask(perf, reported, activity != "Простой", limit > 0 && !refused && m.Core >= limit - 30) | (activity == "Перегрев" ? Thrm : 0);
+        caps = CapMask(perf, reported, activity != "Idle", limit > 0 && !refused && m.Core >= limit - 30) | (activity == "Thermal throttling" ? Thrm : 0);
         if (!double.IsNaN(m.TotalMiB)) total = m.TotalMiB;
         encoder = m.Encoder; decoder = m.Decoder;
         double[] sample = { m.Core, m.Memory, m.Load, m.Bus, m.UsedMiB / 1024, m.Temperature, hotSpot, m.Watts };
@@ -177,13 +179,13 @@ partial class Ui
 
     void ShowStats()
     {
-        string gib = L.T("ГиБ");
+        string gib = L.T("GiB");
         vram = double.IsNaN(now[iVram]) || double.IsNaN(total) ? "—" : string.Format("{0:0.#} / {1:0.#} {2}", now[iVram], total/1024, gib);
         string engines = "NVENC   " + Fmt(encoder,"%") + "\nNVDEC   " + Fmt(decoder,"%");
-        rowTips[iTemp] = L.T("Порог троттлинга") + "   " + Fmt(slowdown,"°C");
-        rowTips[iCore] = L.T("Максимальная частота ядра") + "   " + (Sys.HasMaxClock ? Fmt(Sys.MaxClock, L.T("МГц")) : "—");
-        rowTips[iLoad] = "GPU: " + L.T("доля времени, когда видеокарта выполняла хотя бы одну задачу") + "\n" + engines;
-        rowTips[iBus] = L.T("Шина VRAM") + ": " + L.T("доля времени, когда шло чтение или запись видеопамяти");
+        rowTips[iTemp] = L.T("Thermal slowdown") + "   " + Fmt(slowdown,"°C");
+        rowTips[iCore] = L.T("Maximum core clock") + "   " + (Sys.HasMaxClock ? Fmt(Sys.MaxClock, L.T("MHz")) : "—");
+        rowTips[iLoad] = "GPU: " + L.T("share of time the GPU was running at least one task") + "\n" + engines;
+        rowTips[iBus] = L.T("VRAM bus") + ": " + L.T("share of time video memory was being read or written");
     }
 
     int trayMode, batteryMode, activeProfile, acClock, acMemory;
@@ -202,10 +204,10 @@ partial class Ui
         F<Button>("CopyInfo").Click += async delegate {
             var button = F<Button>("CopyInfo");
             button.IsEnabled = false;
-            try { Clipboard.SetText(infoText); button.Content = L.T("Скопировано"); }
-            catch (ExternalException) { button.Content = L.T("Буфер обмена занят"); }
+            try { Clipboard.SetText(infoText); button.Content = L.T("Copied"); }
+            catch (ExternalException) { button.Content = L.T("Clipboard busy"); }
             await Task.Delay(1800);
-            button.Content = L.T("Скопировать диагностику");
+            button.Content = L.T("Copy diagnostics");
             button.IsEnabled = true;
         };
         SetupUpdates();
@@ -229,7 +231,7 @@ partial class Ui
     void SaveOption(string name,int value)
     {
         try { Sys.Write(name,value); }
-        catch(Exception e) { Say(L.T("Не удалось сохранить параметр: ") + e.Message); }
+        catch(Exception e) { Say(L.T("Failed to save the setting: ") + e.Message); }
     }
     void OnPowerMode(object sender, Microsoft.Win32.PowerModeChangedEventArgs e)
     {
@@ -300,6 +302,36 @@ partial class Ui
         }
     }
     // Число вместо значка в трее
+    DateTime lastRead;
+    const int TipLength = 127;
+
+    // Подсказка значка: карта, предел, показания
+    string TrayTip(string mode)
+    {
+        if (!found) return gpu.Text;
+        var lines = new List<string> { GpuName + " · " + State, mode };
+        if (!asleep && Source != "—")
+        {
+            lines.Add(Fmt(Math.Round(currentTemp),"°C") + " · " + Fmt(Math.Round(currentPower),L.T("W")) + " · " + Fmt(load,"%"));
+            lines.Add(L.T("Core") + " " + Cell(now[iCore],iCore) + " · VRAM " + Cell(now[iMemory],iMemory) + L.T(" MHz"));
+            lines.Add("VRAM " + vram);
+        }
+        while (lines.Count > 1 && string.Join("\n",lines).Length > TipLength) lines.RemoveAt(lines.Count - 1);
+        return string.Join("\n",lines);
+    }
+
+    // NotifyIcon.Text принимает 63 знака, Windows показывает 127
+    void SetTrayTip(string tip)
+    {
+        const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Instance;
+        FieldInfo text = typeof(WF.NotifyIcon).GetField("text",hidden);
+        MethodInfo update = typeof(WF.NotifyIcon).GetMethod("UpdateIcon",hidden);
+        if (tip.Length <= 63 || text == null || update == null) { tray.Text = tip.Length > 63 ? tip.Substring(0,63) : tip; return; }
+        if (tray.Text == tip) return;
+        text.SetValue(tray,tip);
+        if (tray.Visible) update.Invoke(tray,new object[] { true });
+    }
+
     void SetTray(System.Drawing.Icon fallback)
     {
         double value = trayMode == 1 ? currentTemp : trayMode == 2 ? currentPower : load;
