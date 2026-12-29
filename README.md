@@ -198,7 +198,7 @@ Only the Precision 5560 with RTX A2000 has been tested. Select a model number to
 
 The app has not been tested on XPS laptops. It is not tied to a laptop model, so it may work if the NVIDIA driver accepts the required commands. Clock limits may be unavailable on the Pascal-based XPS 15 9560 and 9570. Configurations without an NVIDIA GPU are not supported.
 
-| Dell XPS | NVIDIA GPU options |
+| Dell&nbsp;XPS | NVIDIA GPU options |
 | --- | --- |
 | [14 9440](https://www.dell.com/support/product-details/en-us/product/xps-14-9440-laptop/resources/manuals) | GeForce RTX 4050 |
 | [15 7590](https://www.dell.com/support/product-details/en-us/product/xps-15-7590-laptop/resources/manuals) | GeForce GTX 1650 |

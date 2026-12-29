@@ -198,7 +198,7 @@
 
 На XPS программа не проверялась. В ней нет привязки к модели ноутбука, поэтому она может работать, если драйвер NVIDIA принимает нужные команды. На XPS 15 9560 и 9570 с архитектурой Pascal ограничение частоты может быть недоступно. Версии без видеокарты NVIDIA не подходят.
 
-| Dell XPS | Варианты видеокарт NVIDIA |
+| Dell&nbsp;XPS | Варианты видеокарт NVIDIA |
 | --- | --- |
 | [14 9440](https://www.dell.com/support/product-details/en-us/product/xps-14-9440-laptop/resources/manuals) | GeForce RTX 4050 |
 | [15 7590](https://www.dell.com/support/product-details/en-us/product/xps-15-7590-laptop/resources/manuals) | GeForce GTX 1650 |
