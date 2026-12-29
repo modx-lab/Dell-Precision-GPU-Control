@@ -36,6 +36,20 @@ static class Thermal
         return p == IntPtr.Zero ? null : Marshal.GetDelegateForFunctionPointer(p, typeof(T)) as T;
     }
 
+    // NvAPI_GPU_GetAllClockFrequencies, частоты в кГц
+    static int GraphicsClock(Sensors read, IntPtr gpu, int type)
+    {
+        int[] data = new int[2 + 32 * 2];
+        data[0] = (3 << 16) | (data.Length * sizeof(int));
+        data[1] = type;
+        if (read(gpu, data) != 0 || (data[2] & 1) == 0 || data[3] < 100000 || data[3] > 10000000) return 0;
+        return (data[3] + 500) / 1000;
+    }
+
+    public static int BaseMHz, BoostMHz;
+    static string clockDevice;
+    public static void ResetClocks() { clockDevice = null; BaseMHz = BoostMHz = 0; }
+
     public static double Read(string pci, bool temperature, out string memoryType, out int limits)
     {
         memoryType = "—"; limits = -1;
@@ -59,6 +73,18 @@ static class Thermal
                 {
                     uint id;
                     if (bus(handles[i], out id) != 0 || id != wanted) continue;
+                    if (clockDevice != pci)
+                    {
+                        ResetClocks();
+                        var clocks = Function<Sensors>(0xDCB616C3);
+                        if (clocks != null)
+                        {
+                            BaseMHz = GraphicsClock(clocks, handles[i], 1);
+                            BoostMHz = GraphicsClock(clocks, handles[i], 2);
+                            if (BaseMHz > BoostMHz && BoostMHz > 0) BaseMHz = BoostMHz = 0;
+                        }
+                        clockDevice = pci;
+                    }
                     // NvAPI_GPU_GetRamType
                     var ram = Function<Bus>(0x57F7CAAC);
                     uint kind;

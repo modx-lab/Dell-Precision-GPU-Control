@@ -115,7 +115,7 @@ partial class Ui
     static readonly Version CurrentVersion = new Version(Assembly.GetExecutingAssembly().GetName().Version.ToString(3));
     void ShowInfo()
     {
-        string version = "Dell Precision GPU Control  ·  v" + CurrentVersion;
+        DatabaseInfo();
         F<TextBlock>("InfoLaptop").Text = laptop.Text;
         string driver = Field(adapter, "KMD Version");
         int boostStatus = Sys.BoostState();
@@ -128,16 +128,16 @@ partial class Ui
             { L.T("Питание"), Machine.Supply() }
         };
         var rows = new Dictionary<string,string> {
-            { L.T("Архитектура"), Field(adapter,"Product Architecture") },
+            { L.T("Архитектура"), Architecture() },
             { L.T("Драйвер NVIDIA"), driver == "—" ? Field(adapter,"Driver Version") : driver },
             { "VBIOS", Field(adapter,"VBIOS Version") },
             { "PCI", pci.Length == 0 ? "—" : pci },
             { L.T("Видеопамять"), Fmt(total, L.T("МиБ")) },
-            { L.T("Тип видеопамяти"), memoryType },
+            { L.T("Тип видеопамяти"), MemoryKind() },
             { L.T("Максимальная частота ядра"), Sys.HasMaxClock ? Fmt(Sys.MaxClock,L.T("МГц")) : "—" },
             { L.T("Частоты памяти"), steps.Length < 2 ? "—" : string.Join(" / ", steps.Skip(1)) + L.T(" МГц") },
             { L.T("Порог троттлинга"), Fmt(slowdown,"°C") },
-            { L.T("Макс. мощность"), Fmt(Num(Field(adapter,"Max Power Limit").Replace(" W","")), L.T("Вт")) },
+            { L.T("Макс. мощность"), Fmt(maxPower, L.T("Вт")) },
             { L.T("Текущий предел мощности"), !asleep && watts > 0 ? Fmt(watts,L.T("Вт")) : "—" },
             { "Dynamic Boost", boostStatus < 0 ? "—" : L.T(boostStatus == 0 ? "Отключён" : "Включён") },
             { "Hot Spot", asleep ? "—" : Fmt(hotSpot,"°C") }
@@ -145,9 +145,7 @@ partial class Ui
         F<ItemsControl>("Machine").ItemsSource = system;
         F<ItemsControl>("Details").ItemsSource = rows;
         F<ItemsControl>("AppInfo").ItemsSource = new Dictionary<string,string> { { L.T("Версия"), CurrentVersion.ToString() }, { L.T("Лицензия"), "GPL-3.0" } };
-        infoText = string.Join(Environment.NewLine, new[] { version, "", laptop.Text }
-            .Concat(system.Select(row => row.Key + ": " + row.Value)).Concat(new[] { "", gpu.Text })
-            .Concat(rows.Select(row => row.Key + ": " + row.Value)));
+        infoText = Diagnostics(driver == "—" ? Field(adapter,"Driver Version") : driver, boostStatus);
     }
 
     internal static string Activity(GpuMetrics m, bool overheat)
@@ -207,7 +205,7 @@ partial class Ui
             try { Clipboard.SetText(infoText); button.Content = L.T("Скопировано"); }
             catch (ExternalException) { button.Content = L.T("Буфер обмена занят"); }
             await Task.Delay(1800);
-            button.Content = L.T("Скопировать информацию");
+            button.Content = L.T("Скопировать диагностику");
             button.IsEnabled = true;
         };
         SetupUpdates();
@@ -239,7 +237,7 @@ partial class Ui
         win.Dispatcher.BeginInvoke(new Action(delegate {
             if (e.Mode == Microsoft.Win32.PowerModes.Resume)
             {
-                restorePending = autoRestore; resumeAttempts = 0; adapter = ""; sensors.Reset();
+                restorePending = autoRestore; resumeAttempts = 0; adapter = ""; sensors.Reset(); Thermal.ResetClocks();
             }
             next = DateTime.Now;
             ShowBar();

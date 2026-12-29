@@ -11,6 +11,16 @@ using System.Windows.Media;
 partial class Ui
 {
 
+    void ClassicSummary()
+    {
+        bool live = found && Source != "—";
+        F<TextBlock>("cTemp").Text = live ? Fmt(currentTemp, "°C") : "—";
+        F<TextBlock>("cHotSpot").Text = live ? Fmt(hotSpot, "°C") : "—";
+        F<TextBlock>("cLive").Text = live ? Fmt(currentPower, L.T("Вт")) : "—";
+        F<TextBlock>("cCoreNow").Text = live ? Fmt(now[iCore], L.T("МГц")) : "—";
+        F<TextBlock>("cMemoryNow").Text = live ? Fmt(now[iMemory], L.T("МГц")) : "—";
+    }
+
     static void Press(ButtonBase b) { b.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent)); }
 
     // Элемент с Tag нажимает одноимённый элемент современной темы

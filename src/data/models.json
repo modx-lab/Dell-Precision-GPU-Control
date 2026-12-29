@@ -1,0 +1,2768 @@
+{
+  "as_of": "2026-12-29",
+  "scope": "README.md NVIDIA configurations; reference data for matching and display only, not runtime limits",
+  "models": [
+    {
+      "model": "Precision 5510",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-m5510-workstation/resources/manuals",
+      "source": "https://www.notebookcheck.net/Dell-Precision-5510-Workstation-Review.156441.0.html",
+      "variants": [
+        {
+          "gpu": "Quadro M1000M",
+          "vram_gb": 2,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": 993,
+          "boost_mhz": 1072,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-5510-Workstation-Review.156441.0.html",
+            "gpu": "Quadro M1000M",
+            "core_mhz": 993,
+            "ram_mhz": 1253,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "clock_source": "https://www.notebookcheck.net/Dell-Precision-5510-Workstation-Review.156441.0.html",
+          "clock_evidence": "review"
+        }
+      ]
+    },
+    {
+      "model": "Precision 5520",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-5520-laptop/resources/manuals",
+      "source": "https://dl.dell.com/topicspdf/precision-15-5520-laptop_Owners-Manual_en-us.pdf#page=49",
+      "variants": [
+        {
+          "gpu": "Quadro M1200",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-5520-UHD.218926.0.html",
+            "gpu": "Quadro M1200",
+            "core_mhz": 1148,
+            "ram_mhz": null,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5530",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-5530-laptop/resources/manuals",
+      "source": "https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/en/us/Precision_5530_Spec_Sheet.pdf#page=4",
+      "variants": [
+        {
+          "gpu": "Quadro P1000",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "User screenshot v1.0.9: 5001 W indicated, power draw unavailable. Invalid as a limit."
+        },
+        {
+          "gpu": "Quadro P2000",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-5530-Xeon-E-2176M-Quadro-P2000-Workstation-Review.324572.0.html",
+            "gpu": "Quadro P2000",
+            "core_mhz": 1215,
+            "ram_mhz": 2002,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5540",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-5540-laptop/resources/manuals",
+      "source": "https://dl.dell.com/topicspdf/precision-15-5540-laptop_owners-manual_en-us.pdf#page=10",
+      "variants": [
+        {
+          "gpu": "Quadro T1000",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro T2000",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-5540-in-Review-Workstation-Doubles-as-a-Hand-Warmer.443886.0.html",
+            "gpu": "Quadro T2000 Max-Q",
+            "core_mhz": 1200,
+            "ram_mhz": 1751,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "clock_sample": {
+            "base_mhz": 1200,
+            "boost_mhz": 1620,
+            "scope": "Max-Q only",
+            "url": "https://www.quickserv.co.th/knowledge-base/technology/%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7-dell-precision-5540-mobile-workstation/"
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5550",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-5550-laptop/manuals",
+      "source": "https://downloads.dell.com/topicspdf/precision-15-5550-laptop_Owners-Manual_zh-cn.pdf#page=16",
+      "variants": [
+        {
+          "gpu": "Quadro T1000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro T2000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5560",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-5560-laptop/manuals",
+      "source": "https://downloads.dell.com/topicspdf/precision-15-5560-laptop_Owners-Manual_en-us.pdf#page=20",
+      "variants": [
+        {
+          "gpu": "T1200",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "documented_power_range_w": [
+            35,
+            95
+          ]
+        },
+        {
+          "gpu": "RTX A2000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-5000-5560.588701.0.html",
+            "gpu": "RTX A2000 Laptop GPU",
+            "core_mhz": 1450,
+            "ram_mhz": 1200,
+            "tdp_w": 45
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "documented_power_range_w": [
+            35,
+            95
+          ],
+          "clock_sample": {
+            "base_mhz": 892,
+            "boost_mhz": 1357,
+            "scope": "Local NVAPI, VBIOS 94.07.3b.80.45, driver 621.47. Geekbench reports 1357 MHz only.",
+            "url": "https://browser.geekbench.com/v7/gpu/111484"
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5570",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-5570-laptop/manuals",
+      "source": "https://content.etilize.com/Additional-pdf6/1073956330.pdf#page=24",
+      "variants": [
+        {
+          "gpu": "RTX A1000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 40,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://content.etilize.com/Additional-pdf6/1073956330.pdf#page=24",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A2000",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 40,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://content.etilize.com/Additional-pdf6/1073956330.pdf#page=24",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5680",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-16-5680-laptop/resources/manuals",
+      "source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5680-technical-guidebook.pdf#page=26",
+      "variants": [
+        {
+          "gpu": "RTX A1000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 35,
+          "base_mhz": 652,
+          "boost_mhz": 1297,
+          "vram_clock_mhz": 5501,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5680-technical-guidebook.pdf#page=26",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 2000 Ada",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 35,
+          "base_mhz": 930,
+          "boost_mhz": 1455,
+          "vram_clock_mhz": 8001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5680-technical-guidebook.pdf#page=26",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 3500 Ada",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 1110,
+          "boost_mhz": 1545,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5680-technical-guidebook.pdf#page=26",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 4000 Ada",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 765,
+          "boost_mhz": 1440,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5680-technical-guidebook.pdf#page=26",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 5000 Ada",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 80,
+          "base_mhz": 930,
+          "boost_mhz": 1680,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5680-technical-guidebook.pdf#page=26",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-5680-review-Ada-Lovelace-dominates-on-workstations.741263.0.html",
+            "gpu": "RTX 5000 Ada Generation Laptop",
+            "core_mhz": 1680,
+            "ram_mhz": 2250,
+            "tdp_w": 95
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        },
+        {
+          "gpu": "GeForce RTX 4090",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 80,
+          "base_mhz": 930,
+          "boost_mhz": 1455,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5680-technical-guidebook.pdf#page=26",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5690",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-16-5690-laptop/resources/manuals",
+      "source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5690-technical-guidebook.pdf#page=28",
+      "variants": [
+        {
+          "gpu": "RTX 1000 Ada",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 35,
+          "base_mhz": 990,
+          "boost_mhz": 1740,
+          "vram_clock_mhz": 8001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5690-technical-guidebook.pdf#page=28",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 2000 Ada",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 35,
+          "base_mhz": 930,
+          "boost_mhz": 1455,
+          "vram_clock_mhz": 8001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5690-technical-guidebook.pdf#page=28",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 3500 Ada",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 1110,
+          "boost_mhz": 1545,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5690-technical-guidebook.pdf#page=28",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 4000 Ada",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 765,
+          "boost_mhz": 1440,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5690-technical-guidebook.pdf#page=28",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 5000 Ada",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 80,
+          "base_mhz": 930,
+          "boost_mhz": 1680,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5690-technical-guidebook.pdf#page=28",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-5690-workstation-review-Ready-for-the-AI-revolution.831208.0.html",
+            "gpu": "RTX 5000 Ada Generation Laptop",
+            "core_mhz": 1680,
+            "ram_mhz": 2250,
+            "tdp_w": 95
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        }
+      ]
+    },
+    {
+      "model": "Precision 5750",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-5750-laptop/resources/manuals",
+      "source": "https://dl.dell.com/topicspdf/precision-17-5750-laptop_Owners-Manual_en-us.pdf#page=14",
+      "variants": [
+        {
+          "gpu": "Quadro T2000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 3000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-5000-5750-P92F.521428.0.html",
+            "gpu": "Quadro RTX 3000 Max-Q",
+            "core_mhz": 765,
+            "ram_mhz": 1500,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5760",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-5760-laptop/resources/manuals",
+      "source": "https://premiumstation.pl/files/docs/6hDYPugZzd/precision-5760-technical-guidebook-pdf60d07204a1045-pdf.pdf#page=19",
+      "variants": [
+        {
+          "gpu": "RTX A2000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://premiumstation.pl/files/docs/6hDYPugZzd/precision-5760-technical-guidebook-pdf60d07204a1045-pdf.pdf#page=19",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A3000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 65,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://premiumstation.pl/files/docs/6hDYPugZzd/precision-5760-technical-guidebook-pdf60d07204a1045-pdf.pdf#page=19",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 5770",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-5770-laptop/resources/manuals",
+      "source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5770-technical-guidebook.pdf#page=23",
+      "variants": [
+        {
+          "gpu": "RTX A2000",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 1117,
+          "boost_mhz": 1612,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5770-technical-guidebook.pdf#page=23",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A3000",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 495,
+          "boost_mhz": 1170,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-5770-technical-guidebook.pdf#page=23",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7510",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-m7510-workstation/resources/manuals",
+      "source": "https://manualzz.com/doc/7369390/dell-precision-15-7000-series-7510-computer-owner-s-manual",
+      "variants": [
+        {
+          "gpu": "Quadro M1000M",
+          "vram_gb": 2,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro M2000M",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/NVIDIA-Quadro-M2000M.151581.0.html",
+            "core_mhz": 1197,
+            "ram_mhz": null,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7520",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-7520-laptop/resources/manuals",
+      "source": "https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Precision-7520-Spec-Sheet.pdf#page=2",
+      "variants": [
+        {
+          "gpu": "Quadro M1200",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro M2200",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7530",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-7530-laptop/resources/manuals",
+      "source": "https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Precision-7530-spec-sheet.pdf#page=4",
+      "variants": [
+        {
+          "gpu": "Quadro P1000",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro P2000",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro P3200",
+          "vram_gb": 6,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P3200-GPU.286598.0.html",
+            "core_mhz": 708,
+            "ram_mhz": 7010,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7540",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-7540-laptop/manuals",
+      "source": "https://i.dell.com/sites/csdocuments/shared-content_data-sheets_documents/en/us/861_dell_precision_7540_spec_sheet.pdf#page=4",
+      "variants": [
+        {
+          "gpu": "Quadro T1000",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro T2000",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 3000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7550",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-7550-laptop/resources/manuals",
+      "source": "https://biznesowe.pl/files/docs/ayHWmrBcCD/precision-15-7550-laptop-owners-manual-en-us.pdf#page=19",
+      "variants": [
+        {
+          "gpu": "Quadro T1000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro T2000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 3000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 4000",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 5000",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-7550-Mobile-Workstation-Review-The-Antithesis-To-The-Precision-5550.489357.0.html",
+            "gpu": "Quadro RTX 5000 Max-Q",
+            "core_mhz": 600,
+            "ram_mhz": 1500,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7560",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-15-7560-laptop/resources/manuals",
+      "source": "https://www.lingolingo.pt/system/files/1/anexos/2024/09/precision-7560-technical-guidebook.pdf#page=32",
+      "variants": [
+        {
+          "gpu": "T1200",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 80,
+          "base_mhz": 1665,
+          "boost_mhz": 1785,
+          "vram_clock_mhz": 6001,
+          "power_source": "https://www.lingolingo.pt/system/files/1/anexos/2024/09/precision-7560-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A2000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 80,
+          "base_mhz": 1455,
+          "boost_mhz": 1824,
+          "vram_clock_mhz": 6001,
+          "power_source": "https://www.lingolingo.pt/system/files/1/anexos/2024/09/precision-7560-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A3000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 1080,
+          "boost_mhz": 1560,
+          "vram_clock_mhz": 5501,
+          "power_source": "https://www.lingolingo.pt/system/files/1/anexos/2024/09/precision-7560-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A4000",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 915,
+          "boost_mhz": 1515,
+          "vram_clock_mhz": 6001,
+          "power_source": "https://www.lingolingo.pt/system/files/1/anexos/2024/09/precision-7560-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A5000",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 870,
+          "boost_mhz": 1455,
+          "vram_clock_mhz": 6001,
+          "power_source": "https://www.lingolingo.pt/system/files/1/anexos/2024/09/precision-7560-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7670",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-16-7670-laptop/resources/manuals",
+      "source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7670-technical-guidebook.pdf#page=34",
+      "variants": [
+        {
+          "gpu": "RTX A1000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 1192,
+          "boost_mhz": 1627,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7670-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A2000",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 1117,
+          "boost_mhz": 1612,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7670-technical-guidebook.pdf#page=34",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-Precision-7670-workstation-review-Core-i7-12850HX-and-CAMM-RAM-debut.659067.0.html",
+            "gpu": "RTX A2000 Laptop GPU",
+            "core_mhz": 1612,
+            "ram_mhz": 1750,
+            "tdp_w": 95
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        },
+        {
+          "gpu": "RTX A3000",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 1020,
+          "boost_mhz": 1545,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7670-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A4500",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 705,
+          "boost_mhz": 1350,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7670-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A5500",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 810,
+          "boost_mhz": 1380,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7670-technical-guidebook.pdf#page=34",
+          "review": {
+            "url": "https://www.notebookcheck.net/Nvidia-RTX-A5500-debut-Dell-Precision-7670-Performance-workstation-review.671474.0.html",
+            "gpu": "RTX A5500 Laptop GPU",
+            "core_mhz": 1380,
+            "ram_mhz": 1750,
+            "tdp_w": 135
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        },
+        {
+          "gpu": "GeForce RTX 3080 Ti",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 810,
+          "boost_mhz": 1260,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7670-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7680",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-16-7680-laptop/resources/manuals",
+      "source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7680-technical-guidebook.pdf#page=34",
+      "variants": [
+        {
+          "gpu": "RTX A1000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 1237,
+          "boost_mhz": 1770,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7680-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 2000 Ada",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": 1635,
+          "boost_mhz": 2115,
+          "vram_clock_mhz": 8001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7680-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 3500 Ada",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 1590,
+          "boost_mhz": 1995,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7680-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 4000 Ada",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 1380,
+          "boost_mhz": 1980,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7680-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 5000 Ada",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 1215,
+          "boost_mhz": 1860,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7680-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 4090",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 90,
+          "base_mhz": 1215,
+          "boost_mhz": 1590,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7680-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7710",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-m7710-workstation/resources/manuals",
+      "source": "https://www.notice-facile.com/en/manual/1887367/dell%2Bprecision-7710",
+      "variants": [
+        {
+          "gpu": "Quadro M3000M",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro M4000M",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro M5000M",
+          "vram_gb": 8,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7720",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-7720-laptop/resources/manuals",
+      "source": "https://dl.dell.com/topicspdf/precision-17-7720-laptop_owners-manual_en-us.pdf#page=59",
+      "variants": [
+        {
+          "gpu": "Quadro M1200",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro P3000",
+          "vram_gb": 6,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro P4000",
+          "vram_gb": 8,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro P5000",
+          "vram_gb": 16,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P5000.191073.0.html",
+            "core_mhz": 1506,
+            "ram_mhz": 1502,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7730",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-7730-laptop/resources/manuals",
+      "source": "https://i.dell.com/sites/csdocuments/Product_Docs/en/precision-7730-spec-sheet.pdf#page=4",
+      "variants": [
+        {
+          "gpu": "Quadro P3200",
+          "vram_gb": 6,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P3200-GPU.286598.0.html",
+            "core_mhz": 1328,
+            "ram_mhz": 1753,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro P4200",
+          "vram_gb": 8,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro P5200",
+          "vram_gb": 16,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7740",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-7740-laptop/resources/manuals",
+      "source": "https://i.dell.com/sites/csdocuments/Product_Docs/en/precision-7740-spec-sheet.pdf#page=4",
+      "variants": [
+        {
+          "gpu": "Quadro RTX 3000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 4000",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 5000",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7750",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-7750-laptop/resources/manuals",
+      "source": "https://media.dustin.eu/media/d200001001878641/precision-7750-usermanual.pdf#page=18",
+      "variants": [
+        {
+          "gpu": "Quadro T1000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 3000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 4000",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "Quadro RTX 5000",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7760",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-7760-laptop/resources/manuals",
+      "source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7760-technical-guidebook.pdf#page=32",
+      "variants": [
+        {
+          "gpu": "T1200",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 80,
+          "base_mhz": 1665,
+          "boost_mhz": 1785,
+          "vram_clock_mhz": 6001,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7760-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A3000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 1260,
+          "boost_mhz": 1560,
+          "vram_clock_mhz": 5501,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7760-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A4000",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 1140,
+          "boost_mhz": 1680,
+          "vram_clock_mhz": 6001,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7760-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A5000",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 900,
+          "boost_mhz": 1575,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7760-technical-guidebook.pdf#page=32",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "Precision 7770",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-7770-laptop/resources/manuals",
+      "source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7770-technical-guidebook.pdf#page=31",
+      "variants": [
+        {
+          "gpu": "RTX A1000",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 80,
+          "base_mhz": 1470,
+          "boost_mhz": 1822,
+          "vram_clock_mhz": null,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7770-technical-guidebook.pdf#page=31",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A3000",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 1260,
+          "boost_mhz": 1725,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7770-technical-guidebook.pdf#page=31",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A4500",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 930,
+          "boost_mhz": 1550,
+          "vram_clock_mhz": 8001,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7770-technical-guidebook.pdf#page=31",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX A5500",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 975,
+          "boost_mhz": 1500,
+          "vram_clock_mhz": 8001,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7770-technical-guidebook.pdf#page=31",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 3080 Ti",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": 8001,
+          "power_source": "https://komputerydlafirm.pl/userdata/public/assets/product-docs/dell-precision-7770-technical-guidebook.pdf#page=31",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Guide lists base 1395 MHz above boost 1260 MHz. Verify before use."
+        }
+      ]
+    },
+    {
+      "model": "Precision 7780",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/precision-17-7780-laptop/resources/manuals",
+      "source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7780-technical-guidebook.pdf#page=34",
+      "variants": [
+        {
+          "gpu": "RTX A1000",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 80,
+          "base_mhz": 1507,
+          "boost_mhz": 1822,
+          "vram_clock_mhz": 7001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7780-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 2000 Ada",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 2295,
+          "boost_mhz": 2355,
+          "vram_clock_mhz": 8001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7780-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 3500 Ada",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 1725,
+          "boost_mhz": 2250,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7780-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 4000 Ada",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 1530,
+          "boost_mhz": 2115,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7780-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "RTX 5000 Ada",
+          "vram_gb": 16,
+          "memory": "GDDR6",
+          "tgp_w": 115,
+          "base_mhz": 1425,
+          "boost_mhz": 2115,
+          "vram_clock_mhz": 9001,
+          "power_source": "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/precision-7780-technical-guidebook.pdf#page=34",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "XPS 14 9440",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-14-9440-laptop/resources/manuals",
+      "source": "https://www.dell.com/support/manuals/it-it/xps-14-9440-laptop/xps-14-9440-owners-manual/gpu-dedicata?guid=guid-4c4dbc78-d958-4370-a96a-02f53b310db2&lang=it-it",
+      "variants": [
+        {
+          "gpu": "GeForce RTX 4050",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": 1140,
+          "boost_mhz": 1605,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://hitechcentury.com/dell-xps-14-9440-review-malaysia/",
+            "tdp_w": 30,
+            "core_mhz": null,
+            "ram_mhz": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "clock_source": "https://nanoreview.net/en/laptop/dell-xps-14-9440-2024",
+          "clock_evidence": "secondary"
+        }
+      ]
+    },
+    {
+      "model": "XPS 15 7590",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-15-7590-laptop/resources/manuals",
+      "source": "https://dl.dell.com/topicspdf/xps-15-7590-laptop_users-guide_en-us.pdf#page=17",
+      "variants": [
+        {
+          "gpu": "GeForce GTX 1650",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Power-Overwhelming-Dell-XPS-15-7590-Core-i9-and-GeForce-GTX-1650-OLED-Laptop-Review.428748.0.html",
+            "gpu": "GeForce GTX 1650 Mobile",
+            "core_mhz": 1395,
+            "ram_mhz": 2001,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "XPS 15 9500",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-15-9500-laptop/resources/manuals",
+      "source": "https://www.dell.com/en-us/shop/dell-laptops/xps-15-9500-laptop/spd/xps-15-9500-laptop",
+      "variants": [
+        {
+          "gpu": "GeForce GTX 1650 Ti",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": 1350,
+          "boost_mhz": 1485,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-15-9500-Core-i7-4K-UHD.469304.0.html",
+            "gpu": "GeForce GTX 1650 Ti Mobile",
+            "core_mhz": 1350,
+            "ram_mhz": 1500,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "clock_source": "https://nanoreview.net/en/laptop-compare/dell-xps-15-9500-vs-dell-inspiron-14-5402",
+          "clock_evidence": "secondary"
+        }
+      ]
+    },
+    {
+      "model": "XPS 15 9510",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-15-9510-laptop/resources/manuals",
+      "source": "https://www.dell.com/support/manuals/es-mx/xps-15-9510-laptop/xps-15-9510-setup-and-specifications/gpu-discreta?guid=guid-d5b37be7-2d7f-4094-b039-4eec4e45f2b1&lang=es-mx",
+      "variants": [
+        {
+          "gpu": "GeForce RTX 3050",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 45,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 3050 Ti",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 45,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-15-9510-Review-Multimedia-Laptop-convinces-with-new-OLED-Panel.554277.0.html",
+            "gpu": "GeForce RTX 3050 Ti Laptop GPU",
+            "core_mhz": 1530,
+            "ram_mhz": 1375,
+            "tdp_w": 45
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "XPS 15 9520",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-15-9520-laptop/resources/manuals",
+      "source": "https://www.dell.com/support/manuals/zh-tw/xps-15-9520-laptop/xps-15-9520-setup-and-specifications/gpu-%E2%80%94-%E7%8D%A8%E7%AB%8B%E5%BC%8F?guid=guid-d5b37be7-2d7f-4094-b039-4eec4e45f2b1&lang=zh-tw",
+      "variants": [
+        {
+          "gpu": "GeForce RTX 3050",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 40,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 3050 Ti",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 40,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-15-9520-RTX-3050-Ti.631483.0.html",
+            "gpu": "GeForce RTX 3050 Ti Laptop GPU",
+            "core_mhz": 1035,
+            "ram_mhz": 1375,
+            "tdp_w": 45
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        }
+      ]
+    },
+    {
+      "model": "XPS 15 9530",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-15-9530-laptop/resources/manuals",
+      "source": "https://its.weill.cornell.edu/sites/default/files/dell_data_sheet-xps-15-9530-spec-sheet-6-20-23.pdf#page=2",
+      "variants": [
+        {
+          "gpu": "GeForce RTX 4050",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 40,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://its.weill.cornell.edu/sites/default/files/dell_data_sheet-xps-15-9530-spec-sheet-6-20-23.pdf#page=2",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 4060",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 40,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://its.weill.cornell.edu/sites/default/files/dell_data_sheet-xps-15-9530-spec-sheet-6-20-23.pdf#page=2",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 4070",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 40,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://its.weill.cornell.edu/sites/default/files/dell_data_sheet-xps-15-9530-spec-sheet-6-20-23.pdf#page=2",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-15-9530-RTX-4070.723584.0.html",
+            "gpu": "GeForce RTX 4070 Laptop GPU",
+            "core_mhz": 1230,
+            "ram_mhz": 2000,
+            "tdp_w": 50
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        }
+      ]
+    },
+    {
+      "model": "XPS 15 9560",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-15-9560-laptop/resources/manuals",
+      "source": "https://www.notebookcheck.net/Dell-XPS-15-2017-9560-7300HQ-Full-HD-Notebook-Review.195668.0.html",
+      "variants": [
+        {
+          "gpu": "GeForce GTX 1050",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": 1354,
+          "boost_mhz": 1493,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-15-2017-9560-7300HQ-Full-HD-Notebook-Review.195668.0.html",
+            "gpu": "GeForce GTX 1050 Mobile",
+            "core_mhz": 1354,
+            "ram_mhz": 7008,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "clock_source": "https://laptopmedia.com/ca/review/dell-xps-15-kaby-lake-9560-review-geared-up-with-new-hardware-the-new-xps-15-makes-a-compelling-case/",
+          "clock_evidence": "secondary"
+        }
+      ]
+    },
+    {
+      "model": "XPS 15 9570",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-15-9570-laptop/resources/manuals",
+      "source": "https://dl.dell.com/topicspdf/xps-15-9570-laptop_Specifications_zh-cn.pdf#page=16",
+      "variants": [
+        {
+          "gpu": "GeForce GTX 1050",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce GTX 1050 Ti",
+          "vram_gb": 4,
+          "memory": "GDDR5",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-15-9570-i7-UHD.326098.0.html",
+            "gpu": "GeForce GTX 1050 Ti Max-Q",
+            "core_mhz": 1418,
+            "ram_mhz": 1752,
+            "tdp_w": null
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "clock_sample": {
+            "base_mhz": 1290,
+            "boost_mhz": 1417,
+            "scope": "Max-Q only, upper bounds",
+            "url": "https://laptopmedia.com/ca/review/dell-xps-15-9570-review-a-notebook-for-everything/"
+          }
+        }
+      ]
+    },
+    {
+      "model": "XPS 16 9640",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-16-9640-laptop/resources/manuals",
+      "source": "https://cdn.thefpsreview.com/wp-content/uploads/2024/01/XPS-16-_Spec-Sheet.pdf#page=2",
+      "variants": [
+        {
+          "gpu": "GeForce RTX 4050",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 50,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://cdn.thefpsreview.com/wp-content/uploads/2024/01/XPS-16-_Spec-Sheet.pdf#page=2",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 4060",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 50,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://cdn.thefpsreview.com/wp-content/uploads/2024/01/XPS-16-_Spec-Sheet.pdf#page=2",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 4070",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://cdn.thefpsreview.com/wp-content/uploads/2024/01/XPS-16-_Spec-Sheet.pdf#page=2",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-16-9640-review-The-multimedia-laptop-with-4K-OLED-and-an-annoying-touch-bar.825261.0.html",
+            "gpu": "GeForce RTX 4070 Laptop GPU",
+            "core_mhz": 2300,
+            "ram_mhz": 2000,
+            "tdp_w": 60
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "XPS 17 9700",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-17-9700-laptop/resources/manuals",
+      "source": "https://dl.dell.com/topicspdf/xps-17-9700-laptop_users-guide_en-us.pdf#page=19",
+      "variants": [
+        {
+          "gpu": "GeForce GTX 1650 Ti",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 2060",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": null,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": null,
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    },
+    {
+      "model": "XPS 17 9710",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-17-9710-laptop/resources/manuals",
+      "source": "https://downloads.dell.com/topicspdf/xps-17-9710-laptop_Setup-Guide_en-us.pdf#page=10",
+      "variants": [
+        {
+          "gpu": "GeForce RTX 3050",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 3060",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-17-9710-Core-i7-RTX-3060.567684.0.html",
+            "gpu": "GeForce RTX 3060 Laptop GPU",
+            "core_mhz": 1282,
+            "ram_mhz": 1500,
+            "tdp_w": 70
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        }
+      ]
+    },
+    {
+      "model": "XPS 17 9720",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-17-9720-laptop/resources/manuals",
+      "source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+      "variants": [
+        {
+          "gpu": "GeForce RTX 3050",
+          "vram_gb": 4,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-17-9720-review-The-premium-multimedia-laptop-starts-to-show-its-age.629514.0.html",
+            "gpu": "GeForce RTX 3050 4GB Laptop GPU",
+            "core_mhz": 1875,
+            "ram_mhz": 1500,
+            "tdp_w": 65
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        },
+        {
+          "gpu": "GeForce RTX 3060",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.computerbase.de/news/notebooks/12-gen-intel-core-dell-xps-15-und-17-wechseln-auf-12900hk-12700h-und-12500h.80096/",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-17-9720-RTX-3060.641994.0.html",
+            "gpu": "GeForce RTX 3060 Laptop GPU",
+            "core_mhz": 1282,
+            "ram_mhz": 1500,
+            "tdp_w": 65
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        }
+      ]
+    },
+    {
+      "model": "XPS 17 9730",
+      "dell_manual": "https://www.dell.com/support/product-details/en-us/product/xps-17-9730-laptop/resources/manuals",
+      "source": "https://www.acp-gruppe.com/hubfs/xps-17-9730-spec-sheet.pdf#page=2",
+      "variants": [
+        {
+          "gpu": "GeForce RTX 4050",
+          "vram_gb": 6,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.acp-gruppe.com/hubfs/xps-17-9730-spec-sheet.pdf#page=2",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 4060",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.acp-gruppe.com/hubfs/xps-17-9730-spec-sheet.pdf#page=2",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        },
+        {
+          "gpu": "GeForce RTX 4070",
+          "vram_gb": 8,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.acp-gruppe.com/hubfs/xps-17-9730-spec-sheet.pdf#page=2",
+          "review": {
+            "url": "https://www.notebookcheck.net/Dell-XPS-17-9730-RTX-4070.731343.0.html",
+            "gpu": "GeForce RTX 4070 Laptop GPU",
+            "core_mhz": 1695,
+            "ram_mhz": 2000,
+            "tdp_w": 70
+          },
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          },
+          "warning": "Review power differs from specification. Check configuration and power mode."
+        },
+        {
+          "gpu": "GeForce RTX 4080",
+          "vram_gb": 12,
+          "memory": "GDDR6",
+          "tgp_w": 60,
+          "base_mhz": null,
+          "boost_mhz": null,
+          "vram_clock_mhz": null,
+          "power_source": "https://www.acp-gruppe.com/hubfs/xps-17-9730-spec-sheet.pdf#page=2",
+          "review": null,
+          "driver_limits_w": {
+            "min": null,
+            "default": null,
+            "max": null
+          }
+        }
+      ]
+    }
+  ],
+  "gpu_reference": [
+    {
+      "gpu": "Quadro M1000M",
+      "core": "993 - 1072 (Boost) MHz",
+      "power": "40 Watt",
+      "memory": "5000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-M1000M.151582.0.html",
+      "architecture": "Maxwell"
+    },
+    {
+      "gpu": "Quadro M1200",
+      "core": "991 - 1150 (Boost) MHz",
+      "power": "45 Watt",
+      "memory": "5000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-M1200-Benchmarks-and-Specs.207414.0.html",
+      "architecture": "Maxwell"
+    },
+    {
+      "gpu": "Quadro P1000",
+      "core": "1493 - 1519 (Boost) MHz",
+      "power": "40 Watt",
+      "memory": "6008 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P1000-Laptop-Graphics-Card.328710.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "Quadro P2000",
+      "core": "1215 - 1468 (Boost) MHz",
+      "power": null,
+      "memory": "6008 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P2000-Laptop-Graphics-Card.328708.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "Quadro T1000",
+      "core": "1395 - 1455 (Boost) MHz",
+      "power": "50 Watt",
+      "memory": "8000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-T1000-Laptop-Graphics-Card.423972.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "Quadro T2000",
+      "core": "1575 - 1785 (Boost) MHz",
+      "power": "60 Watt",
+      "memory": "8000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-T2000-Laptop-Graphics-Card.423971.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "T1200",
+      "core": "855 - 1425 (Boost) MHz",
+      "power": "95 Watt (35 - 95 Watt TGP)",
+      "memory": "10000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-T1200-Laptop-GPU-Benchmarks-and-Specs.532550.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "RTX A2000",
+      "core": "893 - 1687 (Boost) MHz",
+      "power": "95 Watt (35 - 95 Watt TGP)",
+      "memory": "14000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-A2000-Laptop-GPU-GPU-Benchmarks-and-Specs.532536.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "RTX A1000",
+      "core": null,
+      "power": "95 Watt (35 - 95 Watt TGP)",
+      "memory": null,
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-A1000-Laptop-GPU-GPU-Benchmarks-and-Specs.615862.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "RTX 2000 Ada",
+      "core": "1635 - 2115 (Boost) MHz",
+      "power": "115 Watt (35 - 115 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-2000-Ada-Generation-Laptop-GPU-Benchmarks-and-Specs.744893.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "RTX 3500 Ada",
+      "core": "1110 - 1545 (Boost) MHz",
+      "power": "115 Watt (60 - 115 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-3500-Ada-Generation-Laptop-GPU-Benchmarks-and-Specs.744890.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "RTX 4000 Ada",
+      "core": "1530 - 2115 (Boost) MHz",
+      "power": "150 Watt (60 - 150 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-4000-Ada-Generation-Laptop-GPU-Benchmarks-and-Specs.744889.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "RTX 5000 Ada",
+      "core": "930 - 1680 (Boost) MHz",
+      "power": "150 Watt (80 - 150 Watt TGP)",
+      "memory": "20000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-5000-Ada-Generation-Laptop-GPU-Benchmarks-and-Specs.742159.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "GeForce RTX 4090",
+      "core": "1335 - 2040 (Boost) MHz",
+      "power": "150 Watt (80 - 150 Watt TGP)",
+      "memory": "20000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4090-Laptop-GPU-Benchmarks-and-Specs.675091.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "RTX 1000 Ada",
+      "core": null,
+      "power": "115 Watt (35 - 115 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/Nvidia-RTX-1000-Ada-Generation-Laptop-GPU-Benchmarks-and-Specs.808670.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "Quadro RTX 3000",
+      "core": "945 - 1380 (Boost) MHz",
+      "power": "80 Watt",
+      "memory": "14000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-RTX-3000-Laptop-Graphics-Card.423876.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "RTX A3000",
+      "core": "1080 - 1560 (Boost) MHz",
+      "power": "130 Watt (60 - 115 Watt TGP)",
+      "memory": "14000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-A3000-Laptop-GPU-GPU-Benchmarks-and-Specs.532063.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "Quadro M2000M",
+      "core": "1038 - 1197 (Boost) MHz",
+      "power": "55 Watt",
+      "memory": "5000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-M2000M.151581.0.html",
+      "architecture": "Maxwell"
+    },
+    {
+      "gpu": "Quadro M2200",
+      "core": "694 - 1038 (Boost) MHz",
+      "power": "55 Watt",
+      "memory": "5508 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-M2200-GPU-Benchmarks-and-Specs.210908.0.html",
+      "architecture": "Maxwell"
+    },
+    {
+      "gpu": "Quadro P3200",
+      "core": "708 - 1202 - 1228 (Boost) MHz",
+      "power": "78 Watt",
+      "memory": "7008 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P3200-GPU.286598.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "Quadro RTX 4000",
+      "core": "1110 - 1560 (Boost) MHz",
+      "power": "110 Watt",
+      "memory": "14000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-RTX-4000-Laptop-Graphics-Card.423873.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "Quadro RTX 5000",
+      "core": "1035 / 1350 - 1545 / 1770 (Boost) MHz",
+      "power": "110 / 150 Watt",
+      "memory": "14000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-RTX-5000-Laptop-Graphics-Card.423752.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "RTX A4000",
+      "core": "780 - 1680 (Boost) MHz",
+      "power": "140 Watt (80 - 125 Watt TGP)",
+      "memory": "12000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-A4000-Laptop-GPU-GPU-Benchmarks-and-Specs.532055.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "RTX A5000",
+      "core": "1215 - 1770 (Boost) MHz",
+      "power": "165 Watt (80 - 150 Watt TGP)",
+      "memory": "14000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-A5000-Laptop-GPU-GPU-Benchmarks-and-Specs.532040.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "RTX A4500",
+      "core": "930 - 1500 (Boost) MHz",
+      "power": "140 Watt (80 - 140 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-A4500-Laptop-GPU-GPU-Benchmarks-and-Specs.615856.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "RTX A5500",
+      "core": "810 - 1380 (Boost) MHz",
+      "power": "165 Watt (80 - 165 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-RTX-A5500-Laptop-GPU-Benchmarks-and-Specs.615825.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "GeForce RTX 3080 Ti",
+      "core": "975 - 1590 (Boost) MHz",
+      "power": "150 Watt (80 - 150 Watt TGP)",
+      "memory": "14000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-3080-Ti-Laptop-GPU-GPU-Benchmarks-and-Specs.588451.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "Quadro M3000M",
+      "core": "1050 MHz",
+      "power": "75 Watt",
+      "memory": "5000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-M3000M.151580.0.html",
+      "architecture": "Maxwell"
+    },
+    {
+      "gpu": "Quadro M4000M",
+      "core": "975 - 1013 (Boost) MHz",
+      "power": "100 Watt",
+      "memory": "5012 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-M4000M.151579.0.html",
+      "architecture": "Maxwell"
+    },
+    {
+      "gpu": "Quadro M5000M",
+      "core": "962 - 1051 (Boost) MHz",
+      "power": "100 Watt",
+      "memory": "5000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-M5000M.151578.0.html",
+      "architecture": "Maxwell"
+    },
+    {
+      "gpu": "Quadro P3000",
+      "core": "1088 - 1215 (Boost) MHz",
+      "power": "75 Watt",
+      "memory": "7008 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P3000.191075.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "Quadro P4000",
+      "core": "1202 - 1228 (Boost) MHz",
+      "power": "73.4 Watt",
+      "memory": "6006 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P4000-Benchmarks-and-Specs.191074.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "Quadro P5000",
+      "core": "1164 - 1506 (Boost) MHz",
+      "power": "100 Watt",
+      "memory": "6006 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P5000.191073.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "Quadro P4200",
+      "core": "1215 - 1480 (Boost) MHz",
+      "power": "115 Watt",
+      "memory": "7132 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P4200-laptop-GPU.302938.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "Quadro P5200",
+      "core": "1316 - 1569 (Boost) MHz",
+      "power": "150 Watt",
+      "memory": "7216 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-Quadro-P5200-Workstation-GPU.239818.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "GeForce RTX 4050",
+      "core": "2070 - 2370 (Boost) MHz",
+      "power": "115 Watt (35 - 115 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4050-Laptop-GPU-Benchmarks-and-Specs.675695.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "GeForce GTX 1650",
+      "core": "1380 - 1560 (Boost) MHz",
+      "power": "50 Watt",
+      "memory": "12000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-GTX-1650-Laptop-GPU.416044.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "GeForce GTX 1650 Ti",
+      "core": "1350 - 1485 (Boost) MHz",
+      "power": "50 Watt (50 - 80 Watt TGP)",
+      "memory": "12000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-GTX-1650-Ti-Mobile-GPU-Benchmarks-and-Specs.452628.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "GeForce RTX 3050",
+      "core": "1238 - 1500 (Boost) MHz",
+      "power": "60 Watt (35 - 80 Watt TGP)",
+      "memory": "12000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-3050-Laptop-GPU-Benchmarks-and-Specs.513790.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "GeForce RTX 3050 Ti",
+      "core": "1222 - 1485 (Boost) MHz",
+      "power": "60 Watt (35 - 80 Watt TGP)",
+      "memory": "12000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-3050-Ti-Laptop-GPU-Benchmarks-and-Specs.527430.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "GeForce RTX 4060",
+      "core": "1545 - 2370 (Boost) MHz",
+      "power": "115 Watt (35 - 115 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4060-Laptop-GPU-Benchmarks-and-Specs.675692.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "GeForce RTX 4070",
+      "core": "1605 - 2175 (Boost) MHz",
+      "power": "115 Watt (35 - 115 Watt TGP)",
+      "memory": "16000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4070-Laptop-GPU-Benchmarks-and-Specs.675690.0.html",
+      "architecture": "Ada Lovelace"
+    },
+    {
+      "gpu": "GeForce GTX 1050",
+      "core": "1354 - 1493 (Boost) MHz",
+      "power": "53 Watt",
+      "memory": "7000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-GTX-1050-Notebook.178614.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "GeForce GTX 1050 Ti",
+      "core": "1493 - 1620 (Boost) MHz",
+      "power": "64 Watt",
+      "memory": "7000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-GTX-1050-Ti-Notebook.168400.0.html",
+      "architecture": "Pascal"
+    },
+    {
+      "gpu": "GeForce RTX 2060",
+      "core": "960 - 1200 (Boost) MHz",
+      "power": "80-90 Watt",
+      "memory": "14000 MHz",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-2060-Laptop-Graphics-Card.384946.0.html",
+      "architecture": "Turing"
+    },
+    {
+      "gpu": "GeForce RTX 3060",
+      "core": "817 - 1702 (Boost) MHz",
+      "power": "115 Watt (60 - 115 Watt TGP)",
+      "memory": "14000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-3060-Mobile-GPU-Benchmarks-and-Specs.497453.0.html",
+      "architecture": "Ampere"
+    },
+    {
+      "gpu": "GeForce RTX 4080",
+      "core": "1860 - 2280 (Boost) MHz",
+      "power": "150 Watt (60 - 150 Watt TGP)",
+      "memory": "20000 effective (source units)",
+      "url": "https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4080-Laptop-GPU-Benchmarks-and-Specs.675174.0.html",
+      "architecture": "Ada Lovelace"
+    }
+  ]
+}

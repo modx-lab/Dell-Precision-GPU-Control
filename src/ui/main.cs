@@ -268,6 +268,8 @@ partial class Ui
         boostText = F<TextBlock>("BoostText"); autoText = F<TextBlock>("AutoText"); noteText = F<TextBlock>("NoteText");
         quiet = F<RadioButton>("Quiet"); mid = F<RadioButton>("Mid"); full = F<RadioButton>("Full"); custom = F<Slider>("Custom");
         memory = F<Slider>("Memory");
+        custom.SizeChanged += delegate { DrawMarks(""); };
+        F<Slider>("cCustom").SizeChanged += delegate { DrawMarks("c"); };
         boost = F<CheckBox>("Boost"); auto = F<CheckBox>("Auto"); note = F<Border>("Note"); controls = F<StackPanel>("Controls");
         Collect(win);
         RadioButton[] lang = { F<RadioButton>("Ru"), F<RadioButton>("Uk"), F<RadioButton>("En") };
@@ -538,6 +540,8 @@ partial class Ui
         else if (mhz > 0) limit = mhz;
         string msg = unsupported ? L.T("Ограничение частоты не поддерживается этой видеокартой.") : refused ? L.T("Команда отклонена драйвером: ") + r.Replace("\r\n", " ") : null;
         bool coreOk = !refused;
+        if (unsupported) features.Core = false;
+        else if (coreOk && mhz > 0) features.Core = true;
         bool memoryOk = false;
         if (steps.Length > 1 && (coreOk || mhz == 0) && (mem > 0 || memoryLimit > 0 || mhz == 0))
         {
@@ -546,10 +550,12 @@ partial class Ui
             {
                 memoryLimit = mem;
                 memoryOk = true;
+                if (mem > 0) features.Memory = true;
             }
             else
             {
                 msg = (msg == null ? "" : msg + " ") + L.T("Не удалось изменить предел видеопамяти. ") + error;
+                if (error.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) >= 0) features.Memory = false;
                 if (mem == 0) refused = true;
                 if (queued < 0) SetSliders(0, memoryLimit);
             }
@@ -580,10 +586,9 @@ partial class Ui
         string tip = ok ? L.T("Ограничение применено драйвером") : refused ? L.T("Ограничение отклонено драйвером") :
             limit > 0 ? L.T("Установлен предел ") + limit + L.T(" МГц, фактическая частота ядра ") + clock.ToString("0") + L.T(" МГц") : L.T("Ограничение частоты не установлено");
         if (memoryLimit > 0) tip += "\nVRAM: " + memoryLimit + L.T(" МГц");
-        F<Border>("Presets").ToolTip = F<TextBlock>("Limit").ToolTip = F<TextBlock>("cLimit").ToolTip = tip;
+        F<Border>("Presets").ToolTip = F<TextBlock>("Limit").ToolTip = tip;
         F<TextBlock>("Limit").Text = !found ? "—" : ok ? at : L.T(broken ? "Не действует" : "Без ограничений");
-        F<TextBlock>("cLimit").Text = !found ? L.T(initialized ? "Видеокарта NVIDIA не обнаружена" : "Определение модели…") : ok ? L.T("Предел ") + at : L.T(broken ? "Предел не действует" : "Без ограничений");
-        foreach (string name in new[] { "Limit", "cLimit" }) F<TextBlock>(name).SetResourceReference(TextBlock.ForegroundProperty, bad ? "Bad" : "Fg");
+        F<TextBlock>("Limit").SetResourceReference(TextBlock.ForegroundProperty, bad ? "Bad" : "Fg");
         ShowValues();
         if (working || !controls.IsEnabled) return;
 
@@ -606,9 +611,6 @@ partial class Ui
             F<TextBlock>(name).SetResourceReference(TextBlock.ForegroundProperty, hot ? "Bad" : rest ? "Dim" : "Fg");
         if (!hot && !rest) F<TextBlock>("PowerIco").Foreground = Brushes.MediumSeaGreen;
         ShowCaps();
-        TextBlock line = F<TextBlock>("cState");
-        line.Text = found ? L.T(hot ? "Активна · перегрев" : status) : " ";
-        if (hot || rest) line.SetResourceReference(TextBlock.ForegroundProperty, hot ? "Bad" : "Dim"); else line.Foreground = Brushes.Green;
         if (page == "InfoPage") ShowInfo();
         ShowTable();
         SetTray(asleep ? ok ? iconOnSleep : iconOffSleep : ok ? iconOn : iconOff);
@@ -746,6 +748,9 @@ partial class Ui
         List<Proc> list = shown ? Sys.Programs(pow, await loads) : null;
         if (metrics == null)
         {
+            features.Source = "—"; watts = hotSpot = double.NaN;
+            ShowTable();
+            if (page == "InfoPage") ShowInfo();
             refreshAfterFailure = true;
             next = DateTime.Now.AddSeconds(5);
             Say(L.T("Не удалось получить данные видеокарты: ") + error);
@@ -757,9 +762,7 @@ partial class Ui
             if (autoRestore && !refused && requested > 0) restorePending = true;
             if (noteText.Text.StartsWith(L.T("Не удалось получить данные видеокарты: "))) Say(null);
         }
-        if (shown) watts = 0;
-        foreach (string l in pow.Split('\n'))
-            if ((l.Contains("Current Power Limit") || l.TrimStart().StartsWith("Power Limit")) && !l.Contains("N/A")) { watts = Num(l.Substring(l.IndexOf(':') + 1).Replace("W", "")); break; }
+        ReadTelemetry(metrics, pow, shown);
         double c = metrics.Core;
         asleep = false;
         currentMemory = metrics.Memory;

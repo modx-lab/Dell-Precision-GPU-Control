@@ -11,6 +11,7 @@ sealed class GpuMetrics
 {
     public double Watts, Temperature, Load, Core, Memory, UsedMiB, TotalMiB, Bus, Encoder, Decoder;
     public ClockEvents Events;
+    public string Source = "nvidia-smi";
 
     public static GpuMetrics Parse(string csv, int expected)
     {
@@ -51,7 +52,7 @@ sealed class SensorReader
         if (!string.IsNullOrEmpty(pci) && DateTime.UtcNow >= retry)
         {
             var metrics = Nvml.Read(pci);
-            if (metrics != null) return metrics;
+            if (metrics != null) { metrics.Source = "NVML"; return metrics; }
             retry = DateTime.UtcNow.AddMinutes(1);
         }
         return smi.Read(out error);

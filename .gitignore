@@ -1,4 +1,5 @@
 releases/
 build/
 reddit/
-/docs/
+docs/
+tests/

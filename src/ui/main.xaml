@@ -88,7 +88,7 @@
   <Style x:Key="cPart" TargetType="TextBlock"><Setter Property="TextAlignment" Value="Center"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="Margin" Value="4,0"/></Style>
   <Style x:Key="cSplit" TargetType="Border"><Setter Property="Width" Value="1"/><Setter Property="Margin" Value="0,6"/><Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="Background" Value="{DynamicResource BarSplit}"/></Style>
   <DataTemplate x:Key="InfoRow"><Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,5"><DockPanel>
-    <TextBlock Text="{Binding Value}" Style="{StaticResource Label}" MaxWidth="150" TextWrapping="Wrap" TextAlignment="Right" DockPanel.Dock="Right"/><TextBlock Text="{Binding Key}" Style="{StaticResource Sub}" Margin="0,0,8,0"/></DockPanel></Border></DataTemplate>
+    <TextBlock Text="{Binding Value}" Style="{StaticResource Label}" MaxWidth="150" TextWrapping="Wrap" TextAlignment="Right" DockPanel.Dock="Right"/><TextBlock Text="{Binding Key}" TextWrapping="Wrap" Style="{StaticResource Sub}" Margin="0,0,8,0"/></DockPanel></Border></DataTemplate>
   <Style x:Key="cList" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#A0A0A0"/></Style>
   <Style x:Key="cHead" TargetType="Border"><Setter Property="BorderBrush" Value="#E5E5E5"/><Setter Property="BorderThickness" Value="1,0,0,0"/><Setter Property="Padding" Value="0,0,1,0"/></Style>
   <Style x:Key="cSort" TargetType="Button"><Setter Property="FocusVisualStyle" Value="{StaticResource cFocus}"/><Setter Property="Foreground" Value="Black"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
@@ -191,8 +191,8 @@
    <Border Grid.Row="1" Style="{StaticResource CardBox}" Margin="0,12,0,0" Padding="14,11,14,11"><DockPanel LastChildFill="False">
     <StackPanel x:Name="Controls" DockPanel.Dock="Top"><TextBlock Text="Ограничения" Style="{StaticResource Title}" Margin="0,0,0,9"/>
      <DockPanel><TextBlock x:Name="CustomNum" DockPanel.Dock="Right" FontWeight="SemiBold"/><TextBlock Text="Ядро, МГц"/></DockPanel>
-      <DockPanel Margin="0,4,0,0"><RepeatButton x:Name="CoreDn" Style="{StaticResource Spin}" Tag="M4,0L0,4 4,8" AutomationProperties.Name="Уменьшить предел ядра"/><RepeatButton x:Name="CoreUp" DockPanel.Dock="Right" Style="{StaticResource Spin}" Tag="M0,0L4,4 0,8" AutomationProperties.Name="Увеличить предел ядра"/>
-       <Slider x:Name="Custom" Minimum="300" Maximum="2100" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" Margin="6,0" AutomationProperties.Name="Ядро, МГц"/></DockPanel>
+      <DockPanel Margin="0,0,0,4"><RepeatButton x:Name="CoreDn" Style="{StaticResource Spin}" Tag="M4,0L0,4 4,8" AutomationProperties.Name="Уменьшить предел ядра"/><RepeatButton x:Name="CoreUp" DockPanel.Dock="Right" Style="{StaticResource Spin}" Tag="M0,0L4,4 0,8" AutomationProperties.Name="Увеличить предел ядра"/>
+       <Grid><Slider x:Name="Custom" Minimum="300" Maximum="2100" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" Margin="6,0" AutomationProperties.Name="Ядро, МГц"/><Canvas x:Name="Markers" Height="0" VerticalAlignment="Bottom" IsHitTestVisible="False"/></Grid></DockPanel>
      <StackPanel x:Name="MemoryRow" Visibility="Collapsed" Margin="0,10,0,0">
       <DockPanel><TextBlock x:Name="MemoryNum" DockPanel.Dock="Right" FontWeight="SemiBold"/><TextBlock Text="Память, МГц"/></DockPanel>
       <DockPanel Margin="0,4,0,0"><RepeatButton x:Name="MemDn" Style="{StaticResource Spin}" Tag="M4,0L0,4 4,8" AutomationProperties.Name="Уменьшить предел памяти"/><RepeatButton x:Name="MemUp" DockPanel.Dock="Right" Style="{StaticResource Spin}" Tag="M0,0L4,4 0,8" AutomationProperties.Name="Увеличить предел памяти"/>
@@ -268,14 +268,14 @@
  <!-- О программе, общая для всех тем -->
  <Border x:Name="InfoPage" Background="{DynamicResource Bg}" Visibility="Collapsed"><StackPanel Margin="14">
   <DockPanel><Button x:Name="BackInfo" Style="{StaticResource IcoBtn}" Content="&#xE72B;" Margin="0,0,12,0" AutomationProperties.Name="Назад"/>
-   <Button x:Name="CopyInfo" MinHeight="32" MinWidth="200" DockPanel.Dock="Right" Content="Скопировать информацию" Style="{StaticResource Btn2}"/><TextBlock Text="О программе" Style="{StaticResource H1}" VerticalAlignment="Center"/></DockPanel>
+   <Button x:Name="CopyInfo" MinHeight="32" MinWidth="200" DockPanel.Dock="Right" Content="Скопировать диагностику" Style="{StaticResource Btn2}"/><TextBlock Text="О программе" Style="{StaticResource H1}" VerticalAlignment="Center"/></DockPanel>
   <Grid x:Name="InfoCards" Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="292"/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <StackPanel>
     <StackPanel Margin="0,0,0,12" Orientation="Horizontal" HorizontalAlignment="Center" Height="74">
      <Border Width="54" Height="54" Background="{StaticResource Logo}" Margin="0,0,13,0"/>
      <TextBlock VerticalAlignment="Center" FontFamily="{DynamicResource Display}" FontSize="23" FontWeight="Bold" LineHeight="27" LineStackingStrategy="BlockLineHeight"><Run Text="Dell Precision"/><LineBreak/><Run Text="GPU Control" Foreground="{DynamicResource LogoText}"/></TextBlock></StackPanel>
     <Border Style="{StaticResource CardBox}" Padding="14,11,14,7"><StackPanel><TextBlock x:Name="InfoLaptop" Style="{StaticResource Title}" TextWrapping="Wrap" Margin="0,0,0,8"/><ItemsControl x:Name="Machine" Focusable="False" ItemTemplate="{StaticResource InfoRow}"/></StackPanel></Border>
-    <Border Style="{StaticResource CardBox}" Padding="14,11,14,7" Margin="0,12,0,0"><StackPanel><TextBlock Text="Программа" Style="{StaticResource Title}" Margin="0,0,0,8"/><ItemsControl x:Name="AppInfo" Focusable="False" ItemTemplate="{StaticResource InfoRow}"/></StackPanel></Border></StackPanel>
+    <Border Style="{StaticResource CardBox}" Padding="14,11,14,7" Margin="0,12,0,0"><StackPanel><TextBlock Text="Программа" Style="{StaticResource Title}" Margin="0,0,0,8"/><ItemsControl x:Name="Database" Focusable="False" ItemTemplate="{StaticResource InfoRow}"/><ItemsControl x:Name="AppInfo" Focusable="False" ItemTemplate="{StaticResource InfoRow}"/></StackPanel></Border></StackPanel>
    <Border x:Name="InfoCard" Style="{StaticResource CardBox}" Padding="14,11,14,7"><StackPanel><TextBlock x:Name="InfoGpu" Style="{StaticResource Title}" TextWrapping="Wrap" Margin="0,0,0,8"/><ItemsControl x:Name="Details" Focusable="False" ItemTemplate="{StaticResource InfoRow}"/></StackPanel></Border></Grid>
  </StackPanel></Border>
  <!-- Классическая тема: главная -->
@@ -296,8 +296,8 @@
     <HeaderedContentControl Grid.Row="2" Header="Ограничения" Style="{StaticResource cGroup}" Padding="10,11,10,9" Margin="0,10,0,0"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
      <StackPanel IsEnabled="{Binding IsEnabled, ElementName=Controls}">
       <DockPanel><TextBlock x:Name="cCore" DockPanel.Dock="Right"/><TextBlock Text="Ядро, МГц"/></DockPanel>
-      <DockPanel Margin="0,5,0,0"><RepeatButton x:Name="cCoreDn" Style="{StaticResource cSpin}" Tag="M4.5,0L0,4.5 4.5,9z" AutomationProperties.Name="Уменьшить предел ядра"/><RepeatButton x:Name="cCoreUp" DockPanel.Dock="Right" Style="{StaticResource cSpin}" Tag="M0,0L4.5,4.5 0,9z" AutomationProperties.Name="Увеличить предел ядра"/>
-       <Slider x:Name="cCustom" Style="{StaticResource cSlider}" Minimum="300" Maximum="{Binding Maximum, ElementName=Custom}" Value="{Binding Value, ElementName=Custom}" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" AutomationProperties.Name="Ядро, МГц"/></DockPanel>
+      <DockPanel Margin="0,2,0,3"><RepeatButton x:Name="cCoreDn" Style="{StaticResource cSpin}" Tag="M4.5,0L0,4.5 4.5,9z" AutomationProperties.Name="Уменьшить предел ядра"/><RepeatButton x:Name="cCoreUp" DockPanel.Dock="Right" Style="{StaticResource cSpin}" Tag="M0,0L4.5,4.5 0,9z" AutomationProperties.Name="Увеличить предел ядра"/>
+       <Grid><Slider x:Name="cCustom" Style="{StaticResource cSlider}" Minimum="300" Maximum="{Binding Maximum, ElementName=Custom}" Value="{Binding Value, ElementName=Custom}" SmallChange="25" LargeChange="100" TickFrequency="25" IsSnapToTickEnabled="True" AutomationProperties.Name="Ядро, МГц"/><Canvas x:Name="cMarkers" Height="0" VerticalAlignment="Bottom" IsHitTestVisible="False"/></Grid></DockPanel>
       <StackPanel Margin="0,13,0,0" Visibility="{Binding Visibility, ElementName=MemoryRow}">
        <DockPanel><TextBlock x:Name="cMem" DockPanel.Dock="Right"/><TextBlock Text="Память, МГц"/></DockPanel>
        <DockPanel Margin="0,5,0,0"><RepeatButton x:Name="cMemDn" Style="{StaticResource cSpin}" Tag="M4.5,0L0,4.5 4.5,9z" AutomationProperties.Name="Уменьшить предел памяти"/><RepeatButton x:Name="cMemUp" DockPanel.Dock="Right" Style="{StaticResource cSpin}" Tag="M0,0L4.5,4.5 0,9z" AutomationProperties.Name="Увеличить предел памяти"/>
@@ -309,7 +309,18 @@
    </Grid>
    <Grid x:Name="cRight" Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <HeaderedContentControl x:Name="cGpu" Style="{StaticResource cGroup}" Padding="8,7,8,5"><StackPanel>
-     <TextBlock x:Name="cLive" TextAlignment="Center" Margin="0,2"/><TextBlock x:Name="cLimit" TextAlignment="Center" Margin="0,2"/><TextBlock x:Name="cState" TextAlignment="Center" Margin="0,2"/>
+     <UniformGrid Columns="3" TextElement.Foreground="#505050">
+      <TextBlock Text="GPU" TextAlignment="Center"/><TextBlock Text="Hot Spot" TextAlignment="Center"/><TextBlock Text="Потребление" TextAlignment="Center"/>
+     </UniformGrid>
+     <UniformGrid Columns="3" TextElement.FontWeight="SemiBold" TextElement.FontSize="15">
+      <TextBlock x:Name="cTemp" TextAlignment="Center"/><TextBlock x:Name="cHotSpot" TextAlignment="Center"/><TextBlock x:Name="cLive" TextAlignment="Center"/>
+     </UniformGrid>
+     <Border BorderThickness="0,1,0,0" BorderBrush="#D3D3D3" Margin="4,3,4,0" Padding="0,3,0,0">
+      <UniformGrid Columns="2">
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"><TextBlock Text="Ядро" Foreground="#505050" Margin="0,0,6,0"/><TextBlock x:Name="cCoreNow" FontWeight="SemiBold"/></StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"><TextBlock Text="VRAM" Foreground="#505050" Margin="0,0,6,0"/><TextBlock x:Name="cMemoryNow" FontWeight="SemiBold"/></StackPanel>
+      </UniformGrid>
+     </Border>
     </StackPanel></HeaderedContentControl>
     <Border Grid.Row="1" Style="{StaticResource cList}" Margin="0,12,0,8"><Grid x:Name="cTable" Margin="0,0,0,3"/></Border>
     <DockPanel Grid.Row="2" Margin="8,3"><StackPanel x:Name="cCaps" DockPanel.Dock="Right" Orientation="Horizontal" Height="20" Margin="8,-2,0,-2" Background="Transparent" TextElement.FontWeight="Bold"/><TextBlock Text="Причина ограничения" TextTrimming="CharacterEllipsis"/></DockPanel>

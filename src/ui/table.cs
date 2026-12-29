@@ -63,7 +63,7 @@ partial class Ui
         F<HeaderedContentControl>("cGpu").Header = found ? name : "NVIDIA";
         F<TextBlock>("GpuName").Text = found ? name : initialized ? L.T("Видеокарта NVIDIA не обнаружена") : "NVIDIA";
         F<TextBlock>("Live").Text = mhz.Length == 0 ? "—" : Now(iCore) + " / " + Now(iMemory) + mhz;
-        F<TextBlock>("cLive").Text = L.T("Ядро") + " " + Now(iCore) + " · " + L.T("память ") + Now(iMemory) + mhz;
+        ClassicSummary();
         F<TextBlock>("Watts").Text = F<TextBlock>("cWatts").Text = !asleep && watts > 0 ? Fmt(watts, L.T("Вт")) : "—";
     }
     string Now(int i) { return Cell(asleep ? double.NaN : now[i], i); }
