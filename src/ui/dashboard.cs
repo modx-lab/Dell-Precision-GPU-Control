@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
@@ -12,137 +12,9 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using WF = System.Windows.Forms;
 
-// Датчики NVAPI, раскладка данных из LibreHardwareMonitor
-static class Thermal
-{
-    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
-    [DllImport("nvapi64.dll", CallingConvention = CallingConvention.Cdecl)]
-    static extern IntPtr nvapi_QueryInterface(uint id);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int Simple();
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int Enumerate([Out] IntPtr[] handles, out int count);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int Bus(IntPtr handle, out uint bus);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int Sensors(IntPtr handle, [In, Out] int[] values);
-    // Причины ограничения частоты (PerfCap Reason)
-    static int Limits(IntPtr gpu)
-    {
-        var read = Function<Sensors>(0x3D358A0C);
-        int[] data = new int[340];
-        data[0] = (1 << 16) | (data.Length * sizeof(int));
-        return read != null && read(gpu, data) == 0 ? data[4] & 31 : -1;
-    }
-    static T Function<T>(uint id) where T : class
-    {
-        IntPtr p = nvapi_QueryInterface(id);
-        return p == IntPtr.Zero ? null : Marshal.GetDelegateForFunctionPointer(p, typeof(T)) as T;
-    }
-
-    public static double Read(string pci, bool temperature, out string memoryType, out int limits)
-    {
-        memoryType = "—"; limits = -1;
-        uint wanted;
-        var parts = pci.Split(':');
-        if (parts.Length != 3 || !uint.TryParse(parts[1], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out wanted)) return double.NaN;
-        try
-        {
-            var start = Function<Simple>(0x0150E828);
-            var stop = Function<Simple>(0xD22BDD7E);
-            if (start == null || stop == null || start() != 0) return double.NaN;
-            try
-            {
-                var list = Function<Enumerate>(0xE5AC921F);
-                var bus = Function<Bus>(0x1BE0B8E5);
-                var read = Function<Sensors>(0x65FE3AAD);
-                var handles = new IntPtr[64];
-                int count;
-                if (list == null || bus == null || list(handles, out count) != 0) return double.NaN;
-                for (int i = 0; i < count; i++)
-                {
-                    uint id;
-                    if (bus(handles[i], out id) != 0 || id != wanted) continue;
-                    // NvAPI_GPU_GetRamType
-                    var ram = Function<Bus>(0x57F7CAAC);
-                    uint kind;
-                    if (ram != null && ram(handles[i], out kind) == 0)
-                    {
-                        switch (kind)
-                        {
-                            case 8: memoryType = "GDDR5"; break;
-                            case 10: memoryType = "GDDR5X"; break;
-                            case 14: memoryType = "GDDR6"; break;
-                        }
-                    }
-                    limits = Limits(handles[i]);
-                    if (!temperature || read == null) break;
-                    int[] data = new int[2 + 8 + 32];
-                    data[0] = (2 << 16) | (data.Length * sizeof(int));
-                    data[1] = 3;
-                    if (read(handles[i], data) != 0) break;
-                    // data[10] ядро, data[11] Hot Spot
-                    double hot = data[11] / 256.0;
-                    if (hot > 0 && hot < 150 && data[11] >= data[10]) return hot;
-                }
-            }
-            finally { stop(); }
-        }
-        catch (DllNotFoundException) { }
-        catch (EntryPointNotFoundException) { }
-        catch (BadImageFormatException) { }
-        return double.NaN;
-    }
-}
-
-// Сведения о ноутбуке и Windows
-static class Machine
-{
-    [DllImport("kernel32.dll")] static extern bool GetPhysicallyInstalledSystemMemory(out long kb);
-    const string Board = @"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\", Setup = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion";
-    public static readonly string Cpu = Clean(Regex.Replace(Value(Board + @"CentralProcessor\0","ProcessorNameString"),@"\((R|TM)\)|^\d+th Gen | CPU\b| @.*$",""));
-    public static readonly string Bios = Clean(Value(Board + "BIOS","BIOSVersion")), Windows = Edition(), Build = Release();
-    public static readonly double Ram = Installed();
-
-    static string Value(string key, string name) { return Convert.ToString(Microsoft.Win32.Registry.GetValue(key,name,"")); }
-    static string Clean(string s) { s = Regex.Replace(s,@"\s+"," ").Trim(); return s.Length == 0 ? "—" : s; }
-    static double Installed() { long kb; return GetPhysicallyInstalledSystemMemory(out kb) ? kb / 1048576.0 : double.NaN; }
-    // В реестре Windows 11 тоже названа Windows 10
-    static string Edition()
-    {
-        int build; string name = Value(Setup,"ProductName").Replace("Windows ","");
-        if (int.TryParse(Value(Setup,"CurrentBuild"),out build) && build >= 22000 && name.StartsWith("10 ")) name = "11 " + name.Substring(3);
-        return Clean(name);
-    }
-    static string Release()
-    {
-        string version = Value(Setup,"DisplayVersion"), build = Value(Setup,"CurrentBuild"), patch = Value(Setup,"UBR");
-        return Clean((version.Length > 0 ? version + ", " : "") + build + (patch.Length > 0 ? "." + patch : ""));
-    }
-    public static string Supply()
-    {
-        var s = WF.SystemInformation.PowerStatus;
-        if (s.PowerLineStatus == WF.PowerLineStatus.Online) return L.T("От сети");
-        if (s.PowerLineStatus != WF.PowerLineStatus.Offline) return "—";
-        return L.T("Батарея") + (s.BatteryLifePercent <= 1 ? " " + Math.Round(s.BatteryLifePercent * 100) + " %" : "");
-    }
-}
-
 partial class Ui
 {
-    const string Basic = "power.draw,temperature.gpu,utilization.gpu,clocks.gr,clocks.mem";
-    const string Extra = ",memory.used,memory.total,utilization.memory,utilization.encoder,utilization.decoder";
-    const string Reasons = ",clocks_event_reasons.sw_power_cap,clocks_event_reasons.hw_thermal_slowdown,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_power_brake_slowdown,clocks_event_reasons.gpu_idle,clocks_event_reasons.hw_slowdown";
-    string query = Basic + Extra + Reasons;
-    // Старые драйверы знают не все поля
-    string ReadMetrics()
-    {
-        string result = "";
-        foreach (string fields in new[] { query, Basic + Extra + Reasons.Replace("clocks_event", "clocks_throttle"), Basic + Extra, Basic + ",memory.used,memory.total", Basic }.Distinct())
-        {
-            int code = Sys.Exec("nvidia-smi.exe", "-i 0 --query-gpu=" + fields + " --format=csv,noheader,nounits", out result);
-            if (code == 0) { query = fields; return result; }
-            if (code != 2 && result.IndexOf("not a valid field", StringComparison.OrdinalIgnoreCase) < 0) break;
-        }
-        return result;
-    }
-
+    readonly SensorReader sensors = new SensorReader();
     string adapter = "", pci = "";
     static string Field(string report, string name)
     {
@@ -221,11 +93,12 @@ partial class Ui
         }
     }
     string CapTip() { return "PerfCap Reason" + (asleep || caps == 0 ? "" : string.Concat(CapCodes.Select((s, i) => (caps >> i & 1) == 0 ? "" : "\n" + s + ": " + L.T(CapNames[i])))); }
-    internal static int ReasonMask(string[] f)
+    internal static int ReasonMask(ClockEvents flags)
     {
-        Func<int,bool> on = i => i < f.Length && f[i].Trim() == "Active";
-        bool power = on(10) || on(13), heat = on(11) || on(12);
-        return (power ? Pwr : 0) | (heat ? Thrm : 0) | (on(14) ? Idle : 0) | (on(15) && !on(11) && !on(13) ? Hardware : 0);
+        bool power = (flags & (ClockEvents.Power | ClockEvents.Brake)) != 0;
+        bool heat = (flags & (ClockEvents.HardwareHeat | ClockEvents.SoftwareHeat)) != 0;
+        bool hardware = (flags & (ClockEvents.Hardware | ClockEvents.HardwareHeat | ClockEvents.Brake)) == ClockEvents.Hardware;
+        return (power ? Pwr : 0) | (heat ? Thrm : 0) | ((flags & ClockEvents.Idle) != 0 ? Idle : 0) | (hardware ? Hardware : 0);
     }
     // Под нагрузкой драйвер отвечает Idle, если частоту держит предел программы
     internal static int CapMask(int perf, int reported, bool active, bool atLimit)
@@ -277,27 +150,23 @@ partial class Ui
             .Concat(rows.Select(row => row.Key + ": " + row.Value)));
     }
 
-    internal static string Activity(string[] f, double u, double powerDraw, double coreClock, bool overheat)
+    internal static string Activity(GpuMetrics m, bool overheat)
     {
         if (overheat) return "Перегрев";
-        Func<int,bool> busyEngine = i => i < f.Length && Num(f[i]) > 0;
-        bool working = u > 0 || busyEngine(7) || busyEngine(8) || busyEngine(9);
-        // Карта занята, хотя замер показал 0 %
-        bool elevated = powerDraw >= 15 && coreClock >= 800;
-        if (working || elevated) return "Активна";
-        return u == 0 || f.Length > 14 && f[14].Trim() == "Active" ? "Простой" : "Активна";
+        if (m.Load > 0 || m.Bus > 0 || m.Encoder > 0 || m.Decoder > 0 ||
+            (m.Watts >= 15 && m.Core >= 800)) return "Активна";
+        return m.Load == 0 || (m.Events & ClockEvents.Idle) != 0 ? "Простой" : "Активна";
     }
 
-    void DisplayMetrics(string[] f, double p, double t, double c, double u, int perf)
+    void DisplayMetrics(GpuMetrics m, int perf)
     {
-        currentTemp = t; currentPower = p; load = u;
-        int reported = ReasonMask(f);
-        activity = Activity(f,u,p,c,((Math.Max(perf,0) | reported) & Thrm) != 0 && t >= HotLine);
-        caps = CapMask(perf, reported, activity != "Простой", limit > 0 && !refused && c >= limit - 30) | (activity == "Перегрев" ? Thrm : 0);
-        Func<int,double> value = i => i < f.Length ? Num(f[i]) : double.NaN;
-        if (!double.IsNaN(value(6))) total = value(6);
-        encoder = value(8); decoder = value(9);
-        double[] sample = { c, value(4), u, value(7), value(5) / 1024, t, hotSpot, p };
+        currentTemp = m.Temperature; currentPower = m.Watts; load = m.Load;
+        int reported = ReasonMask(m.Events);
+        activity = Activity(m, ((Math.Max(perf,0) | reported) & Thrm) != 0 && m.Temperature >= HotLine);
+        caps = CapMask(perf, reported, activity != "Простой", limit > 0 && !refused && m.Core >= limit - 30) | (activity == "Перегрев" ? Thrm : 0);
+        if (!double.IsNaN(m.TotalMiB)) total = m.TotalMiB;
+        encoder = m.Encoder; decoder = m.Decoder;
+        double[] sample = { m.Core, m.Memory, m.Load, m.Bus, m.UsedMiB / 1024, m.Temperature, hotSpot, m.Watts };
         for (int i = 0; i < sample.Length; i++) { now[i] = sample[i]; stats[i].Add(sample[i]); }
         ShowStats();
     }
@@ -370,7 +239,7 @@ partial class Ui
         win.Dispatcher.BeginInvoke(new Action(delegate {
             if (e.Mode == Microsoft.Win32.PowerModes.Resume)
             {
-                restorePending = autoRestore; resumeAttempts = 0; adapter = ""; query = Basic + Extra + Reasons;
+                restorePending = autoRestore; resumeAttempts = 0; adapter = ""; sensors.Reset();
             }
             next = DateTime.Now;
             ShowBar();

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -711,8 +711,16 @@ partial class Ui
         if (busy) return;
         if (Sys.Asleep()) { Rest(); return; }
         busy = true;
+        try { await PollActiveGpu(); }
+        finally { busy = false; }
+    }
+
+    async Task PollActiveGpu()
+    {
         bool shown = win.IsVisible;
-        Task<string> q = Task.Run(() => ReadMetrics());
+        string error = "";
+        string device = adapter.Length == 0 ? "" : pci;
+        var q = Task.Run(() => sensors.Read(device, out error));
         var loads = shown ? Task.Run(() => Usage.Read()) : null;
         bool needInfo = adapter.Length == 0;
         string pow = shown || needInfo ? await Task.Run(() => Sys.Smi(needInfo ? "-q" : "-q -d POWER,PIDS")) : "";
@@ -722,7 +730,7 @@ partial class Ui
             pci = Field(pow,"Bus Id");
             slowdown = Num(Field(pow,"GPU Slowdown Temp").Replace(" C",""));
         }
-        string csv = await q;
+        GpuMetrics metrics = await q;
         // У Blackwell этот датчик показывает температуру ядра
         string architecture = Field(adapter, "Product Architecture");
         bool canReadHot = architecture == "Pascal" || architecture == "Turing" ||
@@ -736,13 +744,11 @@ partial class Ui
         }
         else hotSpot = double.NaN;
         List<Proc> list = shown ? Sys.Programs(pow, await loads) : null;
-        busy = false;
-        string[] f = csv.Split(',');
-        if (f.Length < 5 || f.Length != query.Split(',').Length)
+        if (metrics == null)
         {
             refreshAfterFailure = true;
             next = DateTime.Now.AddSeconds(5);
-            Say(L.T("Не удалось получить данные видеокарты: ") + csv);
+            Say(L.T("Не удалось получить данные видеокарты: ") + error);
             return;
         }
         if (refreshAfterFailure)
@@ -754,11 +760,10 @@ partial class Ui
         if (shown) watts = 0;
         foreach (string l in pow.Split('\n'))
             if ((l.Contains("Current Power Limit") || l.TrimStart().StartsWith("Power Limit")) && !l.Contains("N/A")) { watts = Num(l.Substring(l.IndexOf(':') + 1).Replace("W", "")); break; }
-        double p = Num(f[0]), t = Num(f[1]), c = Num(f[3]);
-        double u = Num(f[2]);
+        double c = metrics.Core;
         asleep = false;
-        currentMemory = Num(f[4]);
-        DisplayMetrics(f,p,t,c,u,perf);
+        currentMemory = metrics.Memory;
+        DisplayMetrics(metrics,perf);
         if (shown) ShowPrograms(list);
         pause = activity == "Простой" ? Math.Min(30, Math.Max(4, pause * 2)) : 1.5;
         next = DateTime.Now.AddSeconds(shown ? Math.Min(4, pause) : win.IsVisible ? 0 : trayMode == 0 ? 60 : Math.Max(5,pause));

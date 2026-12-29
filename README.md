@@ -1,4 +1,4 @@
-# Dell Precision GPU Control [v1.0.9](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/tag/v1.0.9)
+# Dell Precision GPU Control v1.0.10
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
@@ -35,8 +35,6 @@ The table shows **upper limits**, not live readings, for a Precision 5560 with a
 
 Limiting the clock speed can reduce performance in games and demanding applications.
 
-> Upgrading from **v1.0.3**? If you used **Quiet**, select it again to apply the new VRAM limit. The app keeps your saved clock limits after an update.
-
 On other GPUs, the limits depend on the clocks reported by the driver. **Quiet** and **Balanced** choose a supported VRAM clock near 90% of the maximum. Only clocks at or above 80% and below 100% qualify. If none qualify, the driver manages VRAM automatically.
 
 ### Manual settings and power limit
@@ -54,6 +52,8 @@ On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/work
 > **I recommend** using Dell Precision GPU Control alongside [ThrottleStop](https://www.techpowerup.com/download/techpowerup-throttlestop/) to tune the CPU. Matching the CPU and GPU power limits to your workload can help the laptop run cooler and more reliably under sustained load.
 
 ## Monitoring
+
+On supported systems, the app reads GPU sensors directly through the NVIDIA Management Library (NVML). After the first reading, refreshing the tray icon no longer starts `nvidia-smi`. With the main window open, the app still uses `nvidia-smi` for the process list and power limit. If NVML cannot provide the required readings, the app automatically falls back to `nvidia-smi` and retries NVML after one minute.
 
 The table lists eight sensors with current, minimum, average and maximum values. The GPU status at the top is **Standby**, **Idle** or **Active**. In standby, the **Now** column shows dashes, and the minimum, average and maximum stay visible.
 

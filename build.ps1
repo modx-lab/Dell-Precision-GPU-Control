@@ -25,10 +25,11 @@ try {
 
     $opt = @('-nologo', '-nowarn:618', '-codepage:65001', '-target:winexe', '-platform:x64', '-optimize', "-lib:$fx\WPF",
         '-r:PresentationCore.dll', '-r:PresentationFramework.dll', '-r:WindowsBase.dll', '-r:System.Xaml.dll', '-r:System.Runtime.Serialization.dll',
-        "-resource:$src\ui.xaml,ui.xaml", "-resource:$resources,PrecisionGpuControl.g.resources",
+        "-resource:$src\ui\main.xaml,ui.xaml", "-resource:$resources,PrecisionGpuControl.g.resources",
         "-win32icon:$src\icons\app.ico", "-win32manifest:$src\app.manifest", "-out:$binary")
     foreach ($i in 'app', 'on', 'off', 'on-sleep', 'off-sleep') { $opt += "-resource:$src\icons\$i.ico,$i.ico" }
-    & "$fx\csc.exe" $opt "$src\Core.cs" "$src\Ui.cs" "$src\Lang.cs" "$src\Monitor.cs" "$src\Classic.cs" "$src\Table.cs" "$src\Usage.cs" "$src\Updates.cs"
+    $sources = Get-ChildItem -LiteralPath $src -Filter *.cs -File -Recurse | Sort-Object FullName | Select-Object -ExpandProperty FullName
+    & "$fx\csc.exe" $opt @sources
     if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 
     Move-Item -LiteralPath $binary -Force -Destination $target
