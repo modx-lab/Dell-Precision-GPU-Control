@@ -1,10 +1,10 @@
-# Dell Precision GPU Control v1.0.13
+# Dell Precision GPU Control v1.0.14
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
 
 Make your Dell Precision laptop run cooler by capping its NVIDIA GPU clock speeds. Pick a ready-made mode or set your own core and memory limits. It may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops. A built-in database of GPU specifications for Precision and XPS laptops [works offline](#offline-gpu-database). The app can switch to another mode on battery power. It also shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU.
 
-<img src="screenshots/main-en-1.0.13.png" width="600" alt="Main window">
+<img src="screenshots/main-en-1.0.14.png" width="600" alt="Main window">
 
 *The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.*
 
@@ -102,7 +102,7 @@ Click **About** at the bottom of the window. The page shows the laptop's process
 
 **Copy diagnostics** puts an English report on the clipboard, including GPU and driver details, power limits and rejected values. The report excludes service tags, usernames, paths and running processes. Nothing is sent automatically. Review the report before sharing it.
 
-<img src="screenshots/info-en-1.0.13.png" width="600" alt="Laptop and GPU information">
+<img src="screenshots/info-en-1.0.14.png" width="600" alt="Laptop and GPU information">
 
 ### Offline GPU database
 
@@ -132,23 +132,23 @@ Click **Settings** at the bottom of the window. Here you can choose English, Rus
 
 **Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off does not affect startup or the battery profile.
 
-<img src="screenshots/settings-en-1.0.13.png" width="600" alt="Settings">
+<img src="screenshots/settings-en-1.0.14.png" width="600" alt="Settings">
 
 ### Themes
 
 **Modern dark** is shown at the top of this page. **Modern light** has the same layout on a white background.
 
-<img src="screenshots/main-light-en-1.0.13.png" width="600" alt="Modern light theme">
+<img src="screenshots/main-light-en-1.0.14.png" width="600" alt="Modern light theme">
 
 #### Classic theme
 
 A gray window in the style of ThrottleStop, with standard Windows buttons and check boxes.
 
-<img src="screenshots/classic-en-1.0.13.png" width="600" alt="Classic theme">
+<img src="screenshots/classic-en-1.0.14.png" width="600" alt="Classic theme">
 
 The **Settings** and **About** pages are laid out the same way in every theme.
 
-<img src="screenshots/classic-settings-en-1.0.13.png" width="600" alt="Classic theme settings">
+<img src="screenshots/classic-settings-en-1.0.14.png" width="600" alt="Classic theme settings">
 
 The bar along the bottom edge stays on every page. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
 
@@ -156,7 +156,7 @@ The bar along the bottom edge stays on every page. It shows the laptop model, RA
 
 A narrow single-column window, available in every theme. The main page has no logo, and the process list has no **Folder** column.
 
-<img src="screenshots/compact-en-1.0.13.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.13.png" width="380" alt="Compact mode, classic theme">
+<img src="screenshots/compact-en-1.0.14.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.14.png" width="380" alt="Compact mode, classic theme">
 
 ## Updates
 
@@ -169,7 +169,7 @@ When the app finds a new version, **Check** turns into **Update and restart**. C
 
 Version 1.0.14 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
-<img src="screenshots/update-en-1.0.13.png" width="600" alt="Available update">
+<img src="screenshots/update-en-1.0.14.png" width="600" alt="Available update">
 
 </details>
 
