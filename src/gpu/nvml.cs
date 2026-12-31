@@ -37,6 +37,8 @@ static class Nvml
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     [DllImport(Lib, ExactSpelling = true)] static extern int nvmlDeviceGetPowerManagementLimit(IntPtr d, out uint mw);
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    [DllImport(Lib, ExactSpelling = true)] static extern int nvmlDeviceGetEnforcedPowerLimit(IntPtr d, out uint mw);
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     [DllImport(Lib, ExactSpelling = true)] static extern int nvmlDeviceSetGpuLockedClocks(IntPtr d, uint min, uint max);
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     [DllImport(Lib, ExactSpelling = true)] static extern int nvmlDeviceResetGpuLockedClocks(IntPtr d);
@@ -179,7 +181,9 @@ static class Nvml
                 const double MiB = 1048576;
                 uint cap;
                 return new GpuMetrics {
-                    Limit = details && nvmlDeviceGetPowerManagementLimit(d, out cap) == 0 ? cap / 1000.0 : double.NaN,
+                    // Первый запрос поддерживают не все драйверы
+                    Limit = details && (nvmlDeviceGetPowerManagementLimit(d, out cap) == 0 ||
+                        nvmlDeviceGetEnforcedPowerLimit(d, out cap) == 0) ? cap / 1000.0 : double.NaN,
                     Processes = details ? Processes(d) : null,
                     Watts = mw / 1000.0, Temperature = temp, Core = core, Memory = mem,
                     Load = load.Gpu, Bus = load.Bus, Events = events,
