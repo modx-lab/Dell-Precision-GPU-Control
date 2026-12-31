@@ -19,7 +19,7 @@ Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep your Dell Precis
 
 The window shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU. GPU specifications for Precision and XPS laptops come from a [built-in database](#offline-gpu-database) that works offline. The app may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops.
 
-<img src="screenshots/main-light-en-1.0.14.png" width="600" alt="Main window">
+<img src="screenshots/main-light-en-1.0.14.png" width="640" alt="Main window">
 
 <sub>The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.</sub>
 
@@ -145,7 +145,7 @@ Click **About** at the bottom of the window. The page shows the laptop's process
 
 **Copy diagnostics** puts an English report on the clipboard, including GPU and driver details, power limits and rejected values. The report excludes service tags, usernames, paths and running processes. Nothing is sent automatically. Review the report before sharing it.
 
-<img src="screenshots/info-en-1.0.14.png" width="600" alt="Laptop and GPU information">
+<img src="screenshots/info-en-1.0.14.png" width="640" alt="Laptop and GPU information">
 
 ### Offline GPU database
 
@@ -175,23 +175,19 @@ Click **Settings** at the bottom of the window. Here you can choose English, Rus
 
 **Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off does not affect startup or the battery profile.
 
-<img src="screenshots/settings-en-1.0.14.png" width="600" alt="Settings">
+<img src="screenshots/settings-en-1.0.14.png" width="640" alt="Settings">
 
 ### Themes
 
-**Modern light** is shown at the top of this page. **Modern dark** has the same layout on a dark background.
+From left to right: **Modern light**, **Modern dark** and **Classic**. Click the image to see the windows at full size.
 
-<img src="screenshots/main-en-1.0.14.png" width="600" alt="Modern dark theme">
+<img src="screenshots/themes-en-1.0.14.png" width="100%" alt="Three themes side by side: Modern light, Modern dark and Classic">
 
-#### Classic theme
-
-A gray window in the style of ThrottleStop, with standard Windows buttons and check boxes.
-
-<img src="screenshots/classic-en-1.0.14.png" width="600" alt="Classic theme">
+The two modern themes share the same layout and differ only in color. Classic follows the style of ThrottleStop: a gray window with standard Windows buttons and check boxes.
 
 The **Settings** and **About** pages are laid out the same way in every theme.
 
-<img src="screenshots/classic-settings-en-1.0.14.png" width="600" alt="Classic theme settings">
+<img src="screenshots/classic-settings-en-1.0.14.png" width="640" alt="Classic theme settings">
 
 The bar along the bottom edge stays on every page. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
 
@@ -199,7 +195,7 @@ The bar along the bottom edge stays on every page. It shows the laptop model, RA
 
 A narrow single-column window, available in every theme. The main page has no logo, and the process list has no **Folder** column.
 
-<img src="screenshots/compact-en-1.0.14.png" width="380" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.14.png" width="380" alt="Compact mode, classic theme">
+<img src="screenshots/compact-en-1.0.14.png" width="400" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.14.png" width="400" alt="Compact mode, classic theme">
 
 ## Updates
 
@@ -212,7 +208,7 @@ When the app finds a new version, **Check** turns into **Update and restart**. C
 
 Version 1.0.15 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
-<img src="screenshots/update-en-1.0.14.png" width="600" alt="Available update">
+<img src="screenshots/update-en-1.0.14.png" width="640" alt="Available update">
 
 </details>
 
