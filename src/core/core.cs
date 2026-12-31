@@ -18,8 +18,8 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: System.Reflection.AssemblyTitle("Dell Precision GPU Control")]
 [assembly: System.Reflection.AssemblyProduct("Dell Precision GPU Control")]
-[assembly: System.Reflection.AssemblyVersion("1.0.14.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.14")]
+[assembly: System.Reflection.AssemblyVersion("1.0.15.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.15")]
 // Точное округление размеров в WPF
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
@@ -63,13 +63,20 @@ sealed class Proc : System.ComponentModel.INotifyPropertyChanged
 
 static class Sys
 {
-    public const string Name = "Precision-GPU", Key = @"HKEY_LOCAL_MACHINE\SOFTWARE\Precision-GPU";
+    public const string Name = "Precision-GPU";
+    const string Folder = "Dell Precision GPU Control";
     const string Old = "GPU-A2000";
     public static string Gpu = "", Laptop = "";
     public static int MaxClock = 2100;
     public static bool HasMaxClock;
-    static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), Name);
-    static readonly string Exe = Path.Combine(Dir, Name + ".exe");
+    static readonly string ProgramFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+    static readonly string Dir = Path.Combine(ProgramFiles, Folder);
+    static readonly string Exe = Path.Combine(Dir, Folder + ".exe");
+    static readonly string Options = Path.Combine(Application.StartupPath, "options.ini");
+    static readonly string StartupOptions = Path.Combine(Dir, "options.ini");
+    static readonly object SettingsLock = new object();
+    static bool Mirror;
+    static bool Separate { get { return !string.Equals(Options, StartupOptions, StringComparison.OrdinalIgnoreCase); } }
 
     [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)] static extern int CM_Locate_DevNodeW(out uint dev, string id, uint flags);
     [DllImport("cfgmgr32.dll")] static extern int CM_Get_DevNode_Status(out uint status, out uint problem, uint dev, uint flags);
@@ -163,25 +170,102 @@ static class Sys
         return true;
     }
 
-    // Настройки первой версии (GPU-A2000)
+    // Только параметры, которые сохраняли предыдущие версии, включая старое имя Lang.
+    static readonly HashSet<string> RegistrySettings = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "LimitMHz", "MemoryMHz", "NoBoost", "Autostart", "AutoRestore", "AutoUpdates", "BatteryMode",
+        "Theme", "Compact", "Language", "Lang", "TrayMode", "ProcessSort", "MemoryRow"
+    };
+
+    // До первого чтения языка, темы и профилей.
     public static void Migrate()
     {
+        Mirror = Separate && File.Exists(StartupOptions) && File.Exists(Path.Combine(Environment.SystemDirectory, "Tasks", Name));
+        // Задача уже удалена, если пользователь отключил запуск из установленной копии.
+        int enabled;
+        bool disabled = Separate && File.Exists(StartupOptions) && TryRead(StartupOptions, "Autostart", out enabled) && enabled == 0;
+        if ((Mirror || disabled) && File.GetLastWriteTimeUtc(StartupOptions) > File.GetLastWriteTimeUtc(Options))
+            File.Copy(StartupOptions, Options, true);
+        bool existing = File.Exists(Options);
+
+        var values = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var keys = new Dictionary<string, Dictionary<string, int>>();
+        foreach (string id in new[] { Old, Name })
+        {
+            string path = @"SOFTWARE\" + id;
+            using (RegistryKey key = Registry.LocalMachine.OpenSubKey(path))
+            {
+                if (key == null) continue;
+                var imported = new Dictionary<string, int>();
+                foreach (string n in key.GetValueNames())
+                {
+                    if (!RegistrySettings.Contains(n)) continue;
+                    object value = key.GetValue(n);
+                    if (value is int) imported[n] = values[n] = (int)value;
+                }
+                if (imported.Count > 0) keys.Add(path, imported);
+            }
+        }
+        if (keys.Count == 0) return;
+
+        // При ошибке записи следующий запуск повторит перенос целиком.
+        string temp = Options + "." + Guid.NewGuid().ToString("N");
         try
         {
-            using (RegistryKey k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\GPU-A2000"))
+            if (existing) File.Copy(Options, temp);
+            foreach (var entry in values)
             {
-                if (k == null) return;
-                foreach (string n in new[] { "LimitMHz", "Autostart" })
-                    if (k.GetValue(n) is int && Read(n, -1) == -1) Write(n, (int)k.GetValue(n));
+                int current;
+                if (!existing || !TryRead(Options, entry.Key, out current)) Save(temp, entry.Key, entry.Value);
             }
-            string o;
-            Exec("schtasks.exe", "/delete /f /tn " + Old, out o);
-            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), Old);
-            File.Delete(Path.Combine(dir, Old + ".exe"));
-            if (Directory.Exists(dir)) Directory.Delete(dir);
-            Registry.LocalMachine.DeleteSubKey(@"SOFTWARE\GPU-A2000", false);
+            if (existing) File.Replace(temp, Options, null);
+            else if (values.Count > 0) File.Move(temp, Options);
         }
-        catch (Exception) { }
+        finally { File.Delete(temp); }
+        // Не удаляем строки, вложенные разделы и значения, изменившиеся во время переноса.
+        foreach (var source in keys)
+        {
+            string path = source.Key;
+            bool empty;
+            using (RegistryKey key = Registry.LocalMachine.OpenSubKey(path, true))
+            {
+                if (key == null) continue;
+                foreach (var entry in source.Value)
+                {
+                    int saved;
+                    if (TryRead(Options, entry.Key, out saved) && object.Equals(key.GetValue(entry.Key), entry.Value))
+                        key.DeleteValue(entry.Key, false);
+                }
+                empty = key.ValueCount == 0 && key.SubKeyCount == 0;
+            }
+            if (empty) Registry.LocalMachine.DeleteSubKey(path, false);
+        }
+    }
+
+    static void CleanupLegacy()
+    {
+        foreach (string id in new[] { Old, Name })
+        {
+            string dir = Path.Combine(ProgramFiles, id);
+            if (!Directory.Exists(dir) || string.Equals(Application.StartupPath, dir, StringComparison.OrdinalIgnoreCase)) continue;
+            try
+            {
+                string legacyExe = Path.Combine(dir, id + ".exe");
+                // Сохраняем резервные копии обновлятора вместе с программой.
+                foreach (string file in Directory.GetFiles(dir, id + ".exe.v*.bak"))
+                {
+                    string name = Path.GetFileName(file);
+                    if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"^[A-Za-z0-9-]+\.exe\.v[0-9]+\.[0-9]+\.[0-9]+\.[a-f0-9]{8}\.bak$")) continue;
+                    File.Move(file, Path.Combine(Dir, name));
+                }
+                if (!File.Exists(legacyExe)) continue;
+                File.Delete(legacyExe);
+                File.Delete(Path.Combine(dir, "options.ini"));
+                if (Directory.GetFileSystemEntries(dir).Length == 0) Directory.Delete(dir);
+            }
+            catch (IOException) { } // Повторим при следующем запуске.
+            catch (UnauthorizedAccessException) { }
+        }
     }
 
     [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
@@ -346,15 +430,46 @@ static class Sys
         return r.Length > 0 ? r : L.T("code ") + code;
     }
 
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetPrivateProfileStringW")]
+    static extern int Get(string section, string name, string missing, StringBuilder value, int size, string file);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "WritePrivateProfileStringW", SetLastError = true)]
+    static extern bool Put(string section, string name, string value, string file);
+
+    static bool TryRead(string path, string name, out int value)
+    {
+        var text = new StringBuilder(32);
+        Get("Settings", name, "", text, text.Capacity, path);
+        return int.TryParse(text.ToString(), out value);
+    }
+
     public static int Read(string name, int def)
     {
-        object v = Registry.GetValue(Key, name, def);
-        return v is int ? (int)v : def;
+        int value;
+        return TryRead(Options, name, out value) ? value : def;
+    }
+
+    static void Save(string path, string name, int value)
+    {
+        if (!Put("Settings", name, value.ToString(CultureInfo.InvariantCulture), path))
+            throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
     }
 
     public static void Write(string name, int v)
     {
-        Registry.SetValue(Key, name, v, RegistryValueKind.DWord);
+        lock (SettingsLock)
+        {
+            Save(Options, name, v);
+            if (Mirror) File.Copy(Options, StartupOptions, true);
+        }
+    }
+
+    static void RemoveTask(string id)
+    {
+        string task = Path.Combine(Environment.SystemDirectory, "Tasks", id);
+        if (!File.Exists(task)) return;
+        string output;
+        int code = Exec("schtasks.exe", "/delete /f /tn " + id, out output);
+        if (code != 0 || File.Exists(task)) throw new IOException(L.T("code ") + code + " " + output);
     }
 
     // Автозапуск ведёт на копию в Program Files
@@ -365,8 +480,13 @@ static class Sys
         {
             if (!on)
             {
-                Exec("schtasks.exe", "/delete /f /tn " + Name, out o);
-                Write("Autostart", 0);
+                RemoveTask(Old);
+                RemoveTask(Name);
+                lock (SettingsLock)
+                {
+                    Write("Autostart", 0);
+                    Mirror = false;
+                }
                 return null;
             }
             string self = Application.ExecutablePath;
@@ -374,16 +494,29 @@ static class Sys
             {
                 Directory.CreateDirectory(Dir);
                 File.Copy(self, Exe, true);
+                // До замены задачи убедимся, что копия получит настройки.
+                lock (SettingsLock)
+                {
+                    if (Separate && File.Exists(Options)) File.Copy(Options, StartupOptions, true);
+                }
             }
             string xml = TaskXml(WindowsIdentity.GetCurrent().Name);
             string tmp = Path.Combine(Dir, "task.xml");
             File.WriteAllText(tmp, xml, Encoding.Unicode);
-            int c = Exec("schtasks.exe", "/create /f /tn " + Name + " /xml \"" + tmp + "\"", out o);
-            File.Delete(tmp);
+            int c;
+            try { c = Exec("schtasks.exe", "/create /f /tn " + Name + " /xml \"" + tmp + "\"", out o); }
+            finally { File.Delete(tmp); }
             if (c != 0) return L.T("code ") + c + " " + o;
-            Write("Autostart", 1);
+            lock (SettingsLock)
+            {
+                Mirror = Separate;
+                Write("Autostart", 1);
+            }
+            RemoveTask(Old);
+            CleanupLegacy();
             return null;
         }
+        catch (System.ComponentModel.Win32Exception e) { return L.T("Failed to save the setting: ") + e.Message; }
         catch (Exception e) { return e.Message; }
     }
 

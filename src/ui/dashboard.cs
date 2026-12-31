@@ -168,12 +168,13 @@ partial class Ui
         encoder = m.Encoder; decoder = m.Decoder;
         double[] sample = { m.Core, m.Memory, m.Load, m.Bus, m.UsedMiB / 1024, m.Temperature, hotSpot, m.Watts };
         for (int i = 0; i < sample.Length; i++) { now[i] = sample[i]; stats[i].Add(sample[i]); }
+        RecordSample(sample);
         ShowStats();
     }
 
     void ResetStats()
     {
-        for (int i = 0; i < stats.Length; i++) { stats[i].Clear(); if (!asleep) stats[i].Add(now[i]); }
+        for (int i = 0; i < stats.Length; i++) { stats[i].Clear(); if (Source != "—") stats[i].Add(now[i]); }
         ShowStats(); ShowTable();
     }
 
@@ -239,6 +240,7 @@ partial class Ui
         win.Dispatcher.BeginInvoke(new Action(delegate {
             if (e.Mode == Microsoft.Win32.PowerModes.Resume)
             {
+                RecordSample(null);
                 restorePending = autoRestore; resumeAttempts = 0; adapter = ""; sensors.Reset(); Thermal.ResetClocks();
             }
             next = DateTime.Now;

@@ -19,7 +19,7 @@ Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep your Dell Precis
 
 The window shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU. GPU specifications for Precision and XPS laptops come from a [built-in database](#offline-gpu-database) that works offline. The app may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops.
 
-<img src="screenshots/main-light-en-1.0.14.png" width="640" alt="Main window">
+<img src="screenshots/main-light-en-1.0.15.png" width="640" alt="Main window">
 
 <sub>The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.</sub>
 
@@ -46,7 +46,9 @@ You need 64-bit Windows, .NET Framework 4.7.2 or later, an NVIDIA driver and adm
 
 Windows SmartScreen may display a warning because the app is unsigned.
 
-**Start at Windows sign-in is enabled by default.** The app copies itself to `C:\Program Files\Precision-GPU`, creates a scheduled task and restores your settings at sign-in.
+**Start at Windows sign-in is enabled by default.** The app copies itself to `C:\Program Files\Dell Precision GPU Control`, creates a scheduled task and restores your settings at sign-in.
+
+Settings are stored in `options.ini` next to the EXE. On first launch, the app imports missing settings from the registry and removes the migrated settings after saving. Unrelated registry values are preserved. With startup enabled, the app uses the newer of the two copies of `options.ini`.
 
 ## Choose a mode
 
@@ -108,11 +110,19 @@ Invalid sensor readings are excluded from the minimum, average and maximum. A po
 
 The table lists eight sensors with current, minimum, average and maximum values. The **Status** row below the table shows **Standby**, **Idle**, **Active** or **Thermal throttling**. In standby, the **Now** column shows dashes, and the minimum, average and maximum stay visible.
 
-**Reset min/max** at the bottom of the window clears the minimum, average and maximum.
+Click **↻** in the sensor table header to reset the minimum, average and maximum. Graph history is preserved.
 
 **GPU** is the core temperature, and **Hot Spot** is the hottest point reported by the driver. A dash means the reading is unavailable.
 
 **GPU load** is the share of time the GPU was running at least one task. **VRAM bus** is the share of time video memory was being read or written. The NVIDIA driver measures both over its last sampling interval. The last row shows VRAM usage in GiB.
+
+### Graphs
+
+Open **Graphs** to see GPU temperature, power draw, core clock and GPU load over the last 1, 5 or 15 minutes. Hover over a graph to read all four values at the same time.
+
+<img src="screenshots/graphs-en-1.0.15.png" width="640" alt="Graphs">
+
+The app keeps up to 15 minutes of readings in memory. It uses the existing sensor polling interval, so readings may be less frequent in the tray. Gaps indicate unavailable data.
 
 ### PerfCap Reason
 
@@ -145,7 +155,7 @@ Click **About** at the bottom of the window. The page shows the laptop's process
 
 **Copy diagnostics** puts an English report on the clipboard, including GPU and driver details, power limits and rejected values. The report excludes service tags, usernames, paths and running processes. Nothing is sent automatically. Review the report before sharing it.
 
-<img src="screenshots/info-en-1.0.14.png" width="640" alt="Laptop and GPU information">
+<img src="screenshots/info-en-1.0.15.png" width="640" alt="Laptop and GPU information">
 
 ### Offline GPU database
 
@@ -175,19 +185,19 @@ Click **Settings** at the bottom of the window. Here you can choose English, Rus
 
 **Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off does not affect startup or the battery profile.
 
-<img src="screenshots/settings-en-1.0.14.png" width="640" alt="Settings">
+<img src="screenshots/settings-en-1.0.15.png" width="640" alt="Settings">
 
 ### Themes
 
 From left to right: **Modern light**, **Modern dark** and **Classic**. Click the image to see the windows at full size.
 
-<img src="screenshots/themes-en-1.0.14.png" width="100%" alt="Three themes side by side: Modern light, Modern dark and Classic">
+<img src="screenshots/themes-en-1.0.15.png" width="100%" alt="Three themes side by side: Modern light, Modern dark and Classic">
 
 The two modern themes share the same layout and differ only in color. Classic follows the style of ThrottleStop: a gray window with standard Windows buttons and check boxes.
 
 The **Settings** and **About** pages are laid out the same way in every theme.
 
-<img src="screenshots/classic-settings-en-1.0.14.png" width="640" alt="Classic theme settings">
+<img src="screenshots/classic-settings-en-1.0.15.png" width="640" alt="Classic theme settings">
 
 The bar along the bottom edge stays on every page. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
 
@@ -195,7 +205,7 @@ The bar along the bottom edge stays on every page. It shows the laptop model, RA
 
 A narrow single-column window, available in every theme. The main page has no logo, and the process list has no **Folder** column.
 
-<img src="screenshots/compact-en-1.0.14.png" width="400" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.14.png" width="400" alt="Compact mode, classic theme">
+<img src="screenshots/compact-en-1.0.15.png" width="400" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.15.png" width="400" alt="Compact mode, classic theme">
 
 ## Updates
 
@@ -208,7 +218,7 @@ When the app finds a new version, **Check** turns into **Update and restart**. C
 
 Version 1.0.15 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
-<img src="screenshots/update-en-1.0.14.png" width="640" alt="Available update">
+<img src="screenshots/update-en-1.0.15.png" width="640" alt="Available update">
 
 </details>
 
@@ -284,7 +294,7 @@ The app is not tied to a laptop model, so it may work if the NVIDIA driver accep
 1. Select **Standard** and turn off **Reduced power limit**.
 2. In settings, turn off **Start at Windows sign-in**.
 3. Exit the app through its notification area icon.
-4. Delete the downloaded file and the `C:\Program Files\Precision-GPU` folder if present.
+4. Delete the downloaded EXE, its `options.ini` file and the `C:\Program Files\Dell Precision GPU Control` folder if present.
 
 ## Build from source
 

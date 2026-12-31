@@ -75,7 +75,7 @@ partial class Ui
         win.Resources["RCard"] = round(10, 10, 10, 10); win.Resources["RTab"] = round(7, 7, 7, 7); win.Resources["RPill"] = round(6, 6, 6, 6);
         win.Resources["RTop"] = round(7, 7, 0, 0); win.Resources["RSide"] = round(8, 0, 0, 8);
         win.Resources["SubSize"] = Classic ? 11.5 : 12.0;
-        foreach (Border view in new[] { F<Border>("Page"), F<Border>("InfoPage") })
+        foreach (Border view in new[] { F<Border>("Page"), F<Border>("InfoPage"), F<Border>("GraphPage") })
         {
             if (Classic)
             {
@@ -107,7 +107,13 @@ partial class Ui
         Pages();
         if (name == null) Fit(true);
         F<ScrollViewer>("Scroll").ScrollToTop();
-        F<Button>(name == "Page" ? "Back" : name == "InfoPage" ? "BackInfo" : from == "InfoPage" ? Classic ? "cInfoBtn" : "Info" : Classic ? "cGear" : "Gear").Focus();
+        if (name == "GraphPage") F<ScrollViewer>("GraphScroll").ScrollToTop();
+        string focus;
+        if (name != null) focus = name == "Page" ? "Back" : name == "GraphPage" ? "BackGraphs" : "BackInfo";
+        else if (from == "GraphPage") focus = Classic ? "cGraphs" : "Graphs";
+        else if (from == "InfoPage") focus = Classic ? "cInfoBtn" : "Info";
+        else focus = Classic ? "cGear" : "Gear";
+        F<Button>(focus).Focus();
     }
 
     static Visibility Show(bool on) { return on ? Visibility.Visible : Visibility.Collapsed; }
@@ -116,6 +122,7 @@ partial class Ui
         F<Grid>("Classic").Visibility = Show(Classic && page == null);
         F<Grid>("Main").Visibility = Show(!Classic && page == null);
         F<Border>("Page").Visibility = Show(page == "Page"); F<Border>("InfoPage").Visibility = Show(page == "InfoPage");
+        F<Border>("GraphPage").Visibility = Show(page == "GraphPage");
         win.Title = "Dell Precision GPU Control " + CurrentVersion;
     }
 
@@ -148,7 +155,7 @@ partial class Ui
         win.Resources["ProcName"] = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(106);
         win.Resources["ProcDir"] = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
         F<DockPanel>("ProcBox").Height = 32 + 24 * 3;
-        foreach (string name in new[] { "Gear", "Info", "Reset" }) F<Button>(name).FontSize = narrow ? 11 : 13;
+        foreach (string name in new[] { "Gear", "Info", "Graphs" }) F<Button>(name).FontSize = narrow ? 11 : 13;
     }
 
     // Профили: 2 × 2 или в ряд
@@ -224,7 +231,9 @@ partial class Ui
         Form(best);
         root.LayoutTransform = F<Border>("cBar").LayoutTransform = new ScaleTransform(scale, scale);
         root.InvalidateMeasure();
-        InfoHeight(view.ActualHeight / scale);
+        double pageHeight = view.ActualHeight / scale;
+        InfoHeight(pageHeight);
+        F<Border>("GraphPage").Height = Math.Max(0, Math.Floor(pageHeight) - 1);
     }
 
     // Прокручиваются только карточки, 1 запас на округление
@@ -251,6 +260,7 @@ partial class Ui
     readonly System.Drawing.Icon iconOn = Tray("on.ico"), iconOff = Tray("off.ico"), iconOnSleep = Tray("on-sleep.ico"), iconOffSleep = Tray("off-sleep.ico");
     // Выполняется команда
     bool working, boosting, starting;
+    bool queuedAutomatic;
     int queued = -1, queuedMemory, memoryLimit, presetMemory;
     int[] steps = { 0 };
     Slider memory;
@@ -283,6 +293,7 @@ partial class Ui
         F<Slider>("cCustom").SizeChanged += delegate { DrawMarks("c"); };
         boost = F<CheckBox>("Boost"); auto = F<CheckBox>("Auto"); note = F<Border>("Note"); controls = F<StackPanel>("Controls");
         SetupCards();
+        SetupGraphs();
         Collect(win);
         RadioButton[] lang = { F<RadioButton>("Ru"), F<RadioButton>("Uk"), F<RadioButton>("En") };
         for (int i = 0; i < 3; i++)
@@ -468,15 +479,31 @@ partial class Ui
         F<Button>("Retry").Visibility = Show(refused && !unsupported && !string.IsNullOrEmpty(s));
     }
 
+    static int AvailableMemory(int[] available, int saved)
+    {
+        return Array.IndexOf(available, saved) >= 0 ? saved : 0;
+    }
+
     async void Init()
     {
-        found = await Task.Run(() => { Sys.Migrate(); return Sys.Detect(); });
+        found = await Task.Run(() => Sys.Detect());
         // После входа в Windows драйвер готов не сразу
         for (int i = 0; i < 5 && !found; i++) { await Task.Delay(3000); found = await Task.Run(() => Sys.Detect()); }
 
         fQuiet = (int)Math.Round(Sys.MaxClock * 0.48 / 50) * 50;
         fMid = (int)Math.Round(Sys.MaxClock * 0.57 / 50) * 50;
-        if (found) steps = await Task.Run(() => Sys.MemorySteps());
+        int savedMemory = Sys.Read("MemoryMHz", 0);
+        if (found)
+        {
+            steps = await Task.Run(() => Sys.MemorySteps());
+            // Сразу после входа в Windows список частот может быть неполным.
+            for (int i = 0; i < 2 && savedMemory > 0 && Array.IndexOf(steps, savedMemory) < 0; i++)
+            {
+                await Task.Delay(1500);
+                if (Sys.Asleep()) break;
+                steps = await Task.Run(() => Sys.MemorySteps());
+            }
+        }
         if (steps.Length > 1)
         {
             presetMemory = Sys.PresetMemory(steps);
@@ -498,18 +525,17 @@ partial class Ui
         if (!found) { initialized = true; UpdateStatus(); Say(L.T("Make sure that the graphics card is enabled and the NVIDIA driver is installed, then restart the application.")); return; }
 
         int saved = Sys.Read("LimitMHz", 0); bool limited = saved >= 300 && saved <= Sys.MaxClock;
-        int savedMemory = Sys.Read("MemoryMHz", 0);
-        if (Array.IndexOf(steps, savedMemory) < 0) savedMemory = 0;
+        savedMemory = AvailableMemory(steps, savedMemory);
         acClock = limited ? saved : 0;
         acMemory = limited ? savedMemory : 0;
         if (Profile() != 0) { await CheckPower(); limited = false; }
-        else if (limited) { SetSliders(saved, savedMemory); await Apply(saved, savedMemory); }
+        else if (limited) { SetSliders(saved, savedMemory); await Apply(saved, savedMemory, true); }
         controls.IsEnabled = true; UpdateStatus();
         // Windows могла включить устройство обратно
         if (Sys.Read("NoBoost", 0) == 1 && Sys.BoostState() == 1) await SetBoost(true);
         await Poll();
         initialized = ready = true; timer.Start();
-        for (int i = 0; i < 4 && limited && refused && !unsupported; i++) { await Task.Delay(5000); if (!installing && requested == 0 && refused) await Apply(saved, savedMemory); }
+        for (int i = 0; i < 4 && limited && refused && !unsupported; i++) { await Task.Delay(5000); if (!installing && requested == 0 && refused) await Apply(saved, savedMemory, true); }
     }
 
     // Предел применяется сам, когда ползунок или стрелку отпустили
@@ -538,7 +564,7 @@ partial class Ui
     // Отправка пределов драйверу
     async Task Apply(int mhz, int mem, bool automatic = false)
     {
-        if (working) { queued = mhz; queuedMemory = mem; return; }
+        if (working) { queued = mhz; queuedMemory = mem; queuedAutomatic = automatic; return; }
         if (!automatic) { restorePending = false; resumeAttempts = 0; }
         working = true; Hold(true);
         lastClock = mhz; lastMemory = mem;
@@ -578,13 +604,13 @@ partial class Ui
             if (!automatic && activeProfile == 0)
             {
                 if (coreOk) { acClock = mhz; Sys.Write("LimitMHz", mhz); }
-                if (memoryOk || (coreOk && mem == 0)) { acMemory = memoryLimit; Sys.Write("MemoryMHz", memoryLimit); }
+                if (memoryOk || (coreOk && mem == 0 && (steps.Length > 1 || mhz == 0))) { acMemory = memoryLimit; Sys.Write("MemoryMHz", memoryLimit); }
             }
         }
         catch (Exception e) { msg = L.T("Failed to save the setting: ") + e.Message; }
         Say(msg);
         working = false; Hold(false);
-        if (queued >= 0) { int q = queued; queued = -1; await Apply(q, queuedMemory); return; }
+        if (queued >= 0) { int q = queued; queued = -1; await Apply(q, queuedMemory, queuedAutomatic); return; }
         UpdateStatus();
     }
 
@@ -640,7 +666,7 @@ partial class Ui
         boosting = true; Hold(true);
         boostText.Text = F<TextBlock>("cBoost").Text = disable ? L.T("Disabling Dynamic Boost…") : L.T("Enabling Dynamic Boost…");
         string err = await Task.Run(() => Sys.SetBoost(!disable));
-        if (err == null) try { Sys.Write("NoBoost", disable ? 1 : 0); } catch (Exception e) { err = e.Message; }
+        if (err == null) try { Sys.Write("NoBoost", disable ? 1 : 0); } catch (Exception e) { err = L.T("Failed to save the setting: ") + e.Message; }
         boosting = false; Hold(false);
         UpdateBoost();
         Say(err == null ? null : "Dynamic Boost: " + err);
@@ -681,6 +707,7 @@ partial class Ui
     void Rest()
     {
         if (asleep) return;
+        RecordSample(null);
         asleep = true; above = 0;
         ShowPrograms(new List<Proc>());
         UpdateStatus();
@@ -752,9 +779,13 @@ partial class Ui
         List<Proc> list = shown ? Sys.Programs(direct ? metrics.Processes.ToDictionary(id => id, id => "") : Sys.ParsePrograms(pow), await loads) : null;
         if (metrics == null)
         {
-            features.Source = "—"; watts = hotSpot = double.NaN;
-            ShowTable();
-            if (page == "InfoPage") ShowInfo();
+            RecordSample(null);
+            features.Source = "—";
+            watts = hotSpot = currentTemp = currentPower = currentMemory = load = encoder = decoder = double.NaN;
+            for (int i = 0; i < now.Length; i++) now[i] = double.NaN;
+            ShowPrograms(new List<Proc>());
+            ShowStats();
+            UpdateStatus();
             refreshAfterFailure = true;
             next = DateTime.Now.AddSeconds(5);
             Say(L.T("Failed to read data from the graphics card: ") + error);
@@ -790,8 +821,6 @@ static class Program
         WF.Application.EnableVisualStyles();
         // Без графического драйвера меньше расход памяти
         RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
-        int language = Sys.Read("Language", L.Cur);
-        if (language >= 0 && language <= 2) L.Cur = language;
         Mutex old;
         if (Mutex.TryOpenExisting("GPU-A2000-app", out old))
         {
@@ -804,6 +833,14 @@ static class Program
         using (EventWaitHandle show = new EventWaitHandle(false, EventResetMode.AutoReset, Sys.Name + "-show"))
         {
             if (!first) { show.Set(); return; }
+            try { Sys.Migrate(); }
+            catch (Exception e)
+            {
+                MessageBox.Show(L.T("Failed to save the setting: ") + e.Message, "Dell Precision GPU Control");
+                return;
+            }
+            int language = Sys.Read("Language", L.Cur);
+            if (language >= 0 && language <= 2) L.Cur = language;
             Application app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             Ui ui = new Ui(a.Length > 0 && a[0] == "--tray");
             ThreadPool.RegisterWaitForSingleObject(show, delegate { app.Dispatcher.BeginInvoke(new Action(ui.Open)); }, null, -1, false);

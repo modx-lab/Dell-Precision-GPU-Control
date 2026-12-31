@@ -96,7 +96,7 @@ partial class Ui
             if (color == "Fg") ico.Foreground = Brushes.MediumSeaGreen; else ico.SetResourceReference(TextBlock.ForegroundProperty, color);
         }
     }
-    string Now(int i) { return Cell(asleep ? double.NaN : now[i], i); }
+    string Now(int i) { return Cell(Source == "—" ? double.NaN : now[i], i); }
 
     // Полоска внизу окна
     void ShowBar()
