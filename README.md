@@ -5,15 +5,19 @@
 </picture>
 </h1>
 
-<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?label=Version&amp;color=2f81f7" alt="Version"></a>
-<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases"><img src="https://img.shields.io/github/downloads/modx-lab/Dell-Precision-GPU-Control/total?label=Downloads&amp;color=2ea043" alt="Downloads"></a>
-<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"><img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64"></a>
-<a href="#compatibility"><img src="https://img.shields.io/badge/NVIDIA-GPU-76B900?logo=nvidia&amp;logoColor=white" alt="NVIDIA GPU"></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/modx-lab/Dell-Precision-GPU-Control?label=License&amp;color=8957e5" alt="License"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest" title="Latest release"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?label=Version&amp;color=2f81f7&amp;logo=github&amp;logoColor=white" alt="Version"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases" title="All releases"><img src="https://img.shields.io/github/downloads/modx-lab/Dell-Precision-GPU-Control/total?label=Downloads&amp;color=2ea043&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMC41IDFoM3YxMWw0LTQgMiAyLTcuNSA3LjVMNC41IDEwbDItMiA0IDR6TTIgMTZoM3Y0aDE0di00aDN2N0gyeiIvPjwvc3ZnPg%3D%3D&amp;logoColor=white" alt="Downloads"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control" title="Star this repository on GitHub"><img src="https://img.shields.io/github/stars/modx-lab/Dell-Precision-GPU-Control?style=flat&amp;label=Stars&amp;color=b77909&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAxbDMuNCA3IDcuNiAxLjEtNS41IDUuNCAxLjMgNy42LTYuOC0zLjYtNi44IDMuNiAxLjMtNy42TDEgOS4xIDguNiA4eiIvPjwvc3ZnPg%3D%3D" alt="GitHub Stars"></a>
+<a href="LICENSE" title="View license"><img src="https://img.shields.io/github/license/modx-lab/Dell-Precision-GPU-Control?label=License&amp;color=8957e5&amp;logo=gnu&amp;logoColor=white" alt="License"></a>
+
+<a href="#requirements-and-first-run" title="Requirements and first run"><img src="https://img.shields.io/badge/Windows-x64-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xIDFoMTB2MTBIMXpNMTMgMWgxMHYxMEgxM3pNMSAxM2gxMHYxMEgxek0xMyAxM2gxMHYxMEgxM3oiLz48L3N2Zz4%3D" alt="Windows x64"></a>
+<a href="#requirements-and-first-run" title="Run the EXE without an installer"><img src="https://img.shields.io/badge/Portable-EXE-087f72?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik03IDFoMTB2NmgydjEzbC0zIDNIOGwtMy0zVjdoMnptMiAydjRoNlYzem0xIDEzdjJoNHYtMnoiLz48L3N2Zz4%3D" alt="Portable EXE"></a>
+<a href="#offline-gpu-database" title="Offline GPU database"><img src="https://img.shields.io/badge/NVIDIA-GPU-578B00?logo=nvidia&amp;logoColor=white" alt="NVIDIA GPU"></a>
+<a href="#compatibility" title="Laptop compatibility"><img src="https://img.shields.io/badge/Dell-Precision%20%2F%20XPS-0672ce?logo=dell&amp;logoColor=white" alt="Dell Precision / XPS"></a>
 
 <b>English</b> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a>
 
-<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"><img src="screenshots/download-en.png" height="32" alt="Download for Windows"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest/download/Dell.Precision.GPU.Control.exe"><img src="screenshots/download-en.png" height="32" alt="Download for Windows"></a>
 
 Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep your Dell Precision laptop cooler. Pick a ready-made mode or set your own core and VRAM limits. The app can switch to another mode on battery power.
 
