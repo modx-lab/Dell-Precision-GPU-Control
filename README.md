@@ -1,20 +1,57 @@
-# Dell Precision GPU Control v1.0.14
+<div align="center">
 
-**English** · [Русский](README.ru.md) · [Українська](README.uk.md) · [Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases)
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="screenshots/logo-light.png">
+  <img src="screenshots/logo-dark.png" width="360" alt="Dell Precision GPU Control">
+</picture>
+</h1>
 
-Make your Dell Precision laptop run cooler by capping its NVIDIA GPU clock speeds. Pick a ready-made mode or set your own core and memory limits. It may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops. A built-in database of GPU specifications for Precision and XPS laptops [works offline](#offline-gpu-database). The app can switch to another mode on battery power. It also shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU.
+**Keep your Dell Precision laptop cooler by capping its NVIDIA GPU clock speeds**
 
-<img src="screenshots/main-en-1.0.14.png" width="600" alt="Main window">
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?label=Version&amp;color=2f81f7" alt="Version"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases"><img src="https://img.shields.io/github/downloads/modx-lab/Dell-Precision-GPU-Control/total?label=Downloads&amp;color=2ea043" alt="Downloads"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"><img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64"></a>
+<a href="#compatibility"><img src="https://img.shields.io/badge/NVIDIA-GPU-76B900?logo=nvidia&amp;logoColor=white" alt="NVIDIA GPU"></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/modx-lab/Dell-Precision-GPU-Control?label=License&amp;color=8957e5" alt="License"></a>
 
-*The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.*
+<b>English</b> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a>
 
-The app has three [themes](#themes): modern dark, modern light and classic, styled after ThrottleStop.
+### [⬇️ Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest)
+
+</div>
+
+- 🎚️ **Ready-made modes and manual settings.** Clock limits for the core and VRAM.
+- 🌡️ **Monitoring.** Temperatures, power draw and what is limiting the clock speed.
+- 📋 **Processes.** See which programs are using the GPU.
+- 🔋 **Battery power.** The app can switch to another mode on its own.
+- 🗃️ **GPU database.** Specifications for Precision and XPS laptops [work offline](#offline-gpu-database).
+- 🎨 **Three [themes](#themes).** Modern dark, modern light and classic, styled after ThrottleStop.
+- 💻 **Dell XPS.** The app [may work on these laptops too](#dell-xps-models-gpu-options-and-manuals).
+
+<div align="center">
+
+<img src="screenshots/main-light-en-1.0.14.png" width="600" alt="Main window">
+
+<sub>The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.</sub>
+
+</div>
+
+## Contents
+
+- [Requirements and first run](#requirements-and-first-run)
+- [Choose a mode](#choose-a-mode)
+- [Monitoring](#monitoring)
+- [Settings](#settings)
+- [Updates](#updates)
+- [Compatibility](#compatibility)
+- [Uninstall](#uninstall)
+- [Build from source](#build-from-source)
+- [Feedback](#feedback)
 
 ## Requirements and first run
 
 You need 64-bit Windows, .NET Framework 4.7.2 or later, an NVIDIA driver and administrator rights.
-
-**Tested only on a Dell Precision 5560 with an RTX A2000.** Available features depend on your GPU and driver.
 
 1. Download the `.exe` from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and run it as administrator. No installer is required.
 2. Select **Balanced** and check temperatures and power draw during your usual workload.
@@ -45,7 +82,7 @@ On other GPUs, the limits depend on the clocks reported by the driver. **Quiet**
 
 Base and Boost come from the driver via NVAPI when available. The [offline database](#offline-gpu-database) provides fallback values.
 
-**Power limit.** The **Reduced power limit** switch disables Dynamic Boost independently of the selected mode. On the test GPU, the limit dropped from 45 W to 40 W. To remove both clock limits and restore Dynamic Boost, select **Standard** and turn the switch off.
+**Power limit.** The **Reduced power limit** switch disables Dynamic Boost independently of the selected mode. On a Precision 5560 with an RTX A2000, the limit dropped from 45 W to 40 W. To remove both clock limits and restore Dynamic Boost, select **Standard** and turn the switch off.
 
 ### Why limit the GPU?
 
@@ -54,6 +91,24 @@ Dell packed a powerful CPU and a dedicated GPU into the slim chassis of the [Pre
 On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/workstations/professional-laptops/), the CPU and GPU share a power budget. If the CPU sets the pace for your workload, the GPU may have more processing power than you need. Capping the GPU clock can reduce heat and leave more power available to the CPU.
 
 > **I recommend** using Dell Precision GPU Control alongside [ThrottleStop](https://www.techpowerup.com/download/techpowerup-throttlestop/) to tune the CPU. Matching the CPU and GPU power limits to your workload can help the laptop run cooler and more reliably under sustained load.
+
+### Why not MSI Afterburner?
+
+MSI Afterburner is built mainly for overclocking. Its clock slider sets an offset from the stock clocks and works only if the driver allows that offset.
+
+On a Dell Precision 5560 with an RTX A2000, NVIDIA driver 621.47 does not allow it: the permitted range for both core and VRAM is 0 to 0 MHz. The slider is locked, and enabling low-level hardware access in the settings does not help. The slider can neither overclock the GPU nor lower its clocks. Afterburner also fails to read the sensors at times on this laptop.
+
+Dell Precision GPU Control does not shift the clocks. It sets an upper limit through a separate driver command, which works on the same GPU.
+
+What you get:
+
+- **Direct clock limits.** You set a maximum for the core and, if your GPU supports it, for VRAM. There is no voltage curve to edit.
+- **Fallback for sensor readings.** If NVML does not respond, the app switches to `nvidia-smi`. It does not show invalid values.
+- **Lets the GPU sleep.** Sensor polling stops in standby.
+- **Follows the power source.** The app can switch to another mode on battery and restore your previous limits on AC power.
+- **Small.** It is a single 2.3 MB EXE with no installer. In the tray, it uses about 35 MB of RAM.
+
+If you need overclocking, voltage control or an in-game overlay, choose Afterburner.
 
 ## Monitoring
 
@@ -136,9 +191,9 @@ Click **Settings** at the bottom of the window. Here you can choose English, Rus
 
 ### Themes
 
-**Modern dark** is shown at the top of this page. **Modern light** has the same layout on a white background.
+**Modern light** is shown at the top of this page. **Modern dark** has the same layout on a dark background.
 
-<img src="screenshots/main-light-en-1.0.14.png" width="600" alt="Modern light theme">
+<img src="screenshots/main-en-1.0.14.png" width="600" alt="Modern dark theme">
 
 #### Classic theme
 
@@ -167,7 +222,7 @@ When the app finds a new version, **Check** turns into **Update and restart**. C
 <details>
 <summary>Show an example of an available update</summary>
 
-Version 1.0.14 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
+Version 1.0.15 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
 
 <img src="screenshots/update-en-1.0.14.png" width="600" alt="Available update">
 
@@ -185,7 +240,7 @@ If the driver reports that clock locking is unsupported, the app tries applicati
 
 ### Dell Precision models, GPU options and manuals
 
-Only the Precision 5560 with RTX A2000 has been tested. Select a model number to open its official Dell manuals.
+Select a model number to open its official Dell manuals.
 
 | Dell Precision | NVIDIA GPU options |
 | --- | --- |
@@ -220,7 +275,7 @@ Only the Precision 5560 with RTX A2000 has been tested. Select a model number to
 
 ### Dell XPS models, GPU options and manuals
 
-The app has not been tested on XPS laptops. It is not tied to a laptop model, so it may work if the NVIDIA driver accepts the required commands. Clock limits may be unavailable on the Pascal-based XPS 15 9560 and 9570. Configurations without an NVIDIA GPU are not supported.
+The app is not tied to a laptop model, so it may work if the NVIDIA driver accepts the required commands. Clock limits may be unavailable on the Pascal-based XPS 15 9560 and 9570. Configurations without an NVIDIA GPU are not supported.
 
 | Dell&nbsp;XPS | NVIDIA GPU options |
 | --- | --- |
