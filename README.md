@@ -7,8 +7,6 @@
 </picture>
 </h1>
 
-**Keep your Dell Precision laptop cooler by capping its NVIDIA GPU clock speeds**
-
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?label=Version&amp;color=2f81f7" alt="Version"></a>
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases"><img src="https://img.shields.io/github/downloads/modx-lab/Dell-Precision-GPU-Control/total?label=Downloads&amp;color=2ea043" alt="Downloads"></a>
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"><img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64"></a>
@@ -21,13 +19,9 @@
 
 </div>
 
-- 🎚️ **Ready-made modes and manual settings.** Clock limits for the core and VRAM.
-- 🌡️ **Monitoring.** Temperatures, power draw and what is limiting the clock speed.
-- 📋 **Processes.** See which programs are using the GPU.
-- 🔋 **Battery power.** The app can switch to another mode on its own.
-- 🗃️ **GPU database.** Specifications for Precision and XPS laptops [work offline](#offline-gpu-database).
-- 🎨 **Three [themes](#themes).** Modern dark, modern light and classic, styled after ThrottleStop.
-- 💻 **Dell XPS.** The app [may work on these laptops too](#dell-xps-models-gpu-options-and-manuals).
+Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep your Dell Precision laptop cooler. Pick a ready-made mode or set your own core and VRAM limits. The app can switch to another mode on battery power.
+
+The window shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU. GPU specifications for Precision and XPS laptops come from a [built-in database](#offline-gpu-database) that works offline. The app may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops.
 
 <div align="center">
 
@@ -36,6 +30,8 @@
 <sub>The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.</sub>
 
 </div>
+
+The app has three [themes](#themes): modern light, modern dark and classic, styled after ThrottleStop.
 
 ## Contents
 
