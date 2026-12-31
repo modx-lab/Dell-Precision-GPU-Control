@@ -13,7 +13,7 @@
 
 <a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Українська</b>
 
-### [⬇️ Завантажити для Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest)
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest"><img src="screenshots/download-uk.png" height="32" alt="Завантажити для Windows"></a>
 
 Програма обмежує частоти відеокарти NVIDIA, щоб ноутбук Dell Precision менше нагрівався. Виберіть готовий режим або задайте власні межі для ядра й відеопам’яті. Під час роботи від батареї програма може сама вмикати інший режим.
 
@@ -235,7 +235,7 @@ Dell Precision GPU Control не зсуває частоти, а задає їх�
 | [5530](https://www.dell.com/support/product-details/en-us/product/precision-15-5530-laptop/resources/manuals) | Quadro P1000, Quadro P2000 |
 | [5540](https://www.dell.com/support/product-details/en-us/product/precision-15-5540-laptop/resources/manuals) | Quadro T1000, Quadro T2000 |
 | [5550](https://www.dell.com/support/product-details/en-us/product/precision-15-5550-laptop/manuals) | Quadro T1000, Quadro T2000 |
-| [5560](https://www.dell.com/support/product-details/en-us/product/precision-15-5560-laptop/manuals) | T1200, **RTX A2000** |
+| [5560](https://www.dell.com/support/product-details/en-us/product/precision-15-5560-laptop/manuals) | T1200, RTX A2000 |
 | [5570](https://www.dell.com/support/product-details/en-us/product/precision-15-5570-laptop/manuals) | RTX A1000, RTX A2000 |
 | [5680](https://www.dell.com/support/product-details/en-us/product/precision-16-5680-laptop/resources/manuals) | RTX A1000, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada, GeForce RTX 4090 |
 | [5690](https://www.dell.com/support/product-details/en-us/product/precision-16-5690-laptop/resources/manuals) | RTX 1000 Ada, RTX 2000 Ada, RTX 3500 Ada, RTX 4000 Ada, RTX 5000 Ada |
