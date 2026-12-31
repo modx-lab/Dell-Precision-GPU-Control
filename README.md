@@ -1,5 +1,3 @@
-<div align="center">
-
 <h1>
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="screenshots/logo-light.png">
@@ -17,19 +15,13 @@
 
 ### [⬇️ Download for Windows](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest)
 
-</div>
-
 Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep your Dell Precision laptop cooler. Pick a ready-made mode or set your own core and VRAM limits. The app can switch to another mode on battery power.
 
 The window shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU. GPU specifications for Precision and XPS laptops come from a [built-in database](#offline-gpu-database) that works offline. The app may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops.
 
-<div align="center">
-
 <img src="screenshots/main-light-en-1.0.14.png" width="600" alt="Main window">
 
 <sub>The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.</sub>
-
-</div>
 
 The app has three [themes](#themes): modern light, modern dark and classic, styled after ThrottleStop.
 
