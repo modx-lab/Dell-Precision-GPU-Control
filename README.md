@@ -50,11 +50,12 @@ The app has no digital signature, so Windows SmartScreen may show a warning. The
 
 Some antivirus programs may flag the EXE as a threat, for example as `MSILHeracles` or `Wacatac.B!ml`. This is a false positive: the app contains no malicious code.
 
-Such generic and machine learning detections are triggered by similarity, not by a known virus. The EXE is new and unsigned, and the app does things that malware also does:
+These are generic and machine learning detections: they react to similarity, not to a known virus. The EXE is new and has no digital signature, and the app needs deep access to the system:
 
-- runs with administrator rights, which are needed to control the GPU;
-- adds a Task Scheduler task to start at Windows sign-in;
-- downloads an update and replaces its own EXE after you confirm.
+- **Administrator rights.** Windows does not allow GPU control without them.
+- **Hardware access.** The app changes GPU limits through the NVIDIA driver already on your laptop. It does not install any drivers of its own.
+- **Startup.** The app adds a Task Scheduler task that runs it at Windows sign-in with administrator rights. You can turn this off in the settings.
+- **Updates.** The app downloads a new version from GitHub and replaces its own EXE, but only after you confirm.
 
 You can check this yourself: the full source code is in [src](src), and the app can be [built from source](#build-from-source). Download the EXE only from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and compare its SHA-256 with the one shown there:
 
