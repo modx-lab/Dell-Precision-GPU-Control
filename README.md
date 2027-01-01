@@ -19,118 +19,114 @@
 
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest/download/Dell.Precision.GPU.Control.exe"><img src="screenshots/download-en.png" height="32" alt="Download for Windows"></a>
 
-Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep your Dell Precision laptop cooler. Pick a ready-made mode or set your own core and VRAM limits. The app can switch to another mode on battery power.
+Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep Dell Precision and XPS laptops cooler. It offers ready-made modes and manual limits, and shows temperatures, power draw and the programs using the GPU.
 
-The window shows temperatures, power draw, what is limiting the clock speed and which programs are using the GPU. GPU specifications for Precision and XPS laptops come from a [built-in database](#offline-gpu-database) that works offline. The app may also work on [Dell XPS](#dell-xps-models-gpu-options-and-manuals) laptops.
-
-<img src="screenshots/main-light-en-1.0.15.png" width="640" alt="Main window">
-
-<sub>The screenshots use a sample Precision 5560 configuration. Sensor readings, processes and system details are illustrative.</sub>
-
-The app has three [themes](#themes): modern light, modern dark and classic, styled after ThrottleStop.
+<img src="screenshots/main-light-en-1.0.16.png" width="640" alt="Main window in Balanced mode">
 
 ## Contents
 
-- [Requirements and first run](#requirements-and-first-run)
-- [Choose a mode](#choose-a-mode)
+- [Installation and removal](#installation-and-removal)
+- [GPU limits](#gpu-limits)
 - [Monitoring](#monitoring)
-- [Settings](#settings)
-- [Updates](#updates)
+- [Settings and updates](#settings-and-updates)
 - [Compatibility](#compatibility)
-- [Uninstall](#uninstall)
-- [Build from source](#build-from-source)
-- [Feedback](#feedback)
+- [About the project](#about-the-project)
 
-## Requirements and first run
+## Installation and removal
 
-You need 64-bit Windows, .NET Framework 4.7.2 or later, an NVIDIA driver and administrator rights.
+### Requirements and first run
 
-1. Download the `.exe` from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and run it as administrator. No installer is required.
-2. Select **Balanced** and check temperatures and power draw during your usual workload.
+- 64-bit Windows
+- .NET Framework 4.7.2 or later
+- NVIDIA driver
+- Administrator rights
 
-Windows SmartScreen may display a warning because the app is unsigned.
+1. Download `Dell.Precision.GPU.Control.exe` from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and run it as administrator. No installation is required.
+2. Select **Balanced** and check temperatures and power draw under a typical workload.
 
-**Start at Windows sign-in is enabled by default.** The app copies itself to `C:\Program Files\Dell Precision GPU Control`, creates a scheduled task and restores your settings at sign-in.
+The app has no digital signature, so Windows SmartScreen may show a warning. The first launch turns on [Start at Windows sign-in](#settings-and-updates).
 
-Settings are stored in `options.ini` next to the EXE. On first launch, the app imports missing settings from the registry and removes the migrated settings after saving. Unrelated registry values are preserved. With startup enabled, the app uses the newer of the two copies of `options.ini`.
+### Uninstall
 
-## Choose a mode
+1. Select **Standard** and turn off **Reduced power limit**.
+2. Turn off **Start at Windows sign-in**.
+3. Select **Exit** in the notification area icon menu.
+4. Delete the EXE and the `options.ini` and `.bak` files next to it. If `C:\Program Files\Dell Precision GPU Control` exists, delete it too.
 
-The table shows **upper limits**, not live readings, for a Precision 5560 with an RTX A2000. Start with **Balanced** and switch to **Quiet** if you want to reduce heat further.
+## GPU limits
 
-| Mode | Core | VRAM | When to use it |
+> **Clock limits reduce performance** in games and other demanding applications. Exiting the app does not remove them. To remove the limits, select **Standard** and turn off **Reduced power limit**.
+
+### Modes
+
+The table shows upper limits, not live readings, with an RTX A2000.
+
+| Mode | Core | VRAM | Use |
 | --- | ---: | ---: | --- |
-| **Quiet** | 1000 MHz | 5001 MHz | To reduce heat when you can trade some performance for a lower core clock. |
-| **Balanced** | 1200 MHz | 5001 MHz | For everyday work that benefits from a higher core clock. |
-| **Standard** | Auto | Auto | To remove both limits and let the driver manage the clocks. |
+| **Quiet** | 1000 MHz | 5001 MHz | Less heat, with lower performance |
+| **Balanced** | 1200 MHz | 5001 MHz | Everyday work that benefits from a higher core clock |
+| **Standard** | No limit | Auto | The driver manages the clocks |
 
-Limiting the clock speed can reduce performance in games and demanding applications.
+On other GPUs, the app calculates the limits from the clocks that the driver reports:
 
-On other GPUs, the limits depend on the clocks reported by the driver. **Quiet** and **Balanced** choose a supported VRAM clock near 90% of the maximum. Only clocks at or above 80% and below 100% qualify. If none qualify, the driver manages VRAM automatically.
+- **Core:** about 48% of the maximum clock in **Quiet** and 57% in **Balanced**, rounded to 50 MHz.
+- **VRAM:** in both modes, the supported clock closest to 90% of the maximum, from 80% up to but not including 100%. If there is none, the driver manages VRAM.
 
-### Manual settings and power limit
+### Manual settings
 
-**Manual settings.** Moving a slider selects the **Manual** profile. Drag the core slider or click the arrows beside it. Each step is 25 MHz. If your GPU supports it, a second slider sets the VRAM limit and moves through the available clocks. Select **Auto** to leave VRAM under driver control. A new limit applies on its own shortly after you release the slider or arrow. If the driver rejects the command, a **Retry** button appears.
+Moving a slider selects **Manual** mode. The core slider and its arrows change the limit in 25 MHz steps. A second slider, **Memory, MHz**, limits VRAM to one of the supported clocks. It appears only if the GPU and driver support this. Its leftmost position, **Auto**, leaves VRAM to the driver.
 
-**Base and Boost** mark reference core clocks for the matched laptop and GPU. Hover over the slider if only ticks are visible. Missing or out-of-range values are omitted. The markers do not change your limits.
+A new limit is applied shortly after the slider or arrow is released. If the driver rejects it, a **Retry** button appears. The limits set on AC power are saved and applied at the next start.
 
-Base and Boost come from the driver via NVAPI when available. The [offline database](#offline-gpu-database) provides fallback values.
+**Base** and **Boost** marks below the core slider show the reference clocks of the GPU. The app reads them from the driver, or from the [offline database](#offline-gpu-database) if the driver reports none. If only ticks are visible, hover over the slider. Values outside the slider range are not marked. The marks do not change the limits.
 
-**Power limit.** The **Reduced power limit** switch disables Dynamic Boost independently of the selected mode. On a Precision 5560 with an RTX A2000, the limit dropped from 45 W to 40 W. To remove both clock limits and restore Dynamic Boost, select **Standard** and turn the switch off.
+### Power limit
+
+The **Reduced power limit** switch turns off NVIDIA Dynamic Boost, independently of the mode. With an RTX A2000, the power limit dropped from 45 W to 40 W. The Dynamic Boost device stays disabled after the app exits, until the switch is turned off.
 
 ### Why limit the GPU?
 
-Dell Precision and Dell XPS laptops fit a powerful CPU and a dedicated GPU into one chassis with limited room for cooling. When both chips run under sustained load, the cooling system can struggle to dissipate the heat. The laptop may reduce clock speeds to prevent overheating.
+In Dell Precision and XPS laptops, a powerful CPU and a dedicated GPU share limited cooling. Under sustained load, the laptop may reduce clock speeds to prevent overheating.
 
-On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/workstations/professional-laptops/), the CPU and GPU share a power budget. If the CPU sets the pace for your workload, the GPU may have more processing power than you need. Capping the GPU clock can reduce heat and leave more power available to the CPU.
+On models with [NVIDIA Dynamic Boost](https://www.nvidia.com/en-us/products/workstations/professional-laptops/), the CPU and GPU share a power budget. If the CPU limits a task, capping the GPU clock can reduce heat and leave more power for the CPU.
 
-> **I recommend** using Dell Precision GPU Control alongside [ThrottleStop](https://www.techpowerup.com/download/techpowerup-throttlestop/) to tune the CPU. Matching the CPU and GPU power limits to your workload can help the laptop run cooler and more reliably under sustained load.
+[ThrottleStop](https://www.techpowerup.com/download/techpowerup-throttlestop/), a CPU tuning tool, complements the app.
 
 ### Why not MSI Afterburner?
 
-MSI Afterburner is built mainly for overclocking. Its clock slider sets an offset from the stock clocks and works only if the driver allows that offset.
+MSI Afterburner is built mainly for overclocking. Its clock slider sets an offset from the stock clocks. With an RTX A2000 and NVIDIA driver 621.47, the allowed offset range is 0 to 0 MHz, so the slider is locked even with low-level hardware access enabled. Afterburner also failed to read the sensors at times with this GPU.
 
-On a Dell Precision 5560 with an RTX A2000, NVIDIA driver 621.47 does not allow it: the permitted range for both core and VRAM is 0 to 0 MHz. The slider is locked, and enabling low-level hardware access in the settings does not help. The slider can neither overclock the GPU nor lower its clocks. Afterburner also fails to read the sensors at times on this laptop.
+Dell Precision GPU Control sets an upper clock limit through a separate driver command, which works on the same GPU. There is no voltage curve to edit. The app is a single EXE of about 2.3 MB and uses about 35 MB of RAM in the notification area.
 
-Dell Precision GPU Control does not shift the clocks. It sets an upper limit through a separate driver command, which works on the same GPU.
-
-What you get:
-
-- **Direct clock limits.** You set a maximum for the core and, if your GPU supports it, for VRAM. There is no voltage curve to edit.
-- **Fallback for sensor readings.** If NVML does not respond, the app switches to `nvidia-smi`. It does not show invalid values.
-- **Lets the GPU sleep.** Sensor polling stops in standby.
-- **Follows the power source.** The app can switch to another mode on battery and restore your previous limits on AC power.
-- **Small.** It is a single 2.3 MB EXE with no installer. In the tray, it uses about 35 MB of RAM.
-
-If you need overclocking, voltage control or an in-game overlay, choose Afterburner.
+For overclocking, voltage control or an in-game overlay, use Afterburner.
 
 ## Monitoring
 
-The GPU panel at the top looks the same in every theme. It shows GPU and Hot Spot temperatures, power draw and the current core and VRAM clocks.
+The panel at the top shows GPU and Hot Spot temperatures, power draw and the current core and VRAM clocks. The table lists current, minimum, average and maximum values of eight sensors. The circular arrow in its header resets the statistics and keeps the graph history.
 
-On supported systems, the app reads GPU sensors directly through the NVIDIA Management Library (NVML). The process list, the power limit and clock control use NVML too. The app runs `nvidia-smi` at startup to identify the GPU and once more after Windows resumes from sleep. If NVML does not respond or cannot provide the required data, the app automatically falls back to `nvidia-smi`. It retries NVML sensor readings after one minute.
+- **GPU** is the core temperature.
+- **Hot Spot** is the hottest point of the chip. It is read on Pascal, Turing, Ampere and Ada GPUs.
+- **GPU load** is the share of time the GPU was running at least one task.
+- **VRAM bus** is the share of time video memory was being read or written.
+- **VRAM** in the last row is the memory in use, in GiB.
 
-Invalid sensor readings are excluded from the minimum, average and maximum. A power limit such as 5001 W appears as a dash. The app never substitutes a reference rating for the current driver limit.
+**Status** shows **Standby**, **Idle**, **Active** or **Thermal throttling**. Sensor polling stops in standby, so the GPU can sleep. The **Now** column then shows dashes, and the statistics remain.
 
-The table lists eight sensors with current, minimum, average and maximum values. The **Status** row below the table shows **Standby**, **Idle**, **Active** or **Thermal throttling**. In standby, the **Now** column shows dashes, and the minimum, average and maximum stay visible.
+Sensors, the process list and clock limits use NVIDIA NVML, and Hot Spot uses NVAPI. If NVML fails, the app switches to `nvidia-smi` and tries NVML again after a minute.
 
-Click **↻** in the sensor table header to reset the minimum, average and maximum. Graph history is preserved.
-
-**GPU** is the core temperature, and **Hot Spot** is the hottest point reported by the driver. A dash means the reading is unavailable.
-
-**GPU load** is the share of time the GPU was running at least one task. **VRAM bus** is the share of time video memory was being read or written. The NVIDIA driver measures both over its last sampling interval. The last row shows VRAM usage in GiB.
+A dash means no reading. Invalid readings are left out of the statistics. An impossible power limit, such as 5001 W, appears as a dash, not as a reference rating.
 
 ### Graphs
 
-Open **Graphs** to see GPU temperature, power draw, core clock and GPU load over the last 1, 5 or 15 minutes. Hover over a graph to read all four values at the same time.
+**Graphs** shows GPU temperature, power draw, core clock and GPU load over the last 1, 5 or 15 minutes. Hover over a graph to read all four values at one moment.
 
-<img src="screenshots/graphs-en-1.0.15.png" width="640" alt="Graphs">
+<img src="screenshots/graphs-en-1.0.16.png" width="640" alt="Graphs of temperature, power, core clock and load">
 
-The app keeps up to 15 minutes of readings in memory. It uses the existing sensor polling interval, so readings may be less frequent in the tray. Gaps indicate unavailable data.
+The app keeps up to 15 minutes of readings in memory. Readings may be less frequent while the window is in the notification area. Gaps mean that there is no data.
 
 ### PerfCap Reason
 
-Codes in the **PerfCap Reason** row show what is limiting the clock right now. Hover over them to see what they mean.
+Codes in the **PerfCap Reason** row show what is limiting the clock. Hover over a code for its meaning.
 
 | Code | Reason |
 | --- | --- |
@@ -142,105 +138,98 @@ Codes in the **PerfCap Reason** row show what is limiting the clock right now. H
 | `Clk` | The clock has reached the limit set in the app |
 | `Idle` | Low load |
 
-`Clk` is this app's own code. With a clock limit on, the GPU often stays well below its power limit, and the driver reports `Idle` even at 100% load. The app then shows `Clk` if the clock has reached your limit, or a dash if it has not.
+With a clock limit on, the driver often reports `Idle` even at 100% load. In that case the app shows `Clk` if the clock has reached the limit, or a dash if it has not.
 
-The color shows whether the limit matters:
+The color shows how serious the limit is:
 
-- **Green:** normal operation. A power, voltage or clock limit is in effect.
-- **Yellow:** the driver reports `Thrm`, but the GPU is not hot. This can happen even on a cool GPU.
-- **Red:** `HW`, or `Thrm` when the temperature is close to the slowdown threshold. The GPU status also turns red when it overheats.
+- **Green:** normal operation with a power, voltage or clock limit.
+- **Yellow:** `Thrm` while the GPU is not hot.
+- **Red:** `HW`, or `Thrm` with the temperature close to the slowdown threshold.
 - **Gray:** the GPU is idle.
-
-### Laptop and GPU information
-
-Click **About** at the bottom of the window. The page shows the laptop's processor, RAM, Windows edition and build, BIOS version and power source. For the GPU, it shows the NVIDIA driver, VBIOS, VRAM type, current power limit, Dynamic Boost status and more. The app version and license are there too.
-
-**About** also shows whether your laptop was found in the [offline database](#offline-gpu-database), the current sensor source and reference values when available. A dash under clock control means support is unknown. The app does not change clocks to test support.
-
-**Copy diagnostics** puts an English report on the clipboard, including GPU and driver details, power limits and rejected values. The report excludes service tags, usernames, paths and running processes. Nothing is sent automatically. Review the report before sharing it.
-
-<img src="screenshots/info-en-1.0.15.png" width="640" alt="Laptop and GPU information">
-
-### Offline GPU database
-
-The app comes with a [database of GPU specifications](src/data/models.md) for 118 configurations across 41 Dell Precision and XPS models. It is built into the EXE, so it works without an internet connection.
-
-How it works:
-
-1. The app detects the laptop model, GPU and amount of VRAM, then looks for an exact match in the database.
-2. It asks the NVIDIA driver for the Base and Boost clocks first. If the driver does not report them, the app uses the values from the database.
-3. The clocks appear as marks on the core slider. **About** shows whether a match was found and the reference GPU power (TGP).
-
-These values are for reference only. They do not change your limits or replace sensor readings. If a value has not been confirmed yet, the app leaves it out.
-
-**The database is regularly updated with current data** from Dell documents, reviews, VBIOS records and driver readings from real laptops. New data arrives with app updates. If something is missing for your laptop, [send me the details](https://github.com/modx-lab/Dell-Precision-GPU-Control/issues/new).
 
 ### GPU processes
 
-The table at the bottom of the main window shows the PID, GPU load, video memory and folder of each program. Hover over a row to see the full path. Programs using the most video memory come first. To sort by name, PID, GPU load or video memory, click the column heading. Click it again to reverse the order. The app remembers your choice. Rows stay in place while the pointer is over the list. The load and memory figures come from Windows performance counters and cover the NVIDIA GPU only.
+The table at the bottom of the main window shows the name, PID, GPU load, video memory and folder of each program that uses the NVIDIA GPU. Hover over a row to see the full path. Load and memory figures come from Windows performance counters.
 
-## Settings
+Programs using the most video memory come first. Click the name, PID, GPU load or video memory heading to sort by it, and again to reverse the order. The app remembers the choice. Rows do not move while the pointer is over the list.
 
-Click **Settings** at the bottom of the window. Here you can choose English, Russian or Ukrainian, pick a theme, turn on compact mode and change startup preferences.
+### About page
 
-**Theme** offers **Classic**, **Modern light** and **Modern dark**. The change applies at once, and the window keeps its size. All three have the same sensors, profiles and settings.
+Select **About** at the bottom of the window:
 
-**On battery** temporarily switches profiles. Reconnecting AC restores your previous clock limits. **Tray icon** can show temperature, power draw or utilization as green digits, in the style of ThrottleStop. The normal icon returns when the GPU sleeps. Hover over the icon to see the GPU name and status, the current mode and limits, temperature, power draw, utilization, clocks and VRAM use.
+- **Laptop:** processor, RAM, Windows edition and build, BIOS version and power source.
+- **GPU:** driver, VBIOS, VRAM type, power limit, Dynamic Boost status and other details.
+- **App:** [database](#offline-gpu-database) match, sensor source, core and VRAM control support, version and license. A dash for control support means it is not yet known; the app does not change clocks to test it.
 
-**Restore clock limits** is on by default. After Windows resumes or the driver reconnects, the app waits for the GPU to wake before reapplying limits. Turning it off does not affect startup or the battery profile.
+**Copy diagnostics** copies an English report with GPU and driver details, power limits and rejected readings. It contains no service tag, username, file paths or processes, and is not sent anywhere. Review it before sharing.
 
-<img src="screenshots/settings-en-1.0.15.png" width="640" alt="Settings">
+<img src="screenshots/info-en-1.0.16.png" width="640" alt="About page with laptop and GPU information">
+
+### Offline GPU database
+
+The EXE includes a [database of GPU specifications](src/data/models.md) for 118 configurations of 41 Dell Precision and XPS models. It works without an internet connection.
+
+The app looks for an exact match of the laptop model, GPU and VRAM size. A match provides the reference GPU power (TGP) on the **About** page and fallback [Base and Boost clocks](#manual-settings).
+
+The values come from Dell documents, reviews, VBIOS records and driver readings, and are updated with the app. Unconfirmed values are left out. None of them change the limits or replace sensor readings.
+
+## Settings and updates
+
+Select **Settings** at the bottom of the window. The interface is available in English (default), Russian and Ukrainian.
+
+Settings are stored in `options.ini` next to the EXE; move it together with the EXE. On first launch, settings that earlier versions kept in the registry are moved to this file.
+
+- **Start at Windows sign-in** (on by default) starts the app in the notification area and applies the saved limits. It copies the app and settings to `C:\Program Files\Dell Precision GPU Control` and adds the `Precision-GPU` task to Task Scheduler. Turning it off removes the task but not the copy. While it is on, the app uses the newer of the two `options.ini` files.
+- **On battery** (**Unchanged** by default) switches to **Quiet**, **Balanced** or **Standard** on battery power, and restores the previous limits on AC power.
+- **Restore clock limits** (on by default) reapplies them after Windows resumes or the driver reconnects, once the GPU wakes. It does not affect startup or the battery mode.
+- **Tray icon** shows the usual icon, or temperature, power draw or GPU load as green digits, as in ThrottleStop. The usual icon returns while the GPU sleeps.
+
+Hover over the notification area icon to see the GPU status, mode, limits and readings. Minimizing hides the window there, and closing the window exits the app.
+
+<img src="screenshots/settings-en-1.0.16.png" width="640" alt="Settings page">
 
 ### Themes
 
-From left to right: **Modern light**, **Modern dark** and **Classic**. Click the image to see the windows at full size.
+**Modern dark** (default) and **Modern light** differ only in color. **Classic** follows the style of ThrottleStop: a gray window with standard Windows buttons and check boxes.
 
-<img src="screenshots/themes-en-1.0.15.png" width="100%" alt="Three themes side by side: Modern light, Modern dark and Classic">
+<img src="screenshots/themes-en-1.0.16.png" width="100%" alt="Modern light, Modern dark and Classic themes">
 
-The two modern themes share the same layout and differ only in color. Classic follows the style of ThrottleStop: a gray window with standard Windows buttons and check boxes.
+The bar at the bottom of the window shows the laptop model, RAM, GPU with its video memory and the power source.
 
-The **Settings** and **About** pages are laid out the same way in every theme.
-
-<img src="screenshots/classic-settings-en-1.0.15.png" width="640" alt="Classic theme settings">
-
-The bar along the bottom edge stays on every page. It shows the laptop model, RAM, GPU with its video memory, and power source: AC or battery with its charge level.
+<img src="screenshots/classic-settings-en-1.0.16.png" width="640" alt="Settings page, Classic theme">
 
 ### Compact mode
 
-A narrow single-column window, available in every theme. The main page has no logo, and the process list has no **Folder** column.
+The **Compact mode** switch turns the window into a narrow single column, in any theme. The main page has no logo, and the process list has no **Folder** column.
 
-<img src="screenshots/compact-en-1.0.15.png" width="400" alt="Compact mode, modern light theme"> <img src="screenshots/classic-compact-en-1.0.15.png" width="400" alt="Compact mode, classic theme">
+<img src="screenshots/compact-en-1.0.16.png" width="400" alt="Compact mode, Modern light theme"> <img src="screenshots/classic-compact-en-1.0.16.png" width="400" alt="Compact mode, Classic theme">
 
-## Updates
+### Updates
 
-**Check for updates automatically** is on by default. The app checks GitHub at startup and every 24 hours while running. If you turn it off, you can still check manually with **Check**. Click the tray notification to open Settings.
+**Check for updates automatically** (on by default) checks at startup and once a day. **Check** does it manually. The app goes online only for updates, and only to GitHub.
 
-When the app finds a new version, **Check** turns into **Update and restart**. Click it and confirm the EXE download. The app checks the file's size, SHA-256 digest and version, keeps the previous file alongside it as a `.bak` and restarts from the same path. If the new process cannot start, the app attempts to restore the backup. If the release has no verifiable EXE, use **Open GitHub**. This button is always visible.
+When a new version is found, **Check** changes to **Update and restart**; an automatic check also shows a notification that opens **Settings**. After confirmation, the app verifies the download's size, SHA-256 and version, keeps the previous file as `.bak` and restarts from the same path. If the new file does not start or closes immediately, the app tries to restore the previous one. **Open GitHub** opens the release page, for example when a release has no file that the app can verify.
 
-<details>
-<summary>Show an example of an available update</summary>
-
-Version 1.0.15 is shown for illustration only. The confirmation dialog shows the path of the EXE that will be replaced.
-
-<img src="screenshots/update-en-1.0.15.png" width="640" alt="Available update">
-
-</details>
+<img src="screenshots/update-en-1.0.16.png" width="640" alt="Settings page with an available update">
 
 ## Compatibility
 
-The app has been tested on one model: a Dell Precision 5560 with an RTX A2000. On other Dell Precision and Dell XPS laptops, the available features depend on the GPU and driver.
+Tested on a Dell Precision 5560 with an RTX A2000. Other models have not been tested.
+
+The app is not tied to a laptop model: it may work wherever the NVIDIA driver accepts its commands. Available features depend on the NVIDIA GPU and driver. Configurations without an NVIDIA GPU are not supported. In the tables below, each model number links to the official Dell manuals.
 
 ### Why some controls may be unavailable
 
-On **Precision 5510, 5520, 5530, 7510–7530 and 7710–7730**, Quadro M and P GPUs use Maxwell or Pascal. [NVIDIA supports GPU clock locking](https://docs.nvidia.com/deploy/nvidia-smi/) (`-lgc`) starting with Volta.
+[NVIDIA supports GPU clock locking](https://docs.nvidia.com/deploy/nvidia-smi/) (`-lgc`) starting with Volta. Older Maxwell and Pascal GPUs are found in:
 
-If the driver reports that clock locking is unsupported, the app tries application clocks, an older method (`-ac` in `nvidia-smi`). It selects a memory and core clock pair with the closest core clock at or below your limit. If the driver lists no suitable pair or rejects the request, monitoring may still work while the limit remains inactive.
+- Precision 5510, 5520, 5530, 7510–7530 and 7710–7730 with Quadro M and P GPUs
+- XPS 15 9560 and 9570
 
-**Reduced power limit** is independent of clock control. The switch is disabled if Windows cannot find the NVIDIA Dynamic Boost device (`nvpcf`) or report its status.
+If the driver does not support clock locking, the app tries application clocks, an older method (`-ac` in `nvidia-smi`), with the closest supported core clock at or below the limit. If that fails too, monitoring may still work, but the limit is not applied.
+
+**Reduced power limit** does not depend on clock control. The switch is disabled if Windows cannot find the NVIDIA Dynamic Boost device (`nvpcf`) or report its status.
 
 ### Dell Precision models, GPU options and manuals
-
-Select a model number to open its official Dell manuals.
 
 | Dell Precision | NVIDIA GPU options |
 | --- | --- |
@@ -275,8 +264,6 @@ Select a model number to open its official Dell manuals.
 
 ### Dell XPS models, GPU options and manuals
 
-The app is not tied to a laptop model, so it may work if the NVIDIA driver accepts the required commands. Clock limits may be unavailable on the Pascal-based XPS 15 9560 and 9570. Configurations without an NVIDIA GPU are not supported.
-
 | Dell&nbsp;XPS | NVIDIA GPU options |
 | --- | --- |
 | [14 9440](https://www.dell.com/support/product-details/en-us/product/xps-14-9440-laptop/resources/manuals) | GeForce RTX 4050 |
@@ -293,16 +280,11 @@ The app is not tied to a laptop model, so it may work if the NVIDIA driver accep
 | [17 9720](https://www.dell.com/support/product-details/en-us/product/xps-17-9720-laptop/resources/manuals) | GeForce RTX 3050, GeForce RTX 3060 |
 | [17 9730](https://www.dell.com/support/product-details/en-us/product/xps-17-9730-laptop/resources/manuals) | GeForce RTX 4050, GeForce RTX 4060, GeForce RTX 4070, GeForce RTX 4080 |
 
-## Uninstall
+## About the project
 
-1. Select **Standard** and turn off **Reduced power limit**.
-2. In settings, turn off **Start at Windows sign-in**.
-3. Exit the app through its notification area icon.
-4. Delete the downloaded EXE, its `options.ini` file and the `C:\Program Files\Dell Precision GPU Control` folder if present.
+### Build from source
 
-## Build from source
-
-Run this command in PowerShell from the project root.
+Run this command in PowerShell from the project root. The build uses the C# compiler included with Windows.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
@@ -310,14 +292,14 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 The output file is `build\Dell Precision GPU Control.exe`.
 
-The interface is written in English. Translations are in `src/lang/ru.json` and `src/lang/uk.json`, where the English text is the key. The build stops if the two files have different keys.
+Translations are in `src/lang/ru.json` and `src/lang/uk.json`, keyed by the English text. The build stops if their keys differ.
 
-## Feedback
+### Feedback
 
-If you run into a problem, you can [ask me directly on GitHub](https://github.com/modx-lab/Dell-Precision-GPU-Control/issues/new) or [submit a fix in a pull request](https://github.com/modx-lab/Dell-Precision-GPU-Control/compare).
+Report problems, and missing or wrong database values, in [Issues](https://github.com/modx-lab/Dell-Precision-GPU-Control/issues/new) with the [diagnostics report](#about-page). Reports from other models are welcome, including successful ones. Fixes can be submitted as [pull requests](https://github.com/modx-lab/Dell-Precision-GPU-Control/compare).
 
 ---
 
-This independent project is unaffiliated with Dell or NVIDIA.
+This independent project is not affiliated with Dell or NVIDIA.
 
 Licensed under [GPL-3.0](LICENSE). The bundled Inter fonts use the [SIL Open Font License 1.1](src/fonts/LICENSE.txt).

@@ -18,8 +18,8 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: System.Reflection.AssemblyTitle("Dell Precision GPU Control")]
 [assembly: System.Reflection.AssemblyProduct("Dell Precision GPU Control")]
-[assembly: System.Reflection.AssemblyVersion("1.0.15.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.15")]
+[assembly: System.Reflection.AssemblyVersion("1.0.16.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.16")]
 // Точное округление размеров в WPF
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
