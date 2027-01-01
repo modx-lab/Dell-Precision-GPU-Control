@@ -46,6 +46,22 @@ Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep Dell Precision a
 
 The app has no digital signature, so Windows SmartScreen may show a warning. The first launch turns on [Start at Windows sign-in](#settings-and-updates).
 
+### Antivirus warnings
+
+Some antivirus programs may flag the EXE as a threat, for example as `MSILHeracles` or `Wacatac.B!ml`. This is a false positive: the app contains no malicious code.
+
+Such generic and machine learning detections are triggered by similarity, not by a known virus. The EXE is new and unsigned, and the app does things that malware also does:
+
+- runs with administrator rights, which are needed to control the GPU;
+- adds a Task Scheduler task to start at Windows sign-in;
+- downloads an update and replaces its own EXE after you confirm.
+
+You can check this yourself: the full source code is in [src](src), and the app can be [built from source](#build-from-source). Download the EXE only from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and compare its SHA-256 with the one shown there:
+
+```powershell
+Get-FileHash ".\Dell.Precision.GPU.Control.exe"
+```
+
 ### Uninstall
 
 1. Select **Standard** and turn off **Reduced power limit**.
