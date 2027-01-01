@@ -48,9 +48,9 @@ The app has no digital signature, so Windows SmartScreen may show a warning. The
 
 ### Antivirus warnings
 
-Some antivirus programs may flag the EXE as a threat, for example as `MSILHeracles` or `Wacatac.B!ml`. This is a false positive: the app contains no malicious code.
+Some antivirus programs may flag the EXE as a threat, for example as `Wacatac.B!ml`. This is a false positive: the app contains no malicious code.
 
-These are generic and machine learning detections: they react to similarity, not to a known virus. The EXE is new and has no digital signature, and the app needs deep access to the system:
+`Wacatac.B!ml` is a Microsoft machine learning verdict: it reacts to similarity, not to a known virus. The EXE is new and has no digital signature, and the app needs deep access to the system:
 
 - **Administrator rights.** Windows does not allow GPU control without them.
 - **Hardware access.** The app changes GPU limits through the NVIDIA driver already on your laptop. It does not install any drivers of its own.
