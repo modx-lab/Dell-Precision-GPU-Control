@@ -6,7 +6,7 @@
 </h1>
 
 <p align="left">
-<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest" title="Latest release"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?label=Version&amp;color=2f81f7&amp;logo=github&amp;logoColor=white" alt="Version"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest" title="Latest release"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?cacheSeconds=300&amp;label=Version&amp;color=2f81f7&amp;logo=github&amp;logoColor=white" alt="Version"></a>
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases"><img src="https://img.shields.io/github/downloads/modx-lab/Dell-Precision-GPU-Control/total?label=Downloads&amp;color=2ea043&amp;logo=github&amp;logoColor=white" alt="Downloads"></a>
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control" title="Star this repository on GitHub"><img src="https://img.shields.io/github/stars/modx-lab/Dell-Precision-GPU-Control?style=flat&amp;label=Stars&amp;color=b77909&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAxbDMuNCA3IDcuNiAxLjEtNS41IDUuNCAxLjMgNy42LTYuOC0zLjYtNi44IDMuNiAxLjMtNy42TDEgOS4xIDguNiA4eiIvPjwvc3ZnPg%3D%3D" alt="GitHub Stars"></a>
 <a href="LICENSE" title="View license"><img src="https://img.shields.io/github/license/modx-lab/Dell-Precision-GPU-Control?label=License&amp;color=8957e5&amp;logo=gnu&amp;logoColor=white" alt="License"></a>
@@ -33,24 +33,28 @@ Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep Dell Precision a
 
 <div align="left">
 <table>
-  <tr>
-    <td width="25%" align="center" valign="top">
-      <h3><img src="screenshots/highlights/package.svg" width="22" align="absmiddle" alt=""> 1 EXE</h3>
-      Portable app<br>No installation required
-    </td>
-    <td width="25%" align="center" valign="top">
-      <h3><img src="screenshots/highlights/chip.svg" width="22" align="absmiddle" alt=""> 0</h3>
-      additional drivers<br>no background services
-    </td>
-    <td width="25%" align="center" valign="top">
-      <h3><img src="screenshots/highlights/code.svg" width="22" align="absmiddle" alt=""> 100%</h3>
-      Free and open source<br>No ads or subscriptions
-    </td>
-    <td width="25%" align="center" valign="top">
-      <h3><img src="screenshots/highlights/shield.svg" width="22" align="absmiddle" alt=""> 0</h3>
-      viruses, spyware or telemetry<br>No tracking
-    </td>
-  </tr>
+  <thead>
+    <tr>
+      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/package.svg" width="22" align="absmiddle" alt=""> &nbsp;1&nbsp;EXE</th>
+      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/chip.svg" width="22" align="absmiddle" alt=""> &nbsp;0</th>
+      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/code.svg" width="22" align="absmiddle" alt=""> &nbsp;100%</th>
+      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/shield.svg" width="22" align="absmiddle" alt=""> &nbsp;0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="middle">Portable app</td>
+      <td align="center" valign="middle">Extra drivers</td>
+      <td align="center" valign="middle">Free and open source</td>
+      <td align="center" valign="middle">Viruses or spyware</td>
+    </tr>
+    <tr>
+      <td align="center" valign="middle">No setup required</td>
+      <td align="center" valign="middle">No background services</td>
+      <td align="center" valign="middle">No ads or subscriptions</td>
+      <td align="center" valign="middle">No tracking or telemetry</td>
+    </tr>
+  </tbody>
 </table>
 </div>
 

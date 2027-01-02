@@ -6,7 +6,7 @@
 </h1>
 
 <p align="left">
-<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest" title="Последний релиз"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?label=%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F&amp;color=2f81f7&amp;logo=github&amp;logoColor=white" alt="Версия"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest" title="Последний релиз"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?cacheSeconds=300&amp;label=%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F&amp;color=2f81f7&amp;logo=github&amp;logoColor=white" alt="Версия"></a>
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases"><img src="https://img.shields.io/github/downloads/modx-lab/Dell-Precision-GPU-Control/total?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&amp;color=2ea043&amp;logo=github&amp;logoColor=white" alt="Скачивания"></a>
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control" title="Поставить звезду проекту на GitHub"><img src="https://img.shields.io/github/stars/modx-lab/Dell-Precision-GPU-Control?style=flat&amp;label=%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B&amp;color=b77909&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAxbDMuNCA3IDcuNiAxLjEtNS41IDUuNCAxLjMgNy42LTYuOC0zLjYtNi44IDMuNiAxLjMtNy42TDEgOS4xIDguNiA4eiIvPjwvc3ZnPg%3D%3D" alt="GitHub Звёзды"></a>
 <a href="LICENSE" title="Текст лицензии"><img src="https://img.shields.io/github/license/modx-lab/Dell-Precision-GPU-Control?label=%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F&amp;color=8957e5&amp;logo=gnu&amp;logoColor=white" alt="Лицензия"></a>
@@ -33,24 +33,28 @@ Dell Precision GPU Control ограничивает частоты видеок�
 
 <div align="left">
 <table>
-  <tr>
-    <td width="25%" align="center" valign="top">
-      <h3><img src="screenshots/highlights/package.svg" width="22" align="absmiddle" alt=""> 1 EXE</h3>
-      Портативная программа<br>Без установки
-    </td>
-    <td width="25%" align="center" valign="top">
-      <h3><img src="screenshots/highlights/chip.svg" width="22" align="absmiddle" alt=""> 0</h3>
-      дополнительных драйверов<br>Без фоновых служб
-    </td>
-    <td width="25%" align="center" valign="top">
-      <h3><img src="screenshots/highlights/code.svg" width="22" align="absmiddle" alt=""> 100%</h3>
-      Бесплатно<br>Без рекламы и подписок
-    </td>
-    <td width="25%" align="center" valign="top">
-      <h3><img src="screenshots/highlights/shield.svg" width="22" align="absmiddle" alt=""> 0</h3>
-      вирусов, шпионского ПО и телеметрии<br>Без отслеживания
-    </td>
-  </tr>
+  <thead>
+    <tr>
+      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/package.svg" width="22" align="absmiddle" alt=""> &nbsp;1&nbsp;EXE</th>
+      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/chip.svg" width="22" align="absmiddle" alt=""> &nbsp;0</th>
+      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/code.svg" width="22" align="absmiddle" alt=""> &nbsp;100%</th>
+      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/shield.svg" width="22" align="absmiddle" alt=""> &nbsp;0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="middle">Портативная версия</td>
+      <td align="center" valign="middle">Дополнительных драйверов</td>
+      <td align="center" valign="middle">Бесплатно</td>
+      <td align="center" valign="middle">Вирусов и шпионского ПО</td>
+    </tr>
+    <tr>
+      <td align="center" valign="middle">Без установки</td>
+      <td align="center" valign="middle">Без фоновых служб</td>
+      <td align="center" valign="middle">Без рекламы и подписок</td>
+      <td align="center" valign="middle">Без слежки и телеметрии</td>
+    </tr>
+  </tbody>
 </table>
 </div>
 
