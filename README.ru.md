@@ -1,27 +1,64 @@
-<h1>
+<h1 align="left">
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="screenshots/logo-light.png">
   <img src="screenshots/logo-dark.png" width="360" alt="Dell Precision GPU Control">
 </picture>
 </h1>
 
+<p align="left">
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest" title="Последний релиз"><img src="https://img.shields.io/github/v/release/modx-lab/Dell-Precision-GPU-Control?label=%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F&amp;color=2f81f7&amp;logo=github&amp;logoColor=white" alt="Версия"></a>
-<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases" title="Все релизы"><img src="https://img.shields.io/github/downloads/modx-lab/Dell-Precision-GPU-Control/total?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&amp;color=2ea043&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMC41IDFoM3YxMWw0LTQgMiAyLTcuNSA3LjVMNC41IDEwbDItMiA0IDR6TTIgMTZoM3Y0aDE0di00aDN2N0gyeiIvPjwvc3ZnPg%3D%3D&amp;logoColor=white" alt="Скачивания"></a>
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases"><img src="https://img.shields.io/github/downloads/modx-lab/Dell-Precision-GPU-Control/total?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&amp;color=2ea043&amp;logo=github&amp;logoColor=white" alt="Скачивания"></a>
 <a href="https://github.com/modx-lab/Dell-Precision-GPU-Control" title="Поставить звезду проекту на GitHub"><img src="https://img.shields.io/github/stars/modx-lab/Dell-Precision-GPU-Control?style=flat&amp;label=%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B&amp;color=b77909&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAxbDMuNCA3IDcuNiAxLjEtNS41IDUuNCAxLjMgNy42LTYuOC0zLjYtNi44IDMuNiAxLjMtNy42TDEgOS4xIDguNiA4eiIvPjwvc3ZnPg%3D%3D" alt="GitHub Звёзды"></a>
 <a href="LICENSE" title="Текст лицензии"><img src="https://img.shields.io/github/license/modx-lab/Dell-Precision-GPU-Control?label=%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F&amp;color=8957e5&amp;logo=gnu&amp;logoColor=white" alt="Лицензия"></a>
-
+  <br>
 <a href="#требования-и-первый-запуск" title="Требования и первый запуск"><img src="https://img.shields.io/badge/Windows-x64-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xIDFoMTB2MTBIMXpNMTMgMWgxMHYxMEgxM3pNMSAxM2gxMHYxMEgxek0xMyAxM2gxMHYxMEgxM3oiLz48L3N2Zz4%3D" alt="Windows x64"></a>
 <a href="#требования-и-первый-запуск" title="Запуск EXE без установки"><img src="https://img.shields.io/badge/Portable-EXE-087f72?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik03IDFoMTB2NmgydjEzbC0zIDNIOGwtMy0zVjdoMnptMiAydjRoNlYzem0xIDEzdjJoNHYtMnoiLz48L3N2Zz4%3D" alt="Portable EXE"></a>
 <a href="#встроенная-база-видеокарт" title="Встроенная база видеокарт"><img src="https://img.shields.io/badge/NVIDIA-GPU-578B00?logo=nvidia&amp;logoColor=white" alt="NVIDIA GPU"></a>
-<a href="#совместимость" title="Совместимость ноутбуков"><img src="https://img.shields.io/badge/Dell-Precision%20%2F%20XPS-0672ce?logo=dell&amp;logoColor=white" alt="Dell Precision / XPS"></a>
+<a href="#совместимость" title="Совместимость ноутбуков"><img src="https://img.shields.io/badge/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8%20Dell-Precision%20%2F%20XPS-0672ce?logo=dell&amp;logoColor=white" alt="Ноутбуки Dell Precision / XPS"></a>
+</p>
 
-<a href="README.md">English</a> · <b>Русский</b> · <a href="README.uk.md">Українська</a>
+<p align="left">
+<a href="README.md">Английский</a> &nbsp;·&nbsp; <b>Русский</b> &nbsp;·&nbsp; <a href="README.uk.md">Украинский</a>
+</p>
 
-<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest/download/Dell.Precision.GPU.Control.exe"><img src="screenshots/download-ru.png" height="32" alt="Скачать для Windows"></a>
+<p align="left">
+<a href="https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/latest/download/Dell.Precision.GPU.Control.exe"><img src="screenshots/download-ru.svg" height="34" alt="Скачать для Windows"></a>
+</p>
 
+<p align="left">
 Dell Precision GPU Control ограничивает частоты видеокарты NVIDIA, чтобы ноутбуки Dell Precision и XPS меньше грелись. В программе есть готовые режимы и ручная настройка пределов, а в окне видны температура, потребляемая мощность и процессы, использующие видеокарту.
+</p>
 
+<br>
+
+<div align="left">
+<table>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <h3><img src="screenshots/highlights/package.svg" width="22" align="absmiddle" alt=""> 1 EXE</h3>
+      Портативная программа<br>Без установки
+    </td>
+    <td width="25%" align="center" valign="top">
+      <h3><img src="screenshots/highlights/chip.svg" width="22" align="absmiddle" alt=""> 0</h3>
+      дополнительных драйверов<br>Без фоновых служб
+    </td>
+    <td width="25%" align="center" valign="top">
+      <h3><img src="screenshots/highlights/code.svg" width="22" align="absmiddle" alt=""> 100%</h3>
+      Бесплатно<br>Без рекламы и подписок
+    </td>
+    <td width="25%" align="center" valign="top">
+      <h3><img src="screenshots/highlights/shield.svg" width="22" align="absmiddle" alt=""> 0</h3>
+      вирусов, шпионского ПО и телеметрии<br>Без отслеживания
+    </td>
+  </tr>
+</table>
+</div>
+
+<br>
+
+<p align="left">
 <img src="screenshots/main-light-ru-1.0.16.png" width="640" alt="Главное окно в режиме «Средний»">
+</p>
 
 ## Содержание
 
