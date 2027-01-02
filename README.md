@@ -89,7 +89,13 @@ Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep Dell Precision a
 1. Download `Dell.Precision.GPU.Control.exe` from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and run it as administrator. No installation is required.
 2. Select **Balanced** and check temperatures and power draw under a typical workload.
 
-The app has no digital signature, so Windows SmartScreen may show a warning. The first launch turns on [Start at Windows sign-in](#settings-and-updates).
+The first launch turns on [Start at Windows sign-in](#settings-and-updates).
+
+> **Windows SmartScreen warning**
+>
+> The app is unsigned, so you may see a warning when you run it. If you downloaded the EXE from the Releases page of this repository, verified its SHA-256 hash and trust the file, select **More info → Run anyway**.
+>
+> If [Smart App Control](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) blocks the app, this option is unavailable. Keep protection enabled.
 
 ### Antivirus warnings
 
