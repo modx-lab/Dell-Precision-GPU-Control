@@ -31,32 +31,36 @@ Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep Dell Precision a
 
 <br>
 
-<div align="left">
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/package.svg" width="22" align="absmiddle" alt=""> &nbsp;1&nbsp;EXE</th>
-      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/chip.svg" width="22" align="absmiddle" alt=""> &nbsp;0</th>
-      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/code.svg" width="22" align="absmiddle" alt=""> &nbsp;100%</th>
-      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/shield.svg" width="22" align="absmiddle" alt=""> &nbsp;0</th>
+      <th width="280" align="left" valign="top">
+        <h3><img src="screenshots/highlights/package.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;1&nbsp;EXE</h3>
+        Portable app
+      </th>
+      <th width="280" align="left" valign="top">
+        <h3><img src="screenshots/highlights/chip.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
+        Extra drivers
+      </th>
+      <th width="280" align="left" valign="top">
+        <h3><img src="screenshots/highlights/code.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;100%</h3>
+        Free and open source
+      </th>
+      <th width="280" align="left" valign="top">
+        <h3><img src="screenshots/highlights/shield.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
+        Viruses or spyware
+      </th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="center" valign="middle">Portable app</td>
-      <td align="center" valign="middle">Extra drivers</td>
-      <td align="center" valign="middle">Free and open source</td>
-      <td align="center" valign="middle">Viruses or spyware</td>
-    </tr>
-    <tr>
-      <td align="center" valign="middle">No setup required</td>
-      <td align="center" valign="middle">No background services</td>
-      <td align="center" valign="middle">No ads or subscriptions</td>
-      <td align="center" valign="middle">No tracking or telemetry</td>
+      <td width="25%" align="left" valign="middle">No setup required</td>
+      <td width="25%" align="left" valign="middle">No background services</td>
+      <td width="25%" align="left" valign="middle">No ads or subscriptions</td>
+      <td width="25%" align="left" valign="middle">No tracking or telemetry</td>
     </tr>
   </tbody>
 </table>
-</div>
 
 <br>
 

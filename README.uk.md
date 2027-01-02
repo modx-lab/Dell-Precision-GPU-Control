@@ -31,32 +31,36 @@ Dell Precision GPU Control обмежує частоти відеокарти NV
 
 <br>
 
-<div align="left">
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/package.svg" width="22" align="absmiddle" alt=""> &nbsp;1&nbsp;EXE</th>
-      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/chip.svg" width="22" align="absmiddle" alt=""> &nbsp;0</th>
-      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/code.svg" width="22" align="absmiddle" alt=""> &nbsp;100%</th>
-      <th width="25%" align="center" valign="middle"><img src="screenshots/highlights/shield.svg" width="22" align="absmiddle" alt=""> &nbsp;0</th>
+      <th width="280" align="left" valign="top">
+        <h3><img src="screenshots/highlights/package.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;1&nbsp;EXE</h3>
+        Портативна версія
+      </th>
+      <th width="280" align="left" valign="top">
+        <h3><img src="screenshots/highlights/chip.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
+        Додаткових драйверів
+      </th>
+      <th width="280" align="left" valign="top">
+        <h3><img src="screenshots/highlights/code.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;100%</h3>
+        Безкоштовно
+      </th>
+      <th width="280" align="left" valign="top">
+        <h3><img src="screenshots/highlights/shield.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
+        Вірусів і шпигунського ПЗ
+      </th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="center" valign="middle">Портативна версія</td>
-      <td align="center" valign="middle">Додаткових драйверів</td>
-      <td align="center" valign="middle">Безкоштовно</td>
-      <td align="center" valign="middle">Вірусів і шпигунського ПЗ</td>
-    </tr>
-    <tr>
-      <td align="center" valign="middle">Без встановлення</td>
-      <td align="center" valign="middle">Без фонових служб</td>
-      <td align="center" valign="middle">Без реклами й підписок</td>
-      <td align="center" valign="middle">Без стеження й телеметрії</td>
+      <td width="25%" align="left" valign="middle">Без встановлення</td>
+      <td width="25%" align="left" valign="middle">Без фонових служб</td>
+      <td width="25%" align="left" valign="middle">Без реклами й підписок</td>
+      <td width="25%" align="left" valign="middle">Без стеження й телеметрії</td>
     </tr>
   </tbody>
 </table>
-</div>
 
 <br>
 
