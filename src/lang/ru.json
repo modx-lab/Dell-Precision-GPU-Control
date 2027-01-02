@@ -30,6 +30,8 @@
   "Command rejected by the driver: ": "Команда отклонена драйвером: ",
   "Compact mode": "Компактный режим",
   "Copied": "Скопировано",
+  "Copy process details": "Скопировать данные процесса",
+  "File path": "Путь к файлу",
   "Copy diagnostics": "Скопировать отчёт",
   "Core": "Ядро",
   "Core control": "Предел ядра",

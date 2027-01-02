@@ -15,7 +15,12 @@ using WF = System.Windows.Forms;
 partial class Ui
 {
     readonly SensorReader sensors = new SensorReader();
-    string adapter = "", pci = "";
+    string adapterReport = "", pci = "", architecture = "—";
+    string adapter
+    {
+        get { return adapterReport; }
+        set { adapterReport = value; architecture = Field(value, "Product Architecture"); }
+    }
     static string Field(string report, string name)
     {
         foreach (string row in report.Split('\n'))
@@ -30,15 +35,12 @@ partial class Ui
     double hotSpot = double.NaN, slowdown = double.NaN, encoder = double.NaN, decoder = double.NaN;
     string vram = "—", activity = "Active";
     int caps;
-    // Биты причин ограничения
     const int Pwr = 1, Thrm = 2, Idle = 16, Hardware = 32, Clock = 64;
 
-    // Номера датчиков
     const int iCore = 0, iMemory = 1, iLoad = 2, iBus = 3, iVram = 4, iTemp = 5, iHot = 6, iPower = 7;
     static readonly string[] Formats = { "0", "0", "0", "0", "0.0", "0", "0", "0.0" };
     readonly double[] now = Enumerable.Repeat(double.NaN, 8).ToArray();
     readonly Samples[] stats = Enumerable.Range(0, 8).Select(i => new Samples()).ToArray();
-    // Мин., сред. и макс. датчика
     sealed class Samples
     {
         public double Min = double.NaN, Mean = double.NaN, Max = double.NaN;
@@ -234,17 +236,30 @@ partial class Ui
         try { Sys.Write(name,value); }
         catch(Exception e) { Say(L.T("Failed to save the setting: ") + e.Message); }
     }
+    int powerCycle;
+    bool suspended;
+
     void OnPowerMode(object sender, Microsoft.Win32.PowerModeChangedEventArgs e)
     {
-        if (e.Mode == Microsoft.Win32.PowerModes.Suspend || win.Dispatcher.HasShutdownStarted) return;
+        if (win.Dispatcher.HasShutdownStarted) return;
         win.Dispatcher.BeginInvoke(new Action(delegate {
+            if (closing) return;
+            if (e.Mode == Microsoft.Win32.PowerModes.Suspend)
+            {
+                suspended = true;
+                powerCycle++;
+                return;
+            }
             if (e.Mode == Microsoft.Win32.PowerModes.Resume)
             {
+                suspended = false;
+                powerCycle++;
                 RecordSample(null);
-                restorePending = autoRestore; resumeAttempts = 0; adapter = ""; sensors.Reset(); Thermal.ResetClocks();
+                restorePending = autoRestore; resumeAttempts = 0; adapter = "";
+                if (!busy) ResetSensors();
             }
             next = DateTime.Now;
-            ShowBar();
+            if (win.IsVisible) ShowBar();
         }));
     }
     // 0 сеть, 1–3 профиль для батареи
@@ -254,7 +269,6 @@ partial class Ui
         if (batteryMode == 0 || line == WF.PowerLineStatus.Online) return 0;
         return line == WF.PowerLineStatus.Offline ? batteryMode : activeProfile;
     }
-    // Смена профиля при переходе на батарею и обратно
     async Task CheckPower()
     {
         if (working || boosting || applyingAutomatic || busy) return;
@@ -279,7 +293,6 @@ partial class Ui
     [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr handle);
     System.Drawing.Icon numeric;
     string lastNumber;
-    // Цифры без фона, как в ThrottleStop
     static System.Drawing.Bitmap Digits(string text, int size, System.Drawing.Brush color)
     {
         var bmp = new System.Drawing.Bitmap(size,size);
@@ -303,35 +316,48 @@ partial class Ui
                 }
         }
     }
-    // Число вместо значка в трее
     DateTime lastRead;
     const int TipLength = 127;
 
-    // Подсказка значка: карта, предел, показания
-    string TrayTip(string mode)
+    string TrayTip(string mode, bool limitsShown)
     {
         if (!found) return gpu.Text;
         var lines = new List<string> { GpuName + " · " + State, mode };
         if (!asleep && Source != "—")
         {
-            lines.Add(Fmt(Math.Round(currentTemp),"°C") + " · " + Fmt(Math.Round(currentPower),L.T("W")) + " · " + Fmt(load,"%"));
-            lines.Add(L.T("Core") + " " + Cell(now[iCore],iCore) + " · VRAM " + Cell(now[iMemory],iMemory) + L.T(" MHz"));
-            lines.Add("VRAM " + vram);
+            var readings = new List<string>(3);
+            if (trayMode != 1 && !double.IsNaN(currentTemp)) readings.Add(Fmt(Math.Round(currentTemp),"°C"));
+            if (trayMode != 2 && !double.IsNaN(currentPower)) readings.Add(Fmt(Math.Round(currentPower),L.T("W")));
+            if (trayMode != 3 && !double.IsNaN(load)) readings.Add(Fmt(load,"%"));
+            if (readings.Count > 0) lines.Add(string.Join(" · ", readings));
+
+            string mhz = L.T(" MHz");
+            if (!double.IsNaN(now[iCore]) && (!limitsShown || now[iCore] != limit))
+                lines.Add(L.T("Core") + " " + Cell(now[iCore],iCore) + mhz);
+            string memoryClock = !double.IsNaN(now[iMemory]) && (!limitsShown || memoryLimit <= 0 || now[iMemory] != memoryLimit)
+                ? Cell(now[iMemory],iMemory) + mhz : "";
+            if (memoryClock.Length > 0 || vram != "—")
+                lines.Add("VRAM " + memoryClock + (vram == "—" ? "" : (memoryClock.Length > 0 ? " · " : "") + vram));
         }
         while (lines.Count > 1 && string.Join("\n",lines).Length > TipLength) lines.RemoveAt(lines.Count - 1);
         return string.Join("\n",lines);
     }
 
     // NotifyIcon.Text принимает 63 знака, Windows показывает 127
+    const BindingFlags TrayFlags = BindingFlags.NonPublic | BindingFlags.Instance;
+    static readonly FieldInfo TrayText = typeof(WF.NotifyIcon).GetField("text", TrayFlags);
+    static readonly MethodInfo UpdateIcon = typeof(WF.NotifyIcon).GetMethod("UpdateIcon", TrayFlags);
+
     void SetTrayTip(string tip)
     {
-        const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Instance;
-        FieldInfo text = typeof(WF.NotifyIcon).GetField("text",hidden);
-        MethodInfo update = typeof(WF.NotifyIcon).GetMethod("UpdateIcon",hidden);
-        if (tip.Length <= 63 || text == null || update == null) { tray.Text = tip.Length > 63 ? tip.Substring(0,63) : tip; return; }
         if (tray.Text == tip) return;
-        text.SetValue(tray,tip);
-        if (tray.Visible) update.Invoke(tray,new object[] { true });
+        if (tip.Length <= 63 || TrayText == null || UpdateIcon == null)
+        {
+            tray.Text = tip.Length > 63 ? tip.Substring(0, 63) : tip;
+            return;
+        }
+        TrayText.SetValue(tray, tip);
+        if (tray.Visible) UpdateIcon.Invoke(tray,new object[] { true });
     }
 
     void SetTray(System.Drawing.Icon fallback)

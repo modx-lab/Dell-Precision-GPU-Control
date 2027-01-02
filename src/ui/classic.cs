@@ -51,7 +51,6 @@ partial class Ui
         F<DockPanel>("cProcBox").Height = 29 + 25 * 3;
         F<Grid>("cRight").MinHeight = narrow ? 420 : 0;
         F<StackPanel>("cLogo").Visibility = Show(!narrow);
-        win.Resources["cProcName"] = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(106);
-        win.Resources["cProcDir"] = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        ProcessColumns("c", narrow);
     }
 }

@@ -18,12 +18,11 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: System.Reflection.AssemblyTitle("Dell Precision GPU Control")]
 [assembly: System.Reflection.AssemblyProduct("Dell Precision GPU Control")]
-[assembly: System.Reflection.AssemblyVersion("1.0.16.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.16")]
+[assembly: System.Reflection.AssemblyVersion("1.0.17.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.17")]
 // Точное округление размеров в WPF
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
-// Процесс на видеокарте
 sealed class Proc : System.ComponentModel.INotifyPropertyChanged
 {
     public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
@@ -146,7 +145,6 @@ static class Sys
         return p;
     }
 
-    // Имя карты и максимальная частота
     public static bool Detect()
     {
         Laptop = (Registry.GetValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\BIOS", "SystemProductName", "") as string ?? "").Trim();
@@ -272,7 +270,6 @@ static class Sys
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageNameW(IntPtr p, int flags, StringBuilder path, ref int size);
 
-    // Процессы из ответа nvidia-smi: номер и имя
     public static Dictionary<int, string> ParsePrograms(string report)
     {
         var r = new Dictionary<int, string>();
@@ -391,7 +388,6 @@ static class Sys
         return code == 0 && response.IndexOf("not supported", StringComparison.OrdinalIgnoreCase) < 0;
     }
 
-    // Ближайшая частота не выше предела
     internal static int SelectClock(string rows, int ceiling, out int mem)
     {
         mem = 0;

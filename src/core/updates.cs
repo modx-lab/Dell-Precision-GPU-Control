@@ -13,7 +13,6 @@ using System.Windows.Controls;
 using System.Windows.Threading;
 using WF = System.Windows.Forms;
 
-// Обновление через GitHub Releases
 static class Updater
 {
     public const string Releases = "https://github.com/modx-lab/Dell-Precision-GPU-Control/releases/";
@@ -76,7 +75,6 @@ static class Updater
         }
     }
 
-    // Размер и SHA-256
     static void Verify(Stream stream, Asset asset)
     {
         if (stream.Length != asset.size) throw new InvalidDataException();
@@ -256,7 +254,7 @@ partial class Ui
             bool notify = available == null || latest.Version > available.Version;
             available = latest.Version > CurrentVersion ? latest : null;
             updateMessage = available == null && !automatic ? "Up to date" : null;
-            if (automatic && available != null && notify)
+            if (!closing && automatic && available != null && notify)
                 tray.ShowBalloonTip(5000,"Dell Precision GPU Control",
                     L.T("Version available: ") + available.Version,WF.ToolTipIcon.Info);
         }
@@ -293,7 +291,7 @@ partial class Ui
         {
             installing = false;
             win.IsEnabled = true;
-            tray.ContextMenuStrip.Enabled = true;
+            if (!closing) tray.ContextMenuStrip.Enabled = true;
             if (ready) timer.Start();
             updateMessage = "Update installation failed";
             DisplayUpdate();

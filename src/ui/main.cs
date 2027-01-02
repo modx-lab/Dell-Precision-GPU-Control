@@ -25,7 +25,6 @@ partial class Ui
     readonly List<Action> texts = new List<Action>();
     bool found, compact;
     int theme;
-    // Цвета тем
     static readonly string[] Keys = { "Bg", "Fg", "Card", "Line", "Dim", "Muted", "Pri", "PriFg", "Off", "TabOn", "TabLine", "Bad", "Head", "Bar", "BarLine", "BarSplit", "LogoText", "Accent", "Soft", "Edge", "Good", "GoodBg", "Warn", "WarnBg", "Alarm", "AlarmBg", "Rest", "RestBg" };
     static readonly string[] DarkSet = { "#020618", "#F8FAFC", "#040A17", "#1B2030", "#90A1B9", "#1D293D", "#E2E8F0", "#0F172B", "#45556C", "#0B1224", "#3A475C", "#FF6467", "#0A1122", "#020618", "#1B2030", "#1B2030", "#5B8CFF", "#93C5FD", "#10213F", "#2A3650", "#4ADE80", "#0D2A24", "#FBBF24", "#292416", "#F87171", "#381B26", "#A3B1C6", "#1A2231" };
     static readonly string[] GraySet = { "#F0F0F0", "#000000", "#F0F0F0", "#DCDCDC", "#555555", "#E1E1E1", "#111111", "#FFFFFF", "#777777", "#FFFFFF", "#0078D7", "#B80000", "#FFFFFF", "#E9E9E9", "#DCDCDC", "#CFCFCF", "#2456D6", "#0067C0", "#DCEBF8", "#ADADAD", "#0B6B0B", "#D3ECD3", "#7A4B00", "#FBE6B8", "#B00000", "#F7D0D0", "#505050", "#E0E0E0" };
@@ -68,7 +67,6 @@ partial class Ui
         Pages(); Fit(true);
     }
 
-    // Вид общих страниц
     void Skin()
     {
         Func<double, double, double, double, CornerRadius> round = (a, b, c, d) => Classic ? new CornerRadius(0) : new CornerRadius(a, b, c, d);
@@ -152,13 +150,11 @@ partial class Ui
         Place("Left", narrow ? 1 : 0, 0, narrow ? 12 : 0); Place("Right", 0, narrow ? 0 : 2, 0);
         F<StackPanel>("LogoBox").Visibility = Show(!narrow);
         Profiles("", narrow);
-        win.Resources["ProcName"] = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(106);
-        win.Resources["ProcDir"] = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        ProcessColumns("", narrow);
         F<DockPanel>("ProcBox").Height = 32 + 24 * 3;
         foreach (string name in new[] { "Gear", "Info", "Graphs" }) F<Button>(name).FontSize = narrow ? 11 : 13;
     }
 
-    // Профили: 2 × 2 или в ряд
     void Profiles(string prefix, bool narrow)
     {
         double[] parts = narrow ? new double[] { 54, 62, 88, 66 } : new double[] { 1, 1, 0, 0 };
@@ -173,7 +169,6 @@ partial class Ui
         }
     }
 
-    // Один или два столбца
     void Columns(string name, bool narrow, double left, double gap, bool share = false)
     {
         var columns = F<Grid>(name).ColumnDefinitions;
@@ -197,7 +192,6 @@ partial class Ui
         }
     }
 
-    // Размер окна по высоте главной
     void Resize()
     {
         double width = Widths[compact ? 1 : 0] + 18;
@@ -214,7 +208,6 @@ partial class Ui
         Fit(false);
     }
 
-    // Раскладка и масштаб под размер окна
     void Fit(bool measure)
     {
         ScrollViewer view = F<ScrollViewer>("Scroll"); FrameworkElement main = Home; Grid root = F<Grid>("Root");
@@ -258,7 +251,6 @@ partial class Ui
     readonly DispatcherTimer timer = new DispatcherTimer();
     readonly WF.NotifyIcon tray = new WF.NotifyIcon();
     readonly System.Drawing.Icon iconOn = Tray("on.ico"), iconOff = Tray("off.ico"), iconOnSleep = Tray("on-sleep.ico"), iconOffSleep = Tray("off-sleep.ico");
-    // Выполняется команда
     bool working, boosting, starting;
     bool queuedAutomatic;
     int queued = -1, queuedMemory, memoryLimit, presetMemory;
@@ -280,7 +272,6 @@ partial class Ui
     public Ui(bool hidden)
     {
         using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("ui.xaml")) win = (Window)XamlReader.Load(s);
-        // Шрифт Inter из ресурсов программы
         Uri pack = new Uri("pack://application:,,,/");
         win.Resources["Sans"] = new FontFamily(pack, "./fonts/#Inter, Segoe UI");
         win.Resources["Display"] = new FontFamily(pack, "./fonts/#Inter Display, ./fonts/#Inter, Segoe UI");
@@ -294,6 +285,8 @@ partial class Ui
         boost = F<CheckBox>("Boost"); auto = F<CheckBox>("Auto"); note = F<Border>("Note"); controls = F<StackPanel>("Controls");
         SetupCards();
         SetupGraphs();
+        SetupProcesses("");
+        SetupProcesses("c");
         Collect(win);
         RadioButton[] lang = { F<RadioButton>("Ru"), F<RadioButton>("Uk"), F<RadioButton>("En") };
         for (int i = 0; i < 3; i++)
@@ -345,7 +338,6 @@ partial class Ui
         win.PreviewKeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Tab || e.Key >= Key.Left && e.Key <= Key.Down) FocusLine(true); if (e.Key == Key.Escape && page != null) { ShowPage(null); e.Handled = true; } };
         win.PreviewMouseDown += delegate { FocusLine(false); };
         win.StateChanged += delegate { if (win.WindowState == WindowState.Minimized) { win.Hide(); Slow(true); } else last = win.WindowState; };
-        // Дальше содержимое подстраивается под окно
         win.ContentRendered += delegate { win.SizeToContent = SizeToContent.Manual; win.MaxHeight = double.PositiveInfinity; Fit(true); };
         F<ScrollViewer>("Scroll").SizeChanged += delegate { Fit(false); };
         F<Grid>("Main").SizeChanged += delegate(object o, SizeChangedEventArgs e) { if (e.HeightChanged) Fit(true); };
@@ -384,7 +376,6 @@ partial class Ui
         win.Dispatcher.BeginInvoke(new Action(Init));
     }
 
-    // Подписи разметки, у которых есть перевод
     void Collect(DependencyObject o)
     {
         TextBlock b = o as TextBlock; Run r = o as Run; Button u = o as Button;
@@ -401,7 +392,6 @@ partial class Ui
     }
 
     bool Free { get { return limit == 0 && memoryLimit == 0 && !refused; } }
-    // Значения над ползунками
     void ShowValues()
     {
         int mem = steps[(int)memory.Value]; bool number = controls.IsEnabled && (!Free || picked || working);
@@ -419,7 +409,6 @@ partial class Ui
         }
     }
 
-    // Ползунок сдвинул пользователь
     void Pick()
     {
         ShowValues();
@@ -429,7 +418,6 @@ partial class Ui
         Settle();
     }
 
-    // Ползунок сдвинула программа
     void SetSliders(int mhz, int mem)
     {
         syncing = true;
@@ -456,12 +444,24 @@ partial class Ui
     static Stream Res(string n) { return Assembly.GetExecutingAssembly().GetManifestResourceStream(n); }
     static System.Drawing.Icon Tray(string n) { using (Stream s = Res(n)) return new System.Drawing.Icon(s, WF.SystemInformation.SmallIconSize); }
     void Slow(bool on) { timer.Interval = TimeSpan.FromSeconds(on ? 5 : 1); }
+
+    bool closing;
     void Quit()
     {
+        if (closing) return;
+        closing = true;
+        settle.Stop();
+        graphTimer.Stop();
         updateTimer.Stop();
         timer.Stop();
         Microsoft.Win32.SystemEvents.PowerModeChanged -= OnPowerMode;
-        tray.Visible = false;
+        var menu = tray.ContextMenuStrip;
+        tray.Dispose();
+        if (menu != null) menu.Dispose();
+        iconOn.Dispose();
+        iconOff.Dispose();
+        iconOnSleep.Dispose();
+        iconOffSleep.Dispose();
         if (numeric != null) numeric.Dispose();
         Application.Current.Shutdown();
     }
@@ -469,6 +469,7 @@ partial class Ui
     public void Open()
     {
         FocusLine(false); win.Show(); win.WindowState = last; win.Activate(); Slow(false);
+        UpdateStatus();
         if (ready) { var t = Poll(); }
     }
 
@@ -561,7 +562,6 @@ partial class Ui
     // Команда ненадолго будит карту
     void Hold(bool on) { if (asleep) next = on ? DateTime.MaxValue : DateTime.Now.AddSeconds(5); }
 
-    // Отправка пределов драйверу
     async Task Apply(int mhz, int mem, bool automatic = false)
     {
         if (working) { queued = mhz; queuedMemory = mem; queuedAutomatic = automatic; return; }
@@ -614,7 +614,6 @@ partial class Ui
         UpdateStatus();
     }
 
-    // Предел и профиль
     void ShowLimits()
     {
         bool ok = limit > 0 && !refused && above < 3, broken = !ok && (limit > 0 || refused), free = Free, bad = broken || !found && initialized;
@@ -638,18 +637,20 @@ partial class Ui
 
     void UpdateStatus()
     {
-        ShowLimits(); ShowBar();
+        if (closing) return;
         bool ok = limit > 0 && !refused && above < 3;
         bool broken = !ok && (limit > 0 || refused);
-        ShowCaps();
-        if (page == "InfoPage") ShowInfo();
-        ShowTable();
         SetTray(asleep ? ok ? iconOnSleep : iconOffSleep : ok ? iconOn : iconOff);
         bool isQuiet = requested == fQuiet && memoryLimit == presetMemory;
         bool isMid = requested == fMid && memoryLimit == presetMemory;
         string mode = broken ? L.T("Not in effect") : !ok ? L.T("Standard") :
             (isQuiet ? L.T("Quiet") : isMid ? L.T("Balanced") : L.T("Manual")) + ": " + limit + (memoryLimit > 0 ? " / " + memoryLimit : "") + L.T(" MHz");
-        SetTrayTip(TrayTip(mode));
+        SetTrayTip(TrayTip(mode, ok));
+        if (ready && !win.IsVisible) return;
+        ShowLimits(); ShowBar();
+        ShowCaps();
+        if (page == "InfoPage") ShowInfo();
+        ShowTable();
         autoText.Text = auto.IsChecked != true ? L.T("Disabled. The limit is not retained after a restart") :
             limit > 0 && !refused ? L.T("In the notification area, with the clock limited to ") + limit + L.T(" MHz") : L.T("In the notification area");
     }
@@ -693,7 +694,8 @@ partial class Ui
     // Проверка сна карту не будит, опрос датчиков будит
     async Task Tick()
     {
-        ShowBar();
+        if (closing || suspended) return;
+        if (win.IsVisible) ShowBar();
         // Два одинаковых ответа подряд, чтобы надпись не мигала
         awake = Sys.Asleep() ? Math.Min(awake, 0) - 1 : Math.Max(awake, 0) + 1;
         if (awake < -1) { pause = 0; Rest(); }
@@ -713,39 +715,61 @@ partial class Ui
         UpdateStatus();
     }
 
-    // Стрелка в заголовке столбца
     void ShowOrder()
     {
         for (int i = 0; i < 4; i++) F<Button>("Sort" + i).CommandParameter = F<Button>("cSort" + i).CommandParameter = order / 2 != i ? null : order % 2 == 0 ? "Up" : "Down";
     }
 
+    readonly Dictionary<int, int> programPositions = new Dictionary<int, int>();
+
     void ShowPrograms(List<Proc> p, bool sort = false)
     {
         F<TextBlock>("ProcNone").Visibility = Show(p.Count == 0);
+        programPositions.Clear();
+        for (int i = 0; i < programs.Count; i++) programPositions[programs[i].Id] = i;
         // Прежние строки остаются, меняются только числа
         var rows = Proc.Sorted(p.Select(x =>
         {
-            Proc old = programs.Find(y => y.Id == x.Id && y.Path == x.Path);
-            if (old != null && old != x) old.Set(x.Load, x.Memory);
-            return old ?? x;
+            int index;
+            if (!programPositions.TryGetValue(x.Id, out index)) return x;
+            Proc old = programs[index];
+            if (old.Path != x.Path) return x;
+            if (old != x) old.Set(x.Load, x.Memory);
+            return old;
         }), order);
         // Под указателем мыши строки не переставляются
         if (!sort && (F<ScrollViewer>("ProcScroll").IsMouseOver || F<ScrollViewer>("cProcScroll").IsMouseOver))
-            rows = rows.OrderBy(x => programs.Contains(x) ? programs.IndexOf(x) : programs.Count).ToList();
+            rows = rows.OrderBy(x =>
+            {
+                int index;
+                return programPositions.TryGetValue(x.Id, out index) && programs[index] == x ? index : programs.Count;
+            }).ToList();
         if (rows.SequenceEqual(programs)) return;
         F<ItemsControl>("ProcList").ItemsSource = F<ItemsControl>("cProcList").ItemsSource = programs = rows;
     }
 
-    async Task Poll()
+    void ResetSensors()
     {
-        if (busy) return;
-        if (Sys.Asleep()) { Rest(); return; }
-        busy = true;
-        try { await PollActiveGpu(); }
-        finally { busy = false; }
+        sensors.Reset();
+        Thermal.ResetClocks();
     }
 
-    async Task PollActiveGpu()
+    async Task Poll()
+    {
+        if (busy || closing || suspended) return;
+        if (Sys.Asleep()) { Rest(); return; }
+        busy = true;
+        int cycle = powerCycle;
+        try { await PollActiveGpu(cycle); }
+        finally
+        {
+            busy = false;
+            // Дождаться старого чтения, прежде чем сбрасывать состояние датчиков.
+            if (cycle != powerCycle) ResetSensors();
+        }
+    }
+
+    async Task PollActiveGpu(int cycle)
     {
         bool shown = win.IsVisible;
         string error = "";
@@ -754,29 +778,35 @@ partial class Ui
         var loads = shown ? Task.Run(() => Usage.Read()) : null;
         bool needInfo = adapter.Length == 0;
         string pow = needInfo ? await Task.Run(() => Sys.Smi("-q")) : "";
-        if (needInfo && Field(pow,"Bus Id") != "—")
+        GpuMetrics metrics = await q;
+        if (closing || cycle != powerCycle) return;
+        string busId = needInfo ? Field(pow,"Bus Id") : "—";
+        if (busId != "—")
         {
             adapter = pow;
-            pci = Field(pow,"Bus Id");
+            pci = busId;
             slowdown = Num(Field(pow,"GPU Slowdown Temp").Replace(" C",""));
         }
-        GpuMetrics metrics = await q;
         // Отчёт nvidia-smi нужен, только если NVML не дал процессы
         bool direct = metrics != null && metrics.Processes != null;
         if (shown && !needInfo && !direct) pow = await Task.Run(() => Sys.Smi("-q -d POWER,PIDS"));
+        if (closing || cycle != powerCycle) return;
         // У Blackwell этот датчик показывает температуру ядра
-        string architecture = Field(adapter, "Product Architecture");
         bool canReadHot = architecture == "Pascal" || architecture == "Turing" ||
             architecture == "Ampere" || architecture == "Ada Lovelace" || architecture == "Ada";
         int perf = -1;
         if (shown && !Sys.Asleep())
         {
             string type = "—";
-            hotSpot = await Task.Run(() => Thermal.Read(pci, canReadHot, out type, out perf));
+            double temperature = await Task.Run(() => Thermal.Read(pci, canReadHot, out type, out perf));
+            if (closing || cycle != powerCycle) return;
+            hotSpot = temperature;
             if (type != "—") memoryType = type;
         }
         else hotSpot = double.NaN;
-        List<Proc> list = shown ? Sys.Programs(direct ? metrics.Processes.ToDictionary(id => id, id => "") : Sys.ParsePrograms(pow), await loads) : null;
+        var usage = shown ? await loads : null;
+        if (closing || cycle != powerCycle) return;
+        List<Proc> list = shown ? Sys.Programs(direct ? metrics.Processes.ToDictionary(id => id, id => "") : Sys.ParsePrograms(pow), usage) : null;
         if (metrics == null)
         {
             RecordSample(null);
@@ -803,7 +833,7 @@ partial class Ui
         asleep = false;
         currentMemory = metrics.Memory;
         DisplayMetrics(metrics,perf);
-        if (shown) ShowPrograms(list);
+        if (shown && win.IsVisible) ShowPrograms(list);
         pause = activity == "Idle" ? Math.Min(30, Math.Max(4, pause * 2)) : 1.5;
         next = DateTime.Now.AddSeconds(shown ? Math.Min(4, pause) : win.IsVisible ? 0 : trayMode == 0 ? 60 : Math.Max(5,pause));
         if (!double.IsNaN(c)) { clock = c; above = limit > 0 && c > limit + 20 ? above + 1 : 0; }

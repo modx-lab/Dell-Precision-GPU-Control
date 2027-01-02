@@ -10,7 +10,6 @@ partial class Ui
     // 0 модерн, 1 классическая
     readonly TextBlock[][,] cells = { new TextBlock[9, 5], new TextBlock[9, 5] };
     readonly string[] rowTips = new string[8];
-    // Порядок строк
     static readonly int[] Rows = { iTemp, iHot, iPower, iLoad, iCore, iMemory, iBus, iVram };
 
     void SetupTable(int kind, Grid table)
@@ -50,20 +49,18 @@ partial class Ui
     {
         string gib = L.T("GiB");
         string[] names = { L.T("Core, MHz"), L.T("Memory, MHz"), L.T("GPU load, %"), L.T("VRAM bus, %"), double.IsNaN(total) ? "VRAM, " + gib : L.T("VRAM of ") + (total / 1024).ToString("0.#") + " " + gib, "GPU, °C", "Hot Spot, °C", L.T("Power draw, W") };
-        foreach (TextBlock[,] table in cells)
+        for (int r = 0; r < Rows.Length; r++)
         {
-            for (int r = 0; r < Rows.Length; r++)
-            {
-                int i = Rows[r];
-                string[] row = { names[i], Now(i), Cell(stats[i].Min, i), Cell(stats[i].Mean, i), Cell(stats[i].Max, i) };
+            int i = Rows[r];
+            string[] row = { names[i], Now(i), Cell(stats[i].Min, i), Cell(stats[i].Mean, i), Cell(stats[i].Max, i) };
+            foreach (TextBlock[,] table in cells)
                 for (int c = 0; c < 5; c++) { table[r + 1, c].Text = row[c]; table[r + 1, c].ToolTip = rowTips[i]; }
-            }
-            table[Array.IndexOf(Rows, iTemp) + 1, 1].SetResourceReference(TextBlock.ForegroundProperty, !asleep && now[iTemp] >= HotLine ? "Bad" : "Fg");
         }
+        foreach (TextBlock[,] table in cells)
+            table[Array.IndexOf(Rows, iTemp) + 1, 1].SetResourceReference(TextBlock.ForegroundProperty, !asleep && now[iTemp] >= HotLine ? "Bad" : "Fg");
         ShowSummary(); ShowState();
         F<TextBlock>("Watts").Text = F<TextBlock>("cWatts").Text = !asleep && watts > 0 ? Fmt(watts, L.T("W")) : "—";
     }
-    // Блок видеокарты, одинаковый во всех темах
     void ShowSummary()
     {
         bool live = found && Source != "—";
@@ -81,7 +78,6 @@ partial class Ui
     string State { get { return Known ? L.T(asleep ? "Standby" : activity) : !found && initialized ? L.T("Not detected") : "—"; } }
     string GpuName { get { return found ? Sys.Gpu.Replace("NVIDIA ", "").Replace(" Laptop GPU", "").Replace(" with Max-Q Design", "").Replace(" Generation", "") : "—"; } }
 
-    // Состояние видеокарты во всех темах
     void ShowState()
     {
         bool known = Known, lost = !found && initialized;
@@ -98,7 +94,6 @@ partial class Ui
     }
     string Now(int i) { return Cell(Source == "—" ? double.NaN : now[i], i); }
 
-    // Полоска внизу окна
     void ShowBar()
     {
         F<TextBlock>("BarRam").Text = L.T("RAM") + " " + Fmt(Machine.Ram, L.T("GB"));

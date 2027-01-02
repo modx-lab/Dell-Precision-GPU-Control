@@ -24,7 +24,7 @@ partial class Ui
     readonly Path[] traces = new Path[4];
     readonly Size[] plotSizes = new Size[4];
     readonly double[] plotTops = new double[4];
-    Reading[] visibleReadings = new Reading[0];
+    readonly List<Reading> visibleReadings = new List<Reading>();
     Reading selectedReading;
     DateTime graphEnd, lastSampleTime;
     int graphSeconds = 60;
@@ -80,21 +80,22 @@ partial class Ui
         DateTime start = time.AddSeconds(-graphSeconds);
         F<TextBlock>("GraphStart").Text = start.ToLocalTime().ToString("HH:mm:ss");
         F<TextBlock>("GraphEnd").Text = time.ToLocalTime().ToString("HH:mm:ss");
-        Reading[] data = history.Where(r => r.Time >= start && r.Time <= time).ToArray();
-        visibleReadings = data;
+        visibleReadings.Clear();
+        foreach (Reading reading in history)
+            if (reading.Time >= start && reading.Time <= time) visibleReadings.Add(reading);
         selectedReading = null;
         Canvas hovered = null;
         for (int i = 0; i < graphSensors.Length; i++)
         {
             Canvas plot = F<Canvas>("Plot" + i);
             if (plot.IsMouseOver) hovered = plot;
-            DrawPlot(plot, i, data);
+            DrawPlot(plot, i, visibleReadings);
         }
         if (hovered != null) InspectGraphs(hovered);
-        else GraphValues(data.LastOrDefault(), false);
+        else GraphValues(visibleReadings.LastOrDefault(), false);
     }
 
-    void DrawPlot(Canvas plot, int index, Reading[] data)
+    void DrawPlot(Canvas plot, int index, List<Reading> data)
     {
         double width = plot.ActualWidth - LabelWidth - 2, height = plot.ActualHeight - 18;
         if (width <= 0 || height <= 0) return;
@@ -163,14 +164,14 @@ partial class Ui
         Reading nearest = null;
         double distance = Math.Max(2, graphSeconds * 6 / width);
         // Два ближайших к указателю замера в отсортированном видимом диапазоне.
-        int left = 0, right = visibleReadings.Length;
+        int left = 0, right = visibleReadings.Count;
         while (left < right)
         {
             int mid = left + (right - left) / 2;
             if (visibleReadings[mid].Time < target) left = mid + 1;
             else right = mid;
         }
-        for (int i = Math.Max(0, left - 1); i <= left && i < visibleReadings.Length; i++)
+        for (int i = Math.Max(0, left - 1); i <= left && i < visibleReadings.Count; i++)
         {
             Reading r = visibleReadings[i];
             double delta = Math.Abs((r.Time - target).TotalSeconds);

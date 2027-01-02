@@ -101,7 +101,7 @@ partial class Ui
 
     string Architecture()
     {
-        string value = Field(adapter,"Product Architecture");
+        string value = architecture;
         return value == "—" && model != null ? model.Architecture + " (DB)" : value;
     }
 
