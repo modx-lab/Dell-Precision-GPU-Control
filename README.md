@@ -81,21 +81,20 @@ Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep Dell Precision a
 
 ### Requirements and first run
 
-- 64-bit Windows
-- .NET Framework 4.7.2 or later
-- NVIDIA driver
-- Administrator rights
+Windows x64, .NET Framework 4.7.2+, NVIDIA driver and administrator rights. No installation is required.
 
-1. Download `Dell.Precision.GPU.Control.exe` from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases) and run it as administrator. No installation is required.
-2. Select **Balanced** and check temperatures and power draw under a typical workload.
+1. Download `Dell.Precision.GPU.Control.exe` from [Releases](https://github.com/modx-lab/Dell-Precision-GPU-Control/releases).
+2. Compare the file’s SHA-256 hash with the one on the release page. See [how to check the hash](#antivirus-warnings) below.
+3. If the hashes match and you trust the file, right-click it and select **Run as administrator**.
 
-The first launch turns on [Start at Windows sign-in](#settings-and-updates).
+   > **If Windows SmartScreen shows a warning**, the app’s lack of a digital signature may be the reason. To continue, select **More info → Run anyway**.
+   >
+   > If [Smart App Control](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) blocks the app, this option is unavailable. Keep protection enabled.
 
-> **Windows SmartScreen warning**
->
-> The app is unsigned, so you may see a warning when you run it. If you downloaded the EXE from the Releases page of this repository, verified its SHA-256 hash and trust the file, select **More info → Run anyway**.
->
-> If [Smart App Control](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) blocks the app, this option is unavailable. Keep protection enabled.
+4. Select **Balanced**.
+5. Check temperatures and power draw under a typical workload.
+
+By default, the app starts automatically when you sign in to Windows. You can turn this off in [Settings](#settings-and-updates).
 
 ### Antivirus warnings
 
