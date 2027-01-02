@@ -29,40 +29,9 @@
 Dell Precision GPU Control обмежує частоти відеокарти NVIDIA, щоб ноутбуки Dell Precision і XPS менше нагрівалися. Програма має готові режими та ручне налаштування меж. Вона показує температури, споживану потужність і програми, які використовують відеокарту.
 </p>
 
-<br>
-
-<table width="100%">
-  <thead>
-    <tr>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/package.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;1&nbsp;EXE</h3>
-        Портативна версія
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/chip.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
-        Додаткових драйверів
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/code.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;100%</h3>
-        Безкоштовно
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/shield.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
-        Вірусів і шпигунського ПЗ
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td width="25%" align="left" valign="middle">Без встановлення</td>
-      <td width="25%" align="left" valign="middle">Без фонових служб</td>
-      <td width="25%" align="left" valign="middle">Без реклами й підписок</td>
-      <td width="25%" align="left" valign="middle">Без стеження й телеметрії</td>
-    </tr>
-  </tbody>
-</table>
-
-<br>
+<p align="center">
+<picture><source media="(max-width: 800px)" srcset="screenshots/highlights/app-uk-mobile.svg"><img src="screenshots/highlights/app-uk.svg" width="50%" alt="Без інсталяції. Для запуску потрібен лише один EXE-файл. Без зайвого. Не встановлює нових драйверів і служб."></picture><a href="src"><picture><source media="(max-width: 800px)" srcset="screenshots/highlights/project-uk-mobile.svg"><img src="screenshots/highlights/project-uk.svg" width="50%" alt="Відкритий код. Безкоштовно, без реклами й підписок. Без вірусів. Без рекламного ПЗ, стеження й телеметрії."></picture></a>
+</p>
 
 <p align="left">
 <img src="screenshots/main-light-uk-1.0.16.png" width="640" alt="Головне вікно в режимі «Середній»">

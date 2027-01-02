@@ -29,40 +29,9 @@
 Dell Precision GPU Control caps NVIDIA GPU clock speeds to keep Dell Precision and XPS laptops cooler. It offers ready-made modes and manual limits, and shows temperatures, power draw and the programs using the GPU.
 </p>
 
-<br>
-
-<table width="100%">
-  <thead>
-    <tr>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/package.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;1&nbsp;EXE</h3>
-        Portable app
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/chip.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
-        Extra drivers
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/code.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;100%</h3>
-        Free and open source
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/shield.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
-        Viruses or spyware
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td width="25%" align="left" valign="middle">No setup required</td>
-      <td width="25%" align="left" valign="middle">No background services</td>
-      <td width="25%" align="left" valign="middle">No ads or subscriptions</td>
-      <td width="25%" align="left" valign="middle">No tracking or telemetry</td>
-    </tr>
-  </tbody>
-</table>
-
-<br>
+<p align="center">
+<picture><source media="(max-width: 800px)" srcset="screenshots/highlights/app-en-mobile.svg"><img src="screenshots/highlights/app-en.svg" width="50%" alt="Portable. One EXE file. No installation. No extras. No additional drivers or background services."></picture><a href="src"><picture><source media="(max-width: 800px)" srcset="screenshots/highlights/project-en-mobile.svg"><img src="screenshots/highlights/project-en.svg" width="50%" alt="Open source. Free to use. No ads or subscriptions. No malware. No viruses or adware. No tracking or telemetry."></picture></a>
+</p>
 
 <p align="left">
 <img src="screenshots/main-light-en-1.0.16.png" width="640" alt="Main window in Balanced mode">

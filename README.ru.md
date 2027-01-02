@@ -29,40 +29,9 @@
 Dell Precision GPU Control ограничивает частоты видеокарты NVIDIA, чтобы ноутбуки Dell Precision и XPS меньше грелись. В программе есть готовые режимы и ручная настройка пределов, а в окне видны температура, потребляемая мощность и процессы, использующие видеокарту.
 </p>
 
-<br>
-
-<table width="100%">
-  <thead>
-    <tr>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/package.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;1&nbsp;EXE</h3>
-        Портативная версия
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/chip.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
-        Дополнительных драйверов
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/code.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;100%</h3>
-        Бесплатно
-      </th>
-      <th width="280" align="left" valign="top">
-        <h3><img src="screenshots/highlights/shield.svg" width="24" height="24" align="absmiddle" alt="">&nbsp;0</h3>
-        Вирусов и шпионского ПО
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td width="25%" align="left" valign="middle">Без установки</td>
-      <td width="25%" align="left" valign="middle">Без фоновых служб</td>
-      <td width="25%" align="left" valign="middle">Без рекламы и подписок</td>
-      <td width="25%" align="left" valign="middle">Без слежки и телеметрии</td>
-    </tr>
-  </tbody>
-</table>
-
-<br>
+<p align="center">
+<picture><source media="(max-width: 800px)" srcset="screenshots/highlights/app-ru-mobile.svg"><img src="screenshots/highlights/app-ru.svg" width="50%" alt="Без установки. Для запуска нужен только один EXE-файл. Без лишнего. Не устанавливает новые драйверы и службы."></picture><a href="src"><picture><source media="(max-width: 800px)" srcset="screenshots/highlights/project-ru-mobile.svg"><img src="screenshots/highlights/project-ru.svg" width="50%" alt="Открытый код. Бесплатно, без рекламы и подписок. Без вирусов. Без рекламного ПО, слежки и телеметрии."></picture></a>
+</p>
 
 <p align="left">
 <img src="screenshots/main-light-ru-1.0.16.png" width="640" alt="Главное окно в режиме «Средний»">
